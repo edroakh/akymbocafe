@@ -242,6 +242,7 @@
 
       <!-- ===== BEBIDA DEL DESTINO · sale del despegue ===== -->
       <sc-if value="{{ viajeOn }}" hint-placeholder-val="">
+      <div id="tu-bebida" style="scroll-margin-top:14px"></div>
       <div style="padding:0 22px 22px;text-align:center;animation:akx-rise .5s ease both">
         <h2 style="font-family:'Margo','Poppins';font-weight:500;font-size:min(6.2vw,25px);line-height:1.1;margin:0;color:#123CC4">{{ viajeTitulo }}</h2>
         <p style="color:#5A6A86;font-weight:500;font-size:14px;line-height:1.45;max-width:270px;margin:6px auto 0">Quizá no estés allá, pero en Akymbo queremos que te sientas allá.</p>
@@ -249,15 +250,29 @@
         <div style="font-family:'Margo','Poppins';font-weight:500;font-size:19px;line-height:1.1;color:#00A9E6">{{ viajeBebida }}</div>
         <p style="color:#5A6A86;font-weight:600;font-size:13.5px;line-height:1.4;max-width:290px;margin:5px auto 0">{{ viajeDesc }}</p>
         <div style="font-weight:800;font-size:18px;color:#123CC4;margin:5px 0 11px">{{ viajePrecio }}</div>
-        <sc-if value="{{ viajeBoton }}" hint-placeholder-val=""><button onClick="{{ volarOtra }}" style="font-family:'Poppins';font-weight:700;font-size:14px;color:#fff;background:#00BDFF;border:none;padding:12px 24px;border-radius:999px;box-shadow:0 10px 20px rgba(0,189,255,.24);cursor:pointer">{{ viajeBoton }}</button></sc-if>
+        
       </div>
       </sc-if>
 
       <!-- ===== CHECK-IN CTA · pase de abordar ===== -->
       <div style="padding:8px 22px 2px;text-align:center">
+        <sc-if value="{{ paseBebida }}" hint-placeholder-val="">
+        <button onClick="{{ verBebida }}" aria-label="{{ paseTitulo }}" style="position:relative;display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer">
+          <svg viewBox="0 0 1100 335" style="width:100%;height:auto;display:block;animation:akx-nudge 2.6s ease-in-out infinite" font-family="Margo,Poppins,sans-serif" font-weight="500" aria-hidden="true">
+            <path d="M0 240H1100V275A60 60 0 0 1 1040 335H60A60 60 0 0 1 0 275Z" fill="#00BFFF"></path><path d="M60 0H1040A60 60 0 0 1 1100 60V240H0V60A60 60 0 0 1 60 0Z" fill="#2741CF"></path><path d="M739 0V240M0 240H1100" stroke="#fff" stroke-width="1.500"></path>
+            <text x="62" y="72" font-size="27" fill="#00BFFF">Pase de abordar</text><text x="777" y="62" font-size="20" fill="#fff">Origen:</text><text x="776" y="108" font-size="40" fill="#00BFFF">CDMX</text><text x="777" y="142" font-size="20" fill="#fff">Destino:</text>
+            <circle cx="1015" cy="82" r="50" fill="#fff"></circle><path transform="translate(1015 82) rotate(-45) scale(1.55)" d="M20 0C20 -3 16 -4 12 -4H5L-5 -18H-9L-4 -4H-12L-16 -9H-19L-17 0L-19 9H-16L-12 4H-4L-9 18H-5L5 4H12C16 4 20 3 20 0Z" fill="#2741CF"></path>
+            <path d="M962.0 152h1.9v60h-1.9zM965.7 152h1.2v60h-1.2zM968.8 152h4.3v60h-4.3zM975.0 152h1.9v60h-1.9zM978.7 152h5.0v60h-5.0zM985.6 152h3.1v60h-3.1zM991.1 152h1.9v60h-1.9zM995.5 152h5.0v60h-5.0zM1002.3 152h1.2v60h-1.2zM1005.4 152h3.1v60h-3.1zM1010.4 152h1.9v60h-1.9zM1014.1 152h1.9v60h-1.9zM1017.8 152h1.2v60h-1.2zM1020.9 152h3.7v60h-3.7zM1027.1 152h1.2v60h-1.2zM1030.2 152h4.3v60h-4.3zM1037.0 152h1.9v60h-1.9zM1041.4 152h1.2v60h-1.2zM1044.5 152h5.0v60h-5.0zM1051.9 152h2.5v60h-2.5zM1056.2 152h1.2v60h-1.2zM1059.3 152h4.3v60h-4.3zM1066.2 152h1.9v60h-1.9zM1069.9 152h3.1v60h-3.1z" fill="#fff"></path>
+            <text x="67" y="275" font-size="18" fill="#2741CF">Aerolínea:</text><text x="66" y="310" font-size="31" fill="#fff">Akymbo Air</text><text x="438" y="275" font-size="18" fill="#2741CF">Vuelo:</text><text x="726" y="275" font-size="18" fill="#2741CF">Puerta:</text><text x="871" y="275" font-size="18" fill="#2741CF">Asiento:</text><text x="871" y="310" font-size="31" fill="#fff">1A</text>
+          </svg>
+          <span style="position:absolute;inset:0;font-family:'Margo','Poppins',sans-serif;font-weight:500;text-align:left;animation:akx-nudge 2.6s ease-in-out infinite"><span style="position:absolute;left:5.45%;top:27.22%;font-size:calc((min(100vw, 440px) - 44px) * 0.0509);line-height:1;color:#fff;white-space:nowrap">{{ paseLinea1 }}</span><span style="position:absolute;left:5.45%;top:45.73%;font-size:calc((min(100vw, 440px) - 44px) * 0.0509);line-height:1;color:#fff;white-space:nowrap">{{ paseLinea2 }}</span><span style="position:absolute;left:70.55%;top:49.07%;font-size:calc((min(100vw, 440px) - 44px) * 0.0200);line-height:1;color:#00BFFF;white-space:nowrap">{{ paseDestino }}</span><span style="position:absolute;left:39.64%;top:85.13%;font-size:calc((min(100vw, 440px) - 44px) * 0.0282);line-height:1;color:#fff;white-space:nowrap">{{ paseVuelo }}</span><span style="position:absolute;left:65.91%;top:85.13%;font-size:calc((min(100vw, 440px) - 44px) * 0.0282);line-height:1;color:#fff;white-space:nowrap">{{ pasePuerta }}</span></span>
+        </button>
+        </sc-if>
+        <sc-if value="{{ paseNormal }}" hint-placeholder-val="{{ true }}">
         <button onClick="{{ openCheckin }}" style="display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer;transition:transform .18s" style-hover="transform:translateY(-3px)" style-active="transform:scale(.99)">
           <img src="./img/pase-b.webp" alt="Haz check-in" style="width:100%;height:auto;display:block;animation:akx-nudge 2.6s ease-in-out infinite">
         </button>
+        </sc-if>
       </div>
 
       <sc-if value="{{ travelerCard.hasBanner }}" hint-placeholder-val="">
@@ -825,7 +840,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { screen: 'home', introFading: false, videoMuted: true, checkinPhase: 'intro', quizIdx: 0, quizAns: [], destResult: null, sharing: false };
     this.state.viaje = window.AKX_DESTINO || null;
-    window.addEventListener('akymbo:destino', (e)=>this.setState({ viaje:e.detail, screen:'home' }));
+    window.addEventListener('akymbo:destino', (e)=>this.setState({ viaje:e.detail, screen:'home', bebidaVista:false }));
     this.SECTIONS = this.build();
     this.DEST_ORDER = ['italia','nyc','japon','chamonix','belgica'];
     this.QUIZ = [
@@ -1454,16 +1469,23 @@ class Component extends DCLogic {
       chamonix:['Chamonix',this.DESTINOS.chamonix.drink,'Coronada con una nube de crema batida, inspirada en las montañas de Chamonix.',this.DESTINOS.chamonix.drinkPrice,'bebida',1],
       belgica:['Bélgica',this.DESTINOS.belgica.drink,'Nuestra mezcla de la casa con una cremosa capa de Lotus.',this.DESTINOS.belgica.drinkPrice,'bebida',1] }[this.state.viaje] || null, enViaje = VJ;
     return {
-      viajeOn: enViaje ? true : '',
-      viajePie: this.state.viaje === 'tokio' ? './viaje/pie-tokio.svg' : '',
-      viajeBoton: window.AkymboViaje && (window.AkymboViaje.cuantas > 1 || !window.AkymboViaje.tiene(this.state.viaje)) ? 'Volar a otro destino' : '',
+      viajeOn: enViaje && this.state.bebidaVista ? true : '',
+      paseBebida: enViaje && !this.state.bebidaVista ? true : '',
+      paseNormal: enViaje && !this.state.bebidaVista ? '' : true,
+      paseTitulo: enViaje ? 'Descubre tu ' + VJ[4] + ' especial de ' + VJ[0] : '',
+      paseLinea1: enViaje ? 'Descubre tu' : '',
+      paseLinea2: enViaje ? VJ[4] + ' especial' : '',
+      paseDestino: enViaje ? VJ[0] : '',
+      paseVuelo: ({ tokio:'AK 81', paris:'AK 33' })[this.state.viaje] || 'AK 2026',
+      pasePuerta: ({ tokio:'M7', paris:'C4' })[this.state.viaje] || 'B7',
+      verBebida: () => { this.setState({ bebidaVista:true }); setTimeout(function(){ const e = document.getElementById('tu-bebida'); if(e) e.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); },
+      viajePie: enViaje ? './viaje/pie-' + this.state.viaje + '.svg' : '',
       viajeTitulo: enViaje ? 'Tu ' + VJ[4] + ' de ' + VJ[0] : '',
       viajeAlto: enViaje && !VJ[5] ? '116px' : '160px',
       viajeImg: enViaje ? './viaje/bebida-' + this.state.viaje + '.webp' : './logo_akymbo.svg',
       viajeBebida: enViaje ? VJ[1] : '',
       viajeDesc: enViaje ? VJ[2] : '',
       viajePrecio: enViaje ? VJ[3] : '',
-      volarOtra: () => { if(window.AkymboViaje) window.AkymboViaje.volar(); },
       isIntro: isIntro,
       introOpacity: this.state.introFading ? '0' : '1',
       enterMenu: () => this.enterMenu(),

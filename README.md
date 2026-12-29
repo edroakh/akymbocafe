@@ -25,12 +25,13 @@ Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se
 
 - Despegas viendo por la ventanilla, se abre a un paisaje de la ciudad (1080 x 1360, lo demás es degradado), dice "Bienvenido a bordo" y unas nubes dan paso al menú. Son unos siete segundos, sin voz, con sonido de cabina (`viaje/motor.mp3` y `viaje/ding.mp3`). En el teléfono el sonido entra al tocar la pantalla.
 - Con ciudad en la liga: `?ciudad=tokio`. En minúsculas y sin acentos. Sin ciudad, sale uno de los paisajes listos.
-- Paisajes listos: tokio.
-- Si la ciudad todavía no tiene paisaje, se abre el menú con su bebida arriba: paris, londres, roma, madrid, cdmx, lisboa, nuevayork, seul, chamonix, belgica.
+- Ciudades listas: tokio, paris, londres, roma, madrid, cdmx, lisboa, nuevayork, seul, chamonix, belgica.
 - Cualquier otra ciudad abre el menú normal.
-- Los paisajes están en `viaje.js`, en `PAIS`. Los datos de cada pase, en `PASE`.
+- Los paisajes están en `viaje.js`: Tokio en `PAIS`, los demás en `VI`. Los edificios están en `IC` y lo que pasa por el agua en `MV`.
+- Los datos del pase (vuelo, puerta y hora) están en `viaje.js`, en `PASE`, y para el pase de adentro del menú en `index.html`, en `paseVuelo` y `pasePuerta`.
 - Lo que cae sobre el menú (cerezos, lluvia, confeti) está en `viaje.js`, en `CAE`.
-- El paisaje del final del menú es `viaje/pie-tokio.svg`. Para otra ciudad se agrega su archivo y se activa en `index.html`, en `viajePie`.
+- El paisaje del final del menú es `viaje/pie-CIUDAD.svg`.
+- El pase "Descubre tu bebida especial" muestra la bebida al tocarlo. Después queda el check-in de siempre.
 - La bebida o antojo de cada ciudad está en `index.html`, en `VJ`.
 - La clave interna `japon` es Seúl. Tokio es `tokio`.
 
