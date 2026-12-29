@@ -27,7 +27,7 @@ Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se
 - Con ciudad en la liga: `?ciudad=tokio`. En minúsculas y sin acentos. Sin ciudad, sale uno de los paisajes listos.
 - Ciudades listas: tokio, paris, londres, roma, madrid, cdmx, lisboa, nuevayork, seul, chamonix, belgica.
 - Liga única para QR y NFC: `akymbocafe.com/menu`. Toca un destino al azar y en el mismo teléfono no se repite hasta que salieron los once.
-- Versión de día: agrega `luz=dia` a la dirección, por ejemplo `?ciudad=tokio&luz=dia`. Los colores están en `viaje.js`, en `CD`.
+- El paisaje sale de día (7:00 a 18:59) o de noche según la hora real de esa ciudad, y la bienvenida muestra esa hora. Para fijarlo: `?ciudad=tokio&luz=dia` o `luz=noche`. Los colores de día están en `viaje.js`, en `CD`, y las zonas horarias en `ZONA`.
 - Ligas por ciudad en Shopify, para QR y NFC: `akymbocafe.com/` más la ciudad, por ejemplo `akymbocafe.com/roma`.
 - Cualquier otra ciudad abre el menú normal.
 - Los paisajes están en `viaje.js`: Tokio en `PAIS`, los demás en `VI`. Los edificios están en `IC` y lo que pasa por el agua en `MV`.

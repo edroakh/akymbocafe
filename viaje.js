@@ -231,6 +231,7 @@ html.vj-fijo,html.vj-fijo body{overflow:hidden!important;height:100%}
 #vj svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #vj p{position:absolute;margin:0;left:26px;right:26px;text-align:center;font-family:Margo,Poppins,sans-serif;font-weight:500;line-height:1.16;font-size:min(6.6vw,29px);text-wrap:balance}
 #vj .tx .pal{display:inline-block;white-space:nowrap}#vj .tx i{display:inline-block;font-style:normal;will-change:transform}
+#vj .tx small{display:flex;align-items:center;justify-content:center;gap:9px;font:600 17px/1 Poppins,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:14px}#vj .tx small svg{position:static;width:18px;height:18px}#vj .tx small b{margin:0 -8px;font-weight:600}
 #vj .tx{font-size:min(9.4vw,40px);line-height:1.12}
 #vj .muro{position:absolute;inset:0;will-change:transform}
 #vj p small{display:block;font:600 16px/1.5 Poppins,system-ui,sans-serif;margin-top:8px}
@@ -269,7 +270,11 @@ function adorna(k){
 }
 
 const limpia=s=>(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
-// ?luz=dia muestra la ciudad de día
+// el paisaje sale de día o de noche según la hora real de esa ciudad; ?luz=dia o ?luz=noche lo fijan
+const ZONA={tokio:'Asia/Tokyo',paris:'Europe/Paris',londres:'Europe/London',italia:'Europe/Rome',madrid:'Europe/Madrid',cdmx:'America/Mexico_City',lisboa:'Europe/Lisbon',nyc:'America/New_York',japon:'Asia/Seoul',chamonix:'Europe/Paris',belgica:'Europe/Brussels'};
+const reloj=k=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:ZONA[k],hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date)}catch{return''}};
+const ASTRO=[`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" fill="#FFF3E4"/></svg>`,`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FFDC5E"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800" stroke="#FFDC5E" stroke-width="2" stroke-linecap="round"/></svg>`];
+let esDia=false;
 let luz=(()=>{try{return limpia(new URLSearchParams(location.search).get('luz'))}catch{return''}})();
 let pide=(()=>{try{return limpia(new URLSearchParams(location.search).get('ciudad')||decodeURIComponent(location.hash.slice(1)))}catch{return''}})();
 const clave=k=>Object.hasOwn(ALIAS,k)?ALIAS[k]:k,avisa=k=>{adorna(k);window.AKX_DESTINO=k;dispatchEvent(new CustomEvent('akymbo:destino',{detail:k}))};
@@ -285,9 +290,9 @@ function abre(){
   if(vj)return;const deLiga=!!pide,k=pide?clave(pide):sorteo();pide='';
   if(!Object.hasOwn(PAIS,k)){if(CONBEBIDA.includes(k))avisa(k);return} // sin historia: directo al menú, con su bebida
   if(quieto){avisa(k);return}
-  anterior=k;const sol=luz==='dia',H=PAIS[k],pa=deLiga&&PASE[k];document.documentElement.classList.add('vj-fijo');
+  anterior=k;const hora=reloj(k),h0=parseInt(hora)||0,sol=esDia=luz?luz==='dia':h0>=7&&h0<19,H=PAIS[k],pa=deLiga&&PASE[k];document.documentElement.classList.add('vj-fijo');
   vj=document.createElement('div');vj.id='vj';vj.setAttribute('role','dialog');vj.setAttribute('aria-label','Tu vuelo a '+H.n);
-  vj.innerHTML=`<div class="col" style="background:${sol?CIELO_DIA[0]:H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx"><span aria-hidden="true">${'Bienvenido a bordo'.split(' ').map((w,j)=>`<span class="pal">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ')}</span>${deLiga?'':`<small>Te tocó ${H.n}</small>`}</p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button class="son"></button><button class="ir">Ir al menú</button></div>`;
+  vj.innerHTML=`<div class="col" style="background:${sol?CIELO_DIA[0]:H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx"><span aria-hidden="true">${'Bienvenido a bordo'.split(' ').map((w,j)=>`<span class="pal">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ')}</span><small>${H.n}${ASTRO[+sol]}${hora.replace(':','<b>:</b>')}</small></p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button class="son"></button><button class="ir">Ir al menú</button></div>`;
   document.documentElement.append(vj);$('.ir',vj).onclick=()=>cierra(true);mudo=true;puesto=false;icono();
   const son=$('.son',vj),toca=e=>{if(!e.target.closest('button')&&mudo&&!callado)prende()};let callado=false;
   son.onclick=()=>{if(mudo){callado=false;prende()}else{callado=true;mudo=true;vol.gain.value=0;icono()}};vj.addEventListener('touchend',toca);vj.addEventListener('click',toca);prende();
@@ -309,8 +314,8 @@ function abre(){
   const LE=[...vj.querySelectorAll('.tx i')],me=$('.tx small',vj),saluda=t=>{
     // cada letra sube y cae en su lugar, luego quedan flotando como ola
     LE.forEach((e,i)=>{const p=P(t,i*.055,i*.055+.5),b=brota(p),ola=Math.sin(t*2.6-i*.42)*3.2*P(t,1.5,2.1);e.style.opacity=Math.min(1,p*3);e.style.transform=`translateY(${(1-b)*46+ola}px) rotate(${(1-b)*(i%2?16:-16)}deg) scale(${.55+.45*b})`});
-    if(me){const p=sale(P(t,1.15,1.6));me.style.opacity=p;me.style.transform=`translateY(${(1-p)*14}px)`}};
-  medio(tx,((h*AN/390-AL)*.33+AL-62)*W/AN,.27);medio(pas,cy+hh/2+w*.17);const vin=$('.vin',vj);pinta(0);requestAnimationFrame(()=>{if(vj===yo)t0=performance.now()});
+    if(me){const p=sale(P(t,1.15,1.6));me.style.opacity=p;const dos=me.querySelector('b');if(dos)dos.style.opacity=t%1<.55?1:.25;me.style.transform=`translateY(${(1-p)*14}px)`}};
+  medio(tx,((h*AN/390-AL)*.33+668)*W/AN,0);tx.style.transform='none';medio(pas,cy+hh/2+w*.17);const vin=$('.vin',vj);pinta(0);requestAnimationFrame(()=>{if(vj===yo)t0=performance.now()});
   const cuadro=n=>{if(vj!==yo)return;corre=requestAnimationFrame(cuadro);const r=t0?(n-t0)/1000:0;pinta(r);if(r>FIN)cierra(false)};
   corre=requestAnimationFrame(cuadro);
 }
