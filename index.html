@@ -236,13 +236,22 @@
       <sc-if value="{{ viajeOn }}" hint-placeholder-val="">
       <div id="tu-bebida" style="scroll-margin-top:14px"></div>
       <div style="padding:8px 22px 2px">
-        <div style="display:grid;grid-template-columns:40% 1fr;align-items:center;border-radius:22px;background:#E6F3FF;padding:18px 16px 18px 10px;gap:12px;text-align:left;animation:akx-rise .5s ease both">
-          <img src="{{ viajeImg }}" alt="{{ viajeBebida }}" style="width:100%;height:{{ viajeAlto }};object-fit:contain;display:block">
-          <div style="min-width:0">
-            <div style="color:#2741CF;font-weight:600;font-size:13px;line-height:1.3">{{ viajeTitulo }}</div>
-            <div style="font-family:'Margo','Poppins';font-weight:500;color:#0C2A77;font-size:min(4.9vw,20px);line-height:1.15;letter-spacing:normal;margin-top:5px">{{ viajeBebida }}</div>
-            <p style="color:#4A5876;font-weight:500;font-size:13px;line-height:1.45;margin:6px 0 0">{{ viajeDesc }}</p>
-            <div style="color:#0C2A77;font-weight:800;font-size:17px;line-height:1;margin-top:10px">{{ viajePrecio }}</div>
+        <div style="border-radius:22px;overflow:hidden;background:#E6F3FF;text-align:left;animation:akx-rise .5s ease both">
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#2741CF;color:#fff;padding:11px 18px;font-weight:600;font-size:13px;line-height:1.3">
+            <span>Pase de abordar</span>
+            <span style="display:flex;align-items:center;gap:7px">Akymbo Air<svg viewBox="-21 -21 42 42" width="19" height="19" aria-hidden="true"><path transform="rotate(-45)" d="M20 0C20 -3 16 -4 12 -4H5L-5 -18H-9L-4 -4H-12L-16 -9H-19L-17 0L-19 9H-16L-12 4H-4L-9 18H-5L5 4H12C16 4 20 3 20 0Z" fill="#fff"></path></svg></span>
+          </div>
+          <div style="display:grid;grid-template-columns:40% 1fr;align-items:center;padding:18px 16px 20px 10px;gap:12px">
+            <img src="{{ viajeImg }}" alt="{{ viajeBebida }}" style="width:100%;height:{{ viajeAlto }};object-fit:contain;display:block;filter:{{ viajeSombra }}">
+            <div style="min-width:0">
+              <div style="color:#2741CF;font-weight:600;font-size:13px;line-height:1.3">{{ viajeTitulo }}</div>
+              <div style="font-family:'Margo','Poppins';font-weight:500;color:#0C2A77;font-size:min(4.9vw,20px);line-height:1.15;letter-spacing:normal;margin-top:5px">{{ viajeBebida }}</div>
+              <p style="color:#4A5876;font-weight:500;font-size:13px;line-height:1.45;margin:6px 0 0">{{ viajeDesc }}</p>
+            </div>
+          </div>
+          <div style="position:relative;display:flex;justify-content:space-between;gap:10px;background:#00BFFF;border-top:2px dashed #fff;padding:12px 20px 13px">
+            <span style="position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#fff"></span><span style="position:absolute;right:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#fff"></span>
+            <div style="min-width:0"><div style="font-size:11px;font-weight:600;line-height:1.2;color:#0C2A77">Vuelo</div><div style="font-size:15px;font-weight:800;line-height:1.25;color:#0C2A77;white-space:nowrap">{{ paseVuelo }}</div></div><div style="min-width:0"><div style="font-size:11px;font-weight:600;line-height:1.2;color:#0C2A77">Puerta</div><div style="font-size:15px;font-weight:800;line-height:1.25;color:#0C2A77;white-space:nowrap">{{ pasePuerta }}</div></div><div style="min-width:0"><div style="font-size:11px;font-weight:600;line-height:1.2;color:#0C2A77">Asiento</div><div style="font-size:15px;font-weight:800;line-height:1.25;color:#0C2A77;white-space:nowrap">1A</div></div><div style="min-width:0"><div style="font-size:11px;font-weight:600;line-height:1.2;color:#0C2A77">Precio</div><div style="font-size:15px;font-weight:800;line-height:1.25;color:#0C2A77;white-space:nowrap">{{ viajePrecio }}</div></div>
           </div>
         </div>
         <button onClick="{{ abrePase }}" style="display:block;margin:4px auto 0;min-height:44px;padding:0 16px;border:none;background:transparent;color:#2741CF;font-family:'Poppins';font-weight:600;font-size:14px;cursor:pointer">Descubrir otra bebida</button>
@@ -1469,12 +1478,14 @@ class Component extends DCLogic {
       paseLinea1: vista ? 'Descubre' : 'Descubre tu',
       paseLinea2: porVer ? VJ[4] + ' especial' : vista ? 'otra bebida' : 'bebida especial',
       paseDestino: enViaje && !vista ? VJ[0] : '???',
-      paseVuelo: ({ tokio:'AK 81', paris:'AK 33' })[porVer ? this.state.viaje : ''] || 'AK 2026',
-      pasePuerta: ({ tokio:'M7', paris:'C4' })[porVer ? this.state.viaje : ''] || 'B7',
+      paseVuelo: ({ tokio:'AK 81', paris:'AK 33' })[this.state.viaje] || 'AK 2026',
+      pasePuerta: ({ tokio:'M7', paris:'C4' })[this.state.viaje] || 'B7',
       abrePase: () => { if(!porVer){ this.openCheckin(); return; } this.setState({ bebidaVista:true }); setTimeout(function(){ const e = document.getElementById('tu-bebida'); if(e) e.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); },
       viajePie: enViaje ? './viaje/pie-' + this.state.viaje + '.svg' : '',
       viajeTitulo: conProducto ? 'Tu ' + VJ[4] + ' de ' + VJ[0] : '',
       viajeAlto: '150px',
+      // CDMX y Lisboa ya traen su sombra en la foto
+      viajeSombra: ['cdmx','lisboa'].includes(this.state.viaje) ? 'none' : 'drop-shadow(0 3px 3px rgba(12,42,119,.22)) drop-shadow(0 12px 11px rgba(12,42,119,.3))',
       viajeImg: conProducto ? './viaje/bebida-' + this.state.viaje + '.webp' : './logo_akymbo.svg',
       viajeBebida: conProducto ? VJ[1] : '',
       viajeDesc: conProducto ? VJ[2] : '',
