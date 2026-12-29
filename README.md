@@ -31,7 +31,6 @@ Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se
 - Cualquier otra ciudad abre el menú normal.
 - Los paisajes están en `viaje.js`: Tokio en `PAIS`, los demás en `VI`. Los edificios están en `IC` y lo que pasa por el agua en `MV`.
 - Los datos del pase (vuelo, puerta y hora) están en `viaje.js`, en `PASE`, y para el pase de adentro del menú en `index.html`, en `paseVuelo` y `pasePuerta`.
-- Lo que cae sobre el menú (cerezos, lluvia, confeti) está en `viaje.js`, en `CAE`.
 - El paisaje del final del menú es `viaje/pie-CIUDAD.svg`.
 - El pase "Descubre tu bebida especial" muestra la bebida al tocarlo. Después dice "Descubre otra bebida" y abre las preguntas.
 - El pase "Haz check in" manda a la reseña de Google Maps de Coyoacán o Narvarte. Para otra sucursal, copia un botón en `index.html` y cambia su `placeid`.

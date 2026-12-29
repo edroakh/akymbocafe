@@ -39,14 +39,13 @@ const PAIS={tokio:{n:'Tokio',cielo:'#0C1A6B',
   <g data-i="c4"><g transform="translate(18 ${v}) scale(1.5) translate(0 ${-v})"><path d="M-140 ${v+34}V${v-22}Q-10 ${v-46} 74 ${v-22}Q132 ${v-4} 168 ${v+12}Q60 ${v+34} -140 ${v+34}Z" fill="#17237E"/>${copa(-4,v-20,.95)}<g transform="translate(58 ${v-24}) scale(1.08)">${pag}</g>${copa(16,v-14,1.15)}${copa(104,v-4,1.05)}${copa(132,v+6,.8)}${copa(80,v+4,.75)}</g></g>
   <g data-i="barca"><path d="M-30 0H30Q24 12 14 12H-14Q-24 12 -30 0Z" fill="#0F1A66"/><path d="M-14 0V-13H12V0Z" fill="#3A2A86"/><path d="M-19 -13Q-1 -23 17 -13Z" fill="#FF7A5C"/><rect x="-9" y="-9" width="6" height="6" fill="#FFD98A"/><rect x="1" y="-9" width="6" height="6" fill="#FFD98A"/><circle cx="24" cy="-7" r="4" fill="#FFD98A"/><path d="M-24 17H22M-12 22H12" stroke="#FFD98A" stroke-width="2" stroke-linecap="round" opacity=".55"/></g>
   <g data-i="rama"><g transform="translate(0 ${-dy}) scale(1.32)"><path d="M-40 ${h*.045}Q60 ${h*.075} 118 ${h*.06}Q160 ${h*.052} 206 ${h*.085}M60 ${h*.068}Q88 ${h*.11} 134 ${h*.125}M8 ${h*.058}Q18 ${h*.12} 52 ${h*.165}" stroke="#2A1650" stroke-width="6" fill="none" stroke-linecap="round"/>${[[205,.086,1.5],[184,.07,1.2],[160,.056,1.7],[136,.066,1.1],[112,.05,1.5],[134,.126,1.6],[112,.118,1.2],[92,.1,1.5],[52,.166,1.6],[36,.142,1.3],[22,.115,1.6],[74,.058,1.6],[44,.076,1.3],[10,.05,1.9],[58,.036,1.3],[148,.142,.9],[66,.186,.9]].map((q,i)=>flor(q[0],h*q[1],q[2],i*31)).join('')}</g></g>
-  <rect x="-60" y="${h-120}" width="740" height="1400" fill="url(#baj)"/>
-  ${Array.from({length:14},(_,i)=>`<g data-i="pet${i}"><path d="M0 -6C4 -4 5 0 0 6 -5 0 -4 -4 0 -6z" fill="#FFC9DC"/></g>`).join('')}</g>`},
+  <rect x="-60" y="${h-120}" width="740" height="1400" fill="url(#baj)"/></g>`},
  mueve:(t,T,h)=>{const v=AL*.66,z=sale(P(t,0,4.8)),cap=(i,d)=>{const s=1+d*z;T.pon(i,`translate(${AN/2*(1-s)} ${v*(1-s)}) scale(${s})`)};
   cap('c0',.02);cap('c1',.04);cap('c2',.06);cap('c3',.09);cap('c4',.14);cap('ref',.09);
   T.pon('n1',`translate(${mez(-30,34,t/5)} 0)`);T.pon('ref2',`translate(${Math.sin(t*1.3)*8} 0)`);T.pon('barca',`translate(${mez(372,318,t/5)} ${v+88+Math.sin(t*1.8)*1.800}) scale(1.4)`);
   T.pon('avioncito',`translate(${mez(330,600,P(t,.6,4.9))} ${mez(v-362,v-428,P(t,.6,4.9))}) rotate(-13) scale(1.3)`);T.pon('rama',`translate(${mez(-60,0,z)} ${mez(-46,0,z)}) rotate(${Math.sin(t*1.1)*.8})`);
   T.el.punta.setAttribute('opacity',Math.sin(t*5)>0?1:.35);
-  for(let i=0;i<14;i++){const q=(t*.075+i*.127+.05)%1;const dy=(h-AL)*.33,y=q*(dy+AL-40)-dy;T.el['pet'+i].setAttribute('opacity',1-P(y,AL-190,AL-70));T.pon('pet'+i,`translate(${(i*61+t*34+Math.sin(t*1.4+i)*16)%680-30} ${y}) rotate(${t*45+i*50}) scale(1.5)`)}}}};
+  }}};
 
 /* ---------- piezas para dibujar ciudades ---------- */
 const V=515,r0=(x,y,w,h,c,k=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${k?` rx="${k}"`:''}/>`,pa=(d,c,x='')=>`<path d="${d}" fill="${c}"${x}/>`,ci=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,li=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,gr=(x,y,s,h)=>`<g transform="translate(${x} ${y}) scale(${s})">${h}</g>`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -184,22 +183,21 @@ belgica:{n:'Bélgica',cielo:['#0D1968','#2F3FB4','#7A72DA','#DE9AC0','#FFC493'],
  mv:['cisne',400,340,92,1.35],ref:[466,'#FFB86A']}
 };
 const VISTA=(k,c)=>({n:c.n,cielo:c.cielo[0],
- dibuja:alto=>{const h=AL,dy=(alto-AL)*.33,r=azar(77),L=c.luna,s=c.cielo,hoja=CAE[k];
+ dibuja:alto=>{const h=AL,dy=(alto-AL)*.33,r=azar(77),L=c.luna,s=c.cielo;
   return`<defs><linearGradient id="cie" x1="0" y1="0" x2="0" y2="1">${[0,.42,.7,.88,1].map((o,i)=>`<stop offset="${o}" stop-color="${s[i]}"/>`).join('')}</linearGradient><linearGradient id="agu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.hielo?'#A9BEF2':'#8F86DC'}"/><stop offset=".3" stop-color="${c.hielo?'#5F82DC':'#3E54C6'}"/><stop offset="1" stop-color="#0B1660"/></linearGradient><radialGradient id="hal"><stop offset="0" stop-color="#FFB37A" stop-opacity=".5"/><stop offset="1" stop-color="#FFB37A" stop-opacity="0"/></radialGradient><radialGradient id="lun"><stop offset=".3" stop-color="#FFF3E4" stop-opacity=".35"/><stop offset="1" stop-color="#FFF3E4" stop-opacity="0"/></radialGradient><linearGradient id="baj" gradientUnits="userSpaceOnUse" x1="0" y1="${h-120}" x2="0" y2="${h+560}"><stop offset="0" stop-color="#0B1A74" stop-opacity="0"/><stop offset=".19" stop-color="#0B1F86"/><stop offset="1" stop-color="#0C46D8"/></linearGradient></defs>
   <g transform="translate(0 ${dy})"><rect x="-60" y="${-dy-60}" width="740" height="${dy+62}" fill="${s[0]}"/><rect x="-60" y="0" width="740" height="${V+2}" fill="url(#cie)"/>
   <g data-i="c0">${rep(34,()=>`<circle cx="${r()*620}" cy="${r()*(V*.42+dy)-dy}" r="${.7+r()*.9}" fill="#fff" opacity="${.45+r()*.5}"/>`)}${ci(L[0],L[1],L[2]*2.2,'url(#lun)')}${ci(L[0],L[1],L[2],'#FFF3E4')}<g data-i="avioncito"><path d="M-15 0Q-13 -3 -4 -3L-9 -10H-6L4 -3H11Q16 -2 16 0Q15 2 10 2H4L-5 9H-8L-4 2H-12L-16 -5H-14Z" fill="#101C6B"/></g></g>
   <g data-i="n1">${nube(130,V-214,.6,'#FFE3E6',.55)}${nube(560,V-250,.55,'#FFE3E6',.5)}</g><g data-i="c1">${c.c1()}</g><g data-i="c2">${c.c2()}</g><g data-i="c3">${c.c3()}</g>
   <path d="M-60 ${V}H690V${h+4}H-60Z" fill="url(#agu)"/><g data-i="ref">${rep(8,i=>r0(c.ref[0]-(44-i*4.2),V+7+i*13,88-i*8.4,5,c.ref[1],2.5).replace('/>',` opacity="${.7-i*.075}"/>`))}</g><g data-i="ref2" opacity=".45">${olas}</g>
   ${c.mv[5]===-1?`<g data-i="c4">${c.c4()}</g><g data-i="barca">${MV[c.mv[0]]}</g>`:c.alto?`<g data-i="c4">${c.c4()}</g><g data-i="barca">${MV[c.mv[0]]}</g>`:`<g data-i="c4">${c.c4()}</g><g data-i="barca">${MV[c.mv[0]]}${li('M-34 19H30M-16 25H18',c.ref[1],2).replace('/>',' opacity=".5"/>')}</g>`}
-  <g data-i="rama"><g transform="translate(0 ${-dy}) scale(1.32)">${RAMA(c.hoja,h)}</g></g><rect x="-60" y="${h-120}" width="740" height="1400" fill="url(#baj)"/>
-  ${rep(14,i=>`<g data-i="pet${i}">${hoja[i%hoja.length]}</g>`)}</g>`},
+  <g data-i="rama"><g transform="translate(0 ${-dy}) scale(1.32)">${RAMA(c.hoja,h)}</g></g><rect x="-60" y="${h-120}" width="740" height="1400" fill="url(#baj)"/></g>`},
  mueve:(t,T,h)=>{const e=T.el,z=sale(P(t,0,4.8)),cap=(i,d)=>{const s=1+d*z;T.pon(i,`translate(${AN/2*(1-s)} ${V*(1-s)}) scale(${s})`)},m=c.mv,L=c.luna,p=P(t,.5,5);
   cap('c0',.02);cap('c1',.04);cap('c2',.06);cap('c3',.09);cap('ref',.09);cap('c4',c.alto?0:m[5]===-1?0:.12);
   T.pon('n1',`translate(${mez(-30,34,t/5)} 0)`);T.pon('ref2',`translate(${Math.sin(t*1.3)*8} 0)`);const x=mez(m[1],m[2],t/5),aire=m[5]===-1;
   T.pon('barca',aire?`translate(${x} ${V-240-(x+80)*180/840+33}) rotate(${Math.sin(t*1.6)*2} 0 -30) scale(${m[4]})`:`translate(${x} ${V+m[3]+(c.alto?0:Math.sin(t*1.8)*1.8)}) scale(${m[4]})`);
   T.pon('avioncito',`translate(${mez(L[0]-150,L[0]+130,p)} ${mez(L[1]+34,L[1]-30,p)}) rotate(-13) scale(1.3)`);T.pon('rama',`translate(${mez(-60,0,z)} ${mez(-46,0,z)}) rotate(${Math.sin(t*1.1)*.8})`);
   if(e.punta)e.punta.setAttribute('opacity',Math.sin(t*5)>0?1:.35);if(e.haz)T.pon('haz',`rotate(${mez(-26,40,t/5)})`);if(e.giro)T.pon('giro',`rotate(${t*7})`);
-  for(let i=0;i<14;i++){const q=(t*.075+i*.127+.05)%1,dy=(h-AL)*.33,y=q*(dy+AL-40)-dy;e['pet'+i].setAttribute('opacity',.95*(1-P(y,AL-190,AL-70)));T.pon('pet'+i,`translate(${(i*61+t*34+Math.sin(t*1.4+i)*16)%680-30} ${y}) rotate(${t*45+i*50}) scale(.85)`)}}});
+  }});
 /* ---------- la misma ciudad, de día ---------- */
 const CIELO_DIA=['#2F86EE','#5EABF8','#93CBFC','#C9E6FE','#FFF0DC'];
 const CD={'#0C1A6B':'#2F86EE','#2741B8':'#5EABF8','#6C7BE4':'#93CBFC','#C79BE0':'#C9E6FE','#FFB7B0':'#FFF0DC',
@@ -241,33 +239,7 @@ html.vj-fijo,html.vj-fijo body{overflow:hidden!important;height:100%}
 #vj .son svg{position:static;width:20px;height:20px}
 #vj button:focus-visible{outline:3px solid #00BFFF;outline-offset:3px}
 #vj-av{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}#vj-av svg{position:absolute;left:0;top:0;will-change:transform}
-#vj-cae{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden;opacity:.9}
-#vj-cae i{position:absolute;top:0;will-change:transform}#vj-cae b{display:block;animation:vjmece 3s ease-in-out infinite alternate}#vj-cae svg{display:block}
-@keyframes vjcae{from{transform:translateY(-6vh)}to{transform:translateY(106vh)}}@keyframes vjmece{from{transform:translateX(-7px) rotate(-50deg)}to{transform:translateX(7px) rotate(70deg)}}
 `;document.head.append(css);
-
-/* ---------- un detalle de cada ciudad cae sobre el menú ---------- */
-const copo='<path d="M0 -9V9M-7.800 -4.500L7.800 4.500M-7.800 4.500L7.800 -4.500" stroke="#7FC4F5" stroke-width="2.200" stroke-linecap="round"/>';
-const CAE={
- tokio:['#FFB4CF','#FF9DBF','#FFCFE0'].map(c=>`<path d="M0 -9C6 -6 8 1 0 9C-8 1 -6 -6 0 -9Z" fill="${c}"/>`), // cerezo
- japon:['#FFC531','#F7B21A'].map(c=>`<path d="M0 9L-1 2C-9 2 -11 -4 -8 -8Q-4 -6 0 -9Q4 -6 8 -8C11 -4 9 2 1 2Z" fill="${c}"/>`), // ginkgo de Seúl
- cdmx:['#9B7BE0','#B79AF0'].map(c=>`<path d="M-3 -9Q0 -11 3 -9L4 2Q9 3 8 7Q4 10 0 7Q-4 10 -8 7Q-9 3 -4 2Z" fill="${c}"/>`), // jacaranda
- paris:['#FFC531','#00BFFF'].map(c=>`<path d="M0 -10Q1.500 -1.500 10 0Q1.500 1.500 0 10Q-1.500 1.500 -10 0Q-1.500 -1.500 0 -10Z" fill="${c}"/>`), // destellos de la torre
- londres:['#5FB4F2','#8CCBF8'].map(c=>`<path d="M0 -10C5 -3 6 1 6 4A6 6 0 0 1 -6 4C-6 1 -5 -3 0 -10Z" fill="${c}"/>`), // lluvia
- madrid:['#E5352B','#FF6A5C'].map(c=>`<path d="M0 10L-8 -3L-5 -4L-4 -8L-1 -6L1 -9L3 -6L6 -7L8 -3Z" fill="${c}"/>`), // clavel
- lisboa:['#3E8DEE','#6FA8F5'].map(c=>`<path d="M-11 0Q-3 -7 6 0L11 -5V5L6 0Q-3 7 -11 0Z" fill="${c}"/><circle cx="-6.500" cy="-1" r="1.200" fill="#fff"/>`), // sardinas
- italia:['#7DA35A','#9ABF74'].map(c=>`<path d="M0 -10Q6 0 0 10Q-6 0 0 -10Z" fill="${c}"/><path d="M0 -7V8" stroke="#fff" stroke-width="1" opacity=".7"/>`), // olivo
- nyc:['#FFC531','#083FD0','#FF6A5C'].map(c=>`<rect x="-3" y="-8" width="6" height="16" rx="1.500" fill="${c}"/>`), // confeti
- chamonix:[copo],
- belgica:['#E8A44A'].map(c=>`<rect x="-9" y="-9" width="18" height="18" rx="4" fill="${c}"/><path d="M-3 -7V7M3 -7V7M-7 -3H7M-7 3H7" stroke="#B9742A" stroke-width="1.800" stroke-linecap="round"/>`) // waffles
-};
-function adorna(k){
-  document.getElementById('vj-cae')?.remove();if(quieto||!Object.hasOwn(CAE,k))return;
-  const d=document.createElement('div'),r=azar(31),c=CAE[k];d.id='vj-cae';d.setAttribute('aria-hidden','true');
-  // doce al llegar y luego quedan cinco, para que el menú se lea bien
-  d.innerHTML=Array.from({length:12},(_,i)=>{const s=15+r()*8,lado=i%2?86+r()*8:2+r()*8;return`<i style="left:${lado}%;animation:vjcae ${8+r()*5}s linear ${i<5?-r()*3+i*1.6:r()*2.500}s ${i<5?'infinite':1} both"><b style="animation-duration:${2.6+r()*1.8}s"><svg width="${s}" height="${s}" viewBox="-12 -12 24 24">${c[i%c.length]}</svg></b></i>`}).join('');
-  document.documentElement.append(d);
-}
 
 const limpia=s=>(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
 // el paisaje sale de día o de noche según la hora real de esa ciudad; ?luz=dia o ?luz=noche lo fijan
@@ -277,7 +249,7 @@ const ASTRO=[`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.
 let esDia=false;
 let luz=(()=>{try{return limpia(new URLSearchParams(location.search).get('luz'))}catch{return''}})();
 let pide=(()=>{try{return limpia(new URLSearchParams(location.search).get('ciudad')||decodeURIComponent(location.hash.slice(1)))}catch{return''}})();
-const clave=k=>Object.hasOwn(ALIAS,k)?ALIAS[k]:k,avisa=k=>{adorna(k);window.AKX_DESTINO=k;dispatchEvent(new CustomEvent('akymbo:destino',{detail:k}))};
+const clave=k=>Object.hasOwn(ALIAS,k)?ALIAS[k]:k,avisa=k=>{window.AKX_DESTINO=k;dispatchEvent(new CustomEvent('akymbo:destino',{detail:k}))};
 const ZOOM=2.35,ABRE=1.5,FIN=7; // segundos: empieza el zoom, cuánto tarda en abrirse la ventanilla y cuándo llega el menú
 let vj=null,corre=0,t0=0,sale_=0,anterior='';
 /* destino al azar: en el mismo teléfono no se repite hasta que salieron todos */
