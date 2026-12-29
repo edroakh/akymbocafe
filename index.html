@@ -22,7 +22,6 @@
 </svg>
 </template>
 <helmet>
-<meta name="ext-resource-dependency" content="./img/banner-traveler.webp">
 <meta name="ext-resource-dependency" content="./img/cover-frappes.webp">
 <meta name="ext-resource-dependency" content="./img/cover-heladas.webp">
 <meta name="ext-resource-dependency" content="./img/cover-smoothies.webp">
@@ -109,7 +108,6 @@
 <meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-matcha.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-mocha.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-taro.webp">
-<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-hojicha-horchata.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-hot-caramel.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-infusiones.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-latte.webp">
@@ -128,7 +126,6 @@
 <meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-chicken-berry.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-chilaquil-toast.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-croissant-americano.webp">
-<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-dubai-croiffle.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-english-morning-bun.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-jugo-acai-berrie.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-jugo-verde.webp">
@@ -143,11 +140,6 @@
 <meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-matcha.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-oreo.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-taro.webp">
-<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-budapest-pork-sandwich.webp">
-<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-cacao-brew.webp">
-<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-dubai-croiffle.webp">
-<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-english-morning-bun.webp">
-<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-hojicha-horchata.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-crepas-manhattan.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-crepas-parisina.webp">
 <meta name="ext-resource-dependency" content="./img/slots/akx-crepas-marsella.webp">
@@ -954,21 +946,6 @@ class Component extends DCLogic {
   }
   build(){
     const RAW = [
-      { id:'traveler', nav:'Nueva temporada', title:'TRAVELER SEASON', accent:'#26A9E0',
-        kicker:'Nueva temporada',
-        banner:'img/banner-traveler.webp',
-        sub:'Una edición de temporada inspirada en destinos por descubrir.',
-        cta:'Ver Traveler Season',
-        groups:[
-          { label:'Traveler Season', items:[
-            {n:'Cacao Brew', p:95, b:['NUEVO'], d:'Destino: Oaxaca. Cold brew de la casa con cacao de Oaxaca.'},
-            {n:'Hojicha Horchata', p:95, b:['NUEVO'], d:'Destino: Kyoto. Horchata de la casa con hojicha.'},
-            {n:'Budapest Pork Sandwich', p:170, b:['NUEVO'], d:'Jugoso pulled pork bañado en salsa de paprika, con pimientos asados y queso Monterrey.'},
-            {n:'English Morning Bun', p:130, b:['NUEVO'], d:'Pan brioche con huevo y queso Monterrey fundido, tocino crujiente, salchicha inglesa y jitomates asados.'},
-            {n:'Dubai Croiffle', p:135, b:['NUEVO'], d:'Croiffle crujiente con crema de pistache, kataifi, chocolate y trozos de pistache.'},
-          ]},
-        ],
-      },
       { id:'bebidas', nav:'Bebidas', title:'BEBIDAS', accent:'#1B4DE3',
         sub:'Con café y sin café, nuestro menú te hará despegar a tu destino favorito',
         cta:'Ver menú de bebidas',
@@ -1075,10 +1052,6 @@ class Component extends DCLogic {
             {n:'Toscana Toast', p:150, dest:'Toscana', d:'Pesto sobre pan rústico, mozzarella fresco, hojas de albahaca y jitomate cherry asado.'},
             {n:'Málaga Toast', p:160, dest:'Málaga', d:'Base de queso de cabra, pera, jamón serrano, aceite de oliva y lluvia de pistaches.'},
             {n:'Chilaquil Toast', p:150, d:'Base de queso doble crema, láminas de aguacate, cebolla morada, crema de chilaquil y pollo deshebrado.'},
-          ]},
-          { label:'Traveler Season', items:[
-            {n:'English Morning Bun', p:130, b:['NUEVO'], d:'Pan brioche con huevo y queso Monterrey fundido, tocino crujiente, salchicha inglesa y jitomates asados.'},
-            {n:'Dubai Croiffle', p:135, b:['NUEVO'], d:'Croiffle crujiente con crema de pistache, kataifi, chocolate y trozos de pistache.'},
           ]},
         ],
       },
@@ -1461,7 +1434,7 @@ class Component extends DCLogic {
     const VJ = {
       tokio:['Tokio','Strawberry Matcha','El carácter del matcha con la frescura de la fresa.','$90','bebida',1],
       paris:['París','Crepa Parisina','Nutella rallada con chocolate.','$85','antojo'],
-      londres:['Londres','English Morning Bun','Pan brioche con huevo y queso Monterrey fundido, tocino crujiente, salchicha inglesa y jitomates asados.','$130','antojo'],
+      londres:['Londres','Club','Pollo a la plancha, jamón de pavo, tocino y queso Monterrey Jack.','$160','antojo'],
       madrid:['Madrid','Málaga Toast','Queso de cabra, pera, jamón serrano, aceite de oliva y lluvia de pistaches.','$160','antojo'],
       cdmx:['CDMX','Americano','Un clásico para recorrer la ciudad de punta a punta.','$45 / $60','bebida'],
       lisboa:['Lisboa','Chai Latte','Té negro, jengibre, canela y clavo con leche cremada.','$70 / $80','bebida'],

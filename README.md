@@ -11,7 +11,6 @@ Cada cambio que se guarda en la rama `main` se publica solo, en la misma liga: h
 3. Si el producto sale también en recomendados o en el pase de abordar, cambia ahí `price` o `drinkPrice`.
 4. Guarda (Commit). En un par de minutos aparece en la liga.
 
-El banner de Traveler Season (`img/banner-traveler.webp`) es una imagen y lleva precios dibujados.
 
 ## Cambiar una foto
 
