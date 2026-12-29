@@ -841,6 +841,14 @@
   };
   function evalDcLogic(src) {
     //! nosemgrep: eval-and-function-constructor
+    // Si la página no permite new Function, se carga como script normal.
+    try { new Function(""); } catch (e) {
+      const el = document.createElement("script");
+      window.__dcArgs = [StreamableLogic, getReact()];
+      el.textContent = "window.__dcOut=(function(DCLogic,StreamableLogic,React){" + src + '\n;return (typeof Component!=="undefined"&&Component)||undefined;})(__dcArgs[0],__dcArgs[0],__dcArgs[1]);';
+      document.head.append(el); el.remove();
+      return window.__dcOut;
+    }
     const fn = new Function(
       "DCLogic",
       "StreamableLogic",

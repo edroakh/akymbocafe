@@ -1,6 +1,6 @@
 # Menú digital de Akymbo Café
 
-Cada cambio que se guarda en la rama `main` se publica solo en Vercel, en la misma liga. Los chips NFC y los códigos QR no se tocan.
+Cada cambio que se guarda en la rama `main` se publica solo, en la misma liga: https://edroakh.github.io/akymbocafe/ Los chips NFC y los códigos QR no se tocan.
 
 ## Cambiar un precio
 
@@ -21,6 +21,20 @@ Reemplaza el archivo en `img/slots/` con el mismo nombre, en formato webp.
 
 Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se muestra una foto de los vasos.
 
+## Despegue y ligas por ciudad
+
+- Sin ciudad en la liga, el destino es sorpresa.
+- Con ciudad, vuela a esa: `?ciudad=tokio`. En minúsculas y sin acentos.
+- Ciudades listas: tokio, paris, londres, roma, madrid, cdmx, lisboa, nuevayork, seul, chamonix, belgica.
+- Si la ciudad todavía no tiene animación, se abre el menú normal.
+- Los datos de cada pase (vuelo, puerta y hora) están en `viaje.js`, en `PASE`.
+- La bebida o antojo de cada ciudad está en `index.html`, en `VJ`.
+- La clave interna `japon` es Seúl. Tokio es `tokio`.
+
+En Shopify (Contenido, Menús, Redirecciones de URL) cada pase impreso tiene su redirección, por ejemplo `/tokio` hacia `https://edroakh.github.io/akymbocafe/?ciudad=tokio`. Si algún día el menú cambia de casa, solo se cambia ahí el destino. Lo impreso no se toca.
+
+`herramientas/` guarda los dibujos y el efecto de cabina, para hacer ciudades nuevas.
+
 ## Importante
 
-No cambies el nombre ni el dominio del proyecto en Vercel: de eso depende la liga de los chips NFC.
+No borres las redirecciones de Shopify ni cambies el nombre del repositorio: de eso dependen los pases impresos.
