@@ -26,6 +26,7 @@ Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se
 - Despegas viendo por la ventanilla, se abre a un paisaje de la ciudad (1080 x 1360, lo demás es degradado), dice "Bienvenido a bordo" y unas nubes dan paso al menú. Son unos siete segundos, sin voz, con sonido de cabina (`viaje/motor.mp3` y `viaje/ding.mp3`). En el teléfono el sonido entra al tocar la pantalla.
 - Con ciudad en la liga: `?ciudad=tokio`. En minúsculas y sin acentos. Sin ciudad, sale uno de los paisajes listos.
 - Ciudades listas: tokio, paris, londres, roma, madrid, cdmx, lisboa, nuevayork, seul, chamonix, belgica.
+- Ligas cortas en Shopify, para QR y NFC: `akymbocafe.com/` más la ciudad, por ejemplo `akymbocafe.com/roma`.
 - Cualquier otra ciudad abre el menú normal.
 - Los paisajes están en `viaje.js`: Tokio en `PAIS`, los demás en `VI`. Los edificios están en `IC` y lo que pasa por el agua en `MV`.
 - Los datos del pase (vuelo, puerta y hora) están en `viaje.js`, en `PASE`, y para el pase de adentro del menú en `index.html`, en `paseVuelo` y `pasePuerta`.
