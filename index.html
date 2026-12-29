@@ -295,6 +295,11 @@
 
       <div style="padding:0 22px 40px"></div>
 
+      <!-- ===== PIE CON EL PAISAJE DEL DESTINO ===== -->
+      <sc-if value="{{ viajePie }}" hint-placeholder-val="">
+        <img src="{{ viajePie }}" alt="" style="width:100%;height:auto;display:block">
+      </sc-if>
+
     </div>
     </sc-if>
 
@@ -672,6 +677,11 @@
         <button onClick="{{ goHome }}" style="font-family:'Poppins';font-weight:700;font-size:14px;color:#1B4DE3;background:#fff;border:1.5px solid #DCE6FB;padding:12px 24px;border-radius:999px;cursor:pointer;transition:all .15s" style-hover="background:#EEF3FE">← Volver al inicio</button>
         <p style="margin:18px 0 0;color:#AEB8C8;font-size:11.5px;font-weight:600;line-height:1.5">Precios en pesos mexicanos · sujetos a cambio sin previo aviso.</p>
       </div>
+
+      <!-- ===== PIE CON EL PAISAJE DEL DESTINO ===== -->
+      <sc-if value="{{ viajePie }}" hint-placeholder-val="">
+        <img src="{{ viajePie }}" alt="" style="width:100%;height:auto;display:block">
+      </sc-if>
 
     </div>
     </sc-if>
@@ -1445,7 +1455,8 @@ class Component extends DCLogic {
       belgica:['Bélgica',this.DESTINOS.belgica.drink,'Nuestra mezcla de la casa con una cremosa capa de Lotus.',this.DESTINOS.belgica.drinkPrice,'bebida',1] }[this.state.viaje] || null, enViaje = VJ;
     return {
       viajeOn: enViaje ? true : '',
-      viajeBoton: window.AkymboViaje && (window.AkymboViaje.cuantas > 1 || !window.AkymboViaje.tiene(this.state.viaje)) ? 'Volar a otro destino' : 'Ver la historia otra vez',
+      viajePie: this.state.viaje === 'tokio' ? './viaje/pie-tokio.svg' : '',
+      viajeBoton: window.AkymboViaje && (window.AkymboViaje.cuantas > 1 || !window.AkymboViaje.tiene(this.state.viaje)) ? 'Volar a otro destino' : 'Despegar otra vez',
       viajeTitulo: enViaje ? 'Tu ' + VJ[4] + ' de ' + VJ[0] : '',
       viajeAlto: enViaje && !VJ[5] ? '200px' : '270px',
       viajeImg: enViaje ? './viaje/bebida-' + this.state.viaje + '.webp' : './logo_akymbo.svg',

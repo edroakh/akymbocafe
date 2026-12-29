@@ -21,15 +21,16 @@ Reemplaza el archivo en `img/slots/` con el mismo nombre, en formato webp.
 
 Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se muestra una foto de los vasos.
 
-## Historias y ligas por ciudad
+## Despegue y ligas por ciudad
 
-- Cada ciudad cuenta una historia de unos seis segundos, sin voz, y luego se abre el menú con su bebida.
-- Con ciudad en la liga: `?ciudad=tokio`. En minúsculas y sin acentos. Sin ciudad, sale una de las historias listas.
-- Historias listas: tokio.
-- Si la ciudad todavía no tiene historia, se abre el menú con su bebida arriba: paris, londres, roma, madrid, cdmx, lisboa, nuevayork, seul, chamonix, belgica.
+- Despegas viendo por la ventanilla, se abre a un paisaje de la ciudad (1080 x 1360, lo demás es degradado), dice "Bienvenido a bordo" y llega el menú. Son unos siete segundos, sin voz.
+- Con ciudad en la liga: `?ciudad=tokio`. En minúsculas y sin acentos. Sin ciudad, sale uno de los paisajes listos.
+- Paisajes listos: tokio.
+- Si la ciudad todavía no tiene paisaje, se abre el menú con su bebida arriba: paris, londres, roma, madrid, cdmx, lisboa, nuevayork, seul, chamonix, belgica.
 - Cualquier otra ciudad abre el menú normal.
-- Las historias están en `viaje.js`, en `HIST`: `textos` son las frases con sus segundos, `dibuja` es la escena y `mueve` la animación.
-- Los datos de cada pase (vuelo, puerta y hora) están en `viaje.js`, en `PASE`.
+- Los paisajes están en `viaje.js`, en `PAIS`. Los datos de cada pase, en `PASE`.
+- Lo que cae sobre el menú (cerezos, lluvia, confeti) está en `viaje.js`, en `CAE`.
+- El paisaje del final del menú es `viaje/pie-tokio.svg`. Para otra ciudad se agrega su archivo y se activa en `index.html`, en `viajePie`.
 - La bebida o antojo de cada ciudad está en `index.html`, en `VJ`.
 - La clave interna `japon` es Seúl. Tokio es `tokio`.
 
