@@ -276,11 +276,14 @@
       </sc-if>
 
 
-      <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="5">
+      <sc-for list="{{ portada }}" as="sec" hint-placeholder-count="5">
 
         <sc-if value="{{ sec.noBanner }}" hint-placeholder-val="{{ true }}">
         <div style="padding:30px 22px 6px;text-align:center;animation:akx-rise .5s ease both">
 
+          <sc-if value="{{ sec.saludo }}" hint-placeholder-val="">
+            <div style="color:#C3802C;font-weight:700;font-size:15px;line-height:1.3;margin:0 0 8px">{{ sec.saludo }}</div>
+          </sc-if>
           <sc-if value="{{ sec.hasLogo }}" hint-placeholder-val="">
             <img src="{{ sec.logo }}" alt="Kymbos" style="width:248px;max-width:78%;height:auto;display:block;margin:0 auto 4px">
           </sc-if>
@@ -291,7 +294,7 @@
           <p style="color:#5A6A86;font-weight:600;font-size:15px;line-height:1.45;max-width:300px;margin:12px auto 0">{{ sec.sub }}</p>
 
           <div style="display:flex;justify-content:center;align-items:center;margin:22px 0 24px;min-height:150px">
-            <img src="{{ sec.img }}" alt="{{ sec.title }}" style="width:100%;max-width:355px;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(20,40,90,.16))">
+            <img src="{{ sec.img }}" alt="{{ sec.title }}" style="width:100%;max-width:{{ sec.imgAncho }};height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(20,40,90,.16))">
           </div>
 
           <button onClick="{{ sec.open }}" style="font-family:'Poppins';font-weight:700;font-size:15px;color:#fff;background:#00BDFF;border:none;padding:14px 30px;border-radius:999px;box-shadow:0 12px 24px rgba(0,189,255,.26);cursor:pointer;transition:transform .15s,box-shadow .15s" style-hover="transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,189,255,.34)" style-active="transform:translateY(0) scale(.97)">{{ sec.cta }}</button>
@@ -1279,6 +1282,25 @@ class Component extends DCLogic {
       };
     });
   }
+  // Portada según la hora de CDMX. Para probar: ?hora=9, ?hora=14 o ?hora=19
+  horario(){
+    let h = NaN;
+    try{ h = parseInt(new URLSearchParams(location.search).get('hora'),10); }catch(e){}
+    if(!(h>=0 && h<24)){ try{ h = parseInt(new Intl.DateTimeFormat('en-GB',{ timeZone:'America/Mexico_City', hour:'2-digit', hourCycle:'h23' }).format(new Date()),10); }catch(e){ h = new Date().getHours(); } }
+    if(h>=5 && h<13) return { saludo:'Buenos días', orden:['desayuno','bebidas','alimentos','kymbos','crepas'] };
+    if(h>=13 && h<18) return { saludo:'A la hora de comer', imperdible:true, orden:['alimentos','bebidas','kymbos','crepas','desayuno'] };
+    return { saludo:'Para cerrar el día', orden:['kymbos','crepas','bebidas','alimentos','desayuno'] };
+  }
+  portada(){
+    const H = this.horario(), S = this.SECTIONS;
+    const lista = H.orden.map(function(id){ return S.find(function(x){ return x.id===id; }); }).filter(Boolean);
+    S.forEach(function(x){ if(lista.indexOf(x)<0) lista.push(x); });
+    return lista.map(function(x,i){
+      const y = Object.assign({}, x, { saludo: i===0 ? H.saludo : '', imgAncho:'355px' });
+      if(i===0 && H.imperdible) Object.assign(y, { title:'IMPERDIBLE', sub:'Brisket Sandwich, ahumado durante 12 horas. $190', cta:'Ver todos los alimentos', img:'img/slots/akx-alimentos-brisket-sandwich.webp', imgAncho:'270px' });
+      return y;
+    });
+  }
   go(id){ this.setState({ screen:id }); try{ window.scrollTo(0,0); }catch(e){} }
   goToProduct(slot){
     if(!slot) return;
@@ -1564,6 +1586,7 @@ class Component extends DCLogic {
       shareLabel: this.state.sharing ? 'Preparando tu pase…' : 'Compartir mi pase',
       showSection: showSection,
       sections: this.SECTIONS,
+      portada: this.portada(),
       goHome: () => this.goHome(),
       scrollMenu: () => this.scrollMenu(),
       activeTitle: active ? active.title : '',

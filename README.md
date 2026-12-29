@@ -20,6 +20,10 @@ Reemplaza el archivo en `img/slots/` con el mismo nombre, en formato webp.
 
 Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se muestra una foto de los vasos.
 
+## Portada según la hora
+
+Con la hora de CDMX: de 5:00 a 12:59 abre con desayunos, de 13:00 a 17:59 con el imperdible (Brisket) y alimentos, y de 18:00 en adelante con postres y crepas. No se esconde nada, solo cambia el orden. Horarios, saludo y orden están en `index.html`, en `horario()`; el imperdible, en `portada()` (si cambia el precio del Brisket, cámbialo también ahí). Para probar: `?hora=9`, `?hora=14`, `?hora=19`.
+
 ## Despegue y ligas por ciudad
 
 - Despegas viendo por la ventanilla, se abre a un paisaje de la ciudad (1080 x 1360, lo demás es degradado), dice "Bienvenido a bordo" y unas nubes dan paso al menú. Son unos siete segundos, sin voz, con sonido de cabina (`viaje/motor.mp3` y `viaje/ding.mp3`). En el teléfono el sonido entra al tocar la pantalla.
