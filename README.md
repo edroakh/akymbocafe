@@ -34,7 +34,7 @@ Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se
 - El paisaje del final del menú es `viaje/pie-CIUDAD.svg`.
 - El pase "Descubre tu bebida especial" muestra la bebida al tocarlo. Después dice "Descubre otra bebida" y abre las preguntas.
 - El pase "Haz check in" manda a la reseña de Google Maps de Coyoacán o Narvarte. Para otra sucursal, copia un botón en `index.html` y cambia su `placeid`.
-- La bebida o antojo de cada ciudad está en `index.html`, en `VJ`.
+- La bebida o antojo de cada ciudad está en `index.html`, en `VJ`. Una ciudad sin producto lleva solo su nombre, por ejemplo `japon:['Seúl']`: sale su animación y el pase abre las preguntas.
 - La clave interna `japon` es Seúl. Tokio es `tokio`.
 
 En Shopify (Contenido, Menús, Redirecciones de URL) cada pase impreso tiene su redirección, por ejemplo `/tokio` hacia `https://edroakh.github.io/akymbocafe/?ciudad=tokio`. Si algún día el menú cambia de casa, solo se cambia ahí el destino. Lo impreso no se toca.
