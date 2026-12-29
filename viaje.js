@@ -46,7 +46,7 @@ const PAIS={tokio:{n:'Tokio',cielo:'#0C1A6B',
   T.pon('n1',`translate(${mez(-30,34,t/5)} 0)`);T.pon('ref2',`translate(${Math.sin(t*1.3)*8} 0)`);T.pon('barca',`translate(${mez(372,318,t/5)} ${v+88+Math.sin(t*1.8)*1.800}) scale(1.4)`);
   T.pon('avioncito',`translate(${mez(330,600,P(t,.6,4.9))} ${mez(v-362,v-428,P(t,.6,4.9))}) rotate(-13) scale(1.3)`);T.pon('rama',`translate(${mez(-60,0,z)} ${mez(-46,0,z)}) rotate(${Math.sin(t*1.1)*.8})`);
   T.el.punta.setAttribute('opacity',Math.sin(t*5)>0?1:.35);
-  for(let i=0;i<14;i++){const q=(t*.075+i*.127+.05)%1;T.pon('pet'+i,`translate(${(i*61+t*34+Math.sin(t*1.4+i)*16)%680-30} ${q*h-(h-AL)*.33}) rotate(${t*45+i*50}) scale(1.5)`)}}}};
+  for(let i=0;i<14;i++){const q=(t*.075+i*.127+.05)%1;const dy=(h-AL)*.33,y=q*(dy+AL-40)-dy;T.el['pet'+i].setAttribute('opacity',1-P(y,AL-190,AL-70));T.pon('pet'+i,`translate(${(i*61+t*34+Math.sin(t*1.4+i)*16)%680-30} ${y}) rotate(${t*45+i*50}) scale(1.5)`)}}}};
 
 const css=document.createElement('style');css.textContent=`
 html.vj-fijo,html.vj-fijo body{overflow:hidden!important;height:100%}
@@ -54,16 +54,18 @@ html.vj-fijo,html.vj-fijo body{overflow:hidden!important;height:100%}
 #vj .col{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,440px);transform:translateX(-50%);overflow:hidden}
 #vj svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #vj p{position:absolute;margin:0;left:26px;right:26px;text-align:center;font-family:Margo,Poppins,sans-serif;font-weight:500;line-height:1.16;font-size:min(6.6vw,29px);text-wrap:balance}
-#vj .tx{left:36px;right:36px;bottom:calc(8.5% + env(safe-area-inset-bottom));display:grid;place-items:center;opacity:0;font-size:min(9.4vw,40px);line-height:1.12}
+#vj .tx{opacity:0;font-size:min(9.4vw,40px);line-height:1.12}
 #vj .muro{position:absolute;inset:0;will-change:transform}
-#vj .pase{top:auto;bottom:11%}#vj .pase small{display:block;font:600 16px/1.5 Poppins,system-ui,sans-serif;margin-top:8px}
+#vj .pase small{display:block;font:600 16px/1.5 Poppins,system-ui,sans-serif;margin-top:8px}
 #vj .vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 62% at 50% 41%,rgba(4,16,84,0) 55%,rgba(4,16,84,.42) 100%)}
 #vj button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0C2A77;color:#fff;font:600 14px/1 Poppins,system-ui,sans-serif;cursor:pointer}
+#vj .son{right:132px;width:44px;padding:0;display:grid;place-items:center}
+#vj .son svg{position:static;width:20px;height:20px}
 #vj button:focus-visible{outline:3px solid #00BFFF;outline-offset:3px}
-#vj-av{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}#vj-av i{position:absolute;top:-20vh;height:140vh;left:0;will-change:transform}#vj-av svg{position:absolute;left:0;top:0;will-change:transform}
+#vj-av{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}#vj-av svg{position:absolute;left:0;top:0;will-change:transform}
 #vj-cae{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden;opacity:.9}
 #vj-cae i{position:absolute;top:0;will-change:transform}#vj-cae b{display:block;animation:vjmece 3s ease-in-out infinite alternate}#vj-cae svg{display:block}
-@keyframes vjcae{from{transform:translateY(-6vh)}to{transform:translateY(106vh)}}@keyframes vjmece{from{transform:translateX(-14px) rotate(-50deg)}to{transform:translateX(14px) rotate(70deg)}}
+@keyframes vjcae{from{transform:translateY(-6vh)}to{transform:translateY(106vh)}}@keyframes vjmece{from{transform:translateX(-7px) rotate(-50deg)}to{transform:translateX(7px) rotate(70deg)}}
 `;document.head.append(css);
 
 /* ---------- un detalle de cada ciudad cae sobre el menú ---------- */
@@ -85,7 +87,7 @@ function adorna(k){
   document.getElementById('vj-cae')?.remove();if(quieto||!Object.hasOwn(CAE,k))return;
   const d=document.createElement('div'),r=azar(31),c=CAE[k];d.id='vj-cae';d.setAttribute('aria-hidden','true');
   // doce al llegar y luego quedan cinco, para que el menú se lea bien
-  d.innerHTML=Array.from({length:12},(_,i)=>{const s=15+r()*8,lado=i%2?68+r()*27:2+r()*27;return`<i style="left:${lado}%;animation:vjcae ${8+r()*5}s linear ${i<5?-r()*3+i*1.6:r()*2.500}s ${i<5?'infinite':1} both"><b style="animation-duration:${2.6+r()*1.8}s"><svg width="${s}" height="${s}" viewBox="-12 -12 24 24">${c[i%c.length]}</svg></b></i>`}).join('');
+  d.innerHTML=Array.from({length:12},(_,i)=>{const s=15+r()*8,lado=i%2?86+r()*8:2+r()*8;return`<i style="left:${lado}%;animation:vjcae ${8+r()*5}s linear ${i<5?-r()*3+i*1.6:r()*2.500}s ${i<5?'infinite':1} both"><b style="animation-duration:${2.6+r()*1.8}s"><svg width="${s}" height="${s}" viewBox="-12 -12 24 24">${c[i%c.length]}</svg></b></i>`}).join('');
   document.documentElement.append(d);
 }
 
@@ -100,8 +102,10 @@ function abre(){
   if(quieto){if(deLiga)avisa(k);return}
   anterior=k;const H=PAIS[k],pa=deLiga&&PASE[k];document.documentElement.classList.add('vj-fijo');
   vj=document.createElement('div');vj.id='vj';vj.setAttribute('role','dialog');vj.setAttribute('aria-label','Tu vuelo a '+H.n);
-  vj.innerHTML=`<div class="col" style="background:${H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx">Bienvenido a bordo</p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button>Ir al menú</button></div>`;
-  document.documentElement.append(vj);$('button',vj).onclick=()=>cierra(true);
+  vj.innerHTML=`<div class="col" style="background:${H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx">Bienvenido a bordo</p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button class="son"></button><button class="ir">Ir al menú</button></div>`;
+  document.documentElement.append(vj);$('.ir',vj).onclick=()=>cierra(true);mudo=true;puesto=false;icono();
+  const son=$('.son',vj),toca=e=>{if(!e.target.closest('button')&&mudo&&!callado)prende()};let callado=false;
+  son.onclick=()=>{if(mudo){callado=false;prende()}else{callado=true;mudo=true;vol.gain.value=0;icono()}};vj.addEventListener('touchend',toca);vj.addEventListener('click',toca);prende();
   const c=$('.col',vj),W=c.clientWidth,A=c.clientHeight,h=A/W*390,es=$('.es',vj);
   es.innerHTML=`<svg viewBox="0 0 ${AN} ${h*AN/390}" aria-hidden="true">${H.dibuja(h*AN/390)}<g transform="scale(${AN/390})"><g data-i="pista">${PISTA(h*.4)}</g><g data-i="nubes">${nube(120,h*.4-90,1.5,"#A9C2F5")}${nube(330,h*.4+10,1.8,"#DCE6FB")}${nube(90,h*.4+120,1.7,"#fff")}${nube(470,h*.4-60,1.9,"#fff")}</g><rect data-i="blanco" x="-60" y="-60" width="510" height="${h+120}" fill="#DCE6FB"/><g data-i="ala">${ALA(h*.4)}</g></g></svg>`;
   const el={};es.querySelectorAll('[data-i]').forEach(e=>el[e.dataset.i]=e);
@@ -109,7 +113,7 @@ function abre(){
   // ventanilla
   const w=W*.62,hh=w*1.42,x=(W-w)/2,cy=A*.4,y=cy-hh/2,rr=(m)=>{const a=x-m,b=y-m,ww=w+2*m,H2=hh+2*m,r=ww*.45;return`M${a+r} ${b}h${ww-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${H2-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-ww}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-H2}a${r} ${r} 0 0 1 ${r} ${-r}z`},an=(m,f)=>`<path fill-rule="evenodd" fill="${f}" d="${rr(m)}${rr(0)}"/>`,m=$('.muro',vj);
   m.innerHTML=`<svg viewBox="0 0 ${W} ${A}" style="overflow:visible"><path fill-rule="evenodd" fill="#0C46D8" d="M${-W} ${-A}h${W*3}v${A*3}h${-W*3}z${rr(-1)}"/>${an(w*.17,'#0736B4')}${an(w*.13,'#fff')}${an(w*.055,'#CBE9FF')}</svg>`;m.style.transformOrigin=`${W/2}px ${cy}px`;
-  const tx=$('.tx',vj),pas=$('.pase',vj),yo=vj,c4=h*.4;t0=0;
+  const tx=$('.tx',vj),pas=$('.pase',vj),medio=(e,a)=>{e.style.top=(a+A)/2-(A-a)*.04+'px';e.style.transform='translateY(-50%)'},yo=vj,c4=h*.4;t0=0;
   // despegue: corre la pista, sube la nariz, cruza las nubes y aparece la ciudad
   const vuela=r=>{const v=r<1.3?210*r*r:355+546*(r-1.3),sube=entra(P(r,1,2.2)),nar=suave(P(r,.85,1.7))-suave(P(r,2.1,3)),tie=(1-P(r,1,1.25))*P(r,.1,.6)*Math.sin(r*70)*1.1;
     T.ve('pista',r<2.1);T.pon('pista',`translate(0 ${tie}) rotate(${9*nar} 195 ${c4})`);T.pon('suelo',`translate(0 ${sube*430})`);T.pon('cerca',`translate(${-300-v} 0)`);T.pon('lejos',`translate(${-60-v*.16} 0)`);
@@ -117,20 +121,47 @@ function abre(){
     const a=suave(P(r,ZOOM,ZOOM+.9));T.ve('ala',a<1);T.pon('ala',`translate(${-260*a} ${tie*.6+230*a}) rotate(${-2.500*nar} 0 ${c4+190})`);el.foco.setAttribute('opacity',r%.7<.35?1:.25)};
   const pinta=r=>{const z=P(r,ZOOM,ZOOM+ABRE),e=z*z*(3-2*z);m.style.transform=`scale(${Math.pow(7.5,e).toFixed(3)})`;m.style.visibility=z>=1?'hidden':'';pas.style.opacity=1-P(r,ZOOM-.05,ZOOM+.4);vin.style.opacity=1-.75*z;
     vuela(r);H.mueve(Math.max(0,r-2),T,h*AN/390);tx.style.opacity=P(r,ZOOM+ABRE-.1,ZOOM+ABRE+.6)};
-  const vin=$('.vin',vj);pinta(0);requestAnimationFrame(()=>{if(vj===yo)t0=performance.now()});
+  medio(tx,((h*AN/390-AL)*.33+AL-50)*W/AN);medio(pas,cy+hh/2+w*.17);const vin=$('.vin',vj);pinta(0);requestAnimationFrame(()=>{if(vj===yo)t0=performance.now()});
   const cuadro=n=>{if(vj!==yo)return;corre=requestAnimationFrame(cuadro);const r=t0?(n-t0)/1000:0;pinta(r);if(r>FIN)cierra(false)};
   corre=requestAnimationFrame(cuadro);
 }
-/* un avión se lleva la escena y deja el menú */
+/* un banco de nubes sube, tapa la ciudad y al irse deja el menú */
+function banco(X,alto,m,sem,c){const r=azar(sem);let o=`<rect x="-20" y="${m}" width="${X+40}" height="${alto-2*m}" fill="${c}"/>`;for(const y of[m,alto-m])for(let x=-30;x<X+60;){const q=m*(.55+r()*.42);o+=`<circle cx="${x+q*.5}" cy="${y+(r()-.5)*m*.25}" r="${q}" fill="${c}"/>`;x+=q*1.05}return o}
 function cierra(rapido){
-  if(!vj||sale_)return;sale_=1;avisa(anterior);document.documentElement.classList.remove('vj-fijo');scrollTo(0,0);
-  const v=vj,X=innerWidth,Y=innerHeight,L=Math.min(X,440)*1.25,a=document.createElement('div');a.id='vj-av';
-  a.innerHTML=`<i style="width:${L*.34}px;background:#fff"></i><i style="width:${L*.12}px;background:#00BFFF"></i><svg width="${L}" height="${L*.62}" viewBox="0 0 400 248"><path d="M150 96L60 6H98L236 92Z" fill="#CBE9FF"/><path d="M28 60H58L96 104L70 118Z" fill="#00BFFF"/><path d="M52 100Q210 70 330 92Q392 104 394 124Q392 144 330 150Q180 164 84 140Q50 128 52 100Z" fill="#fff"/><path d="M60 126Q210 152 393 126Q390 144 330 150Q180 164 84 140Q64 134 60 126Z" fill="#CBE9FF"/><path d="M350 104Q376 108 384 118H352Z" fill="#083FD0"/>${Array.from({length:9},(_,i)=>`<circle cx="${136+i*22}" cy="112" r="6" fill="#083FD0"/>`).join('')}<path d="M206 128L92 240H140L278 132Z" fill="#fff"/><path d="M206 128L92 240H112L238 130Z" fill="#CBE9FF"/><ellipse cx="190" cy="176" rx="28" ry="13" fill="#00BFFF"/></svg>`;
-  document.documentElement.append(a);const[b1,b2,av]=a.children,ini=performance.now(),D=rapido?600:900,inc=Y*.22;
-  const paso=n=>{const p=lim((n-ini)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,x=mez(-L*1.1,X+L*1.2,e),sk=-Math.atan(2*inc/Y)*180/Math.PI;
-    v.style.clipPath=`polygon(${x+inc}px 0,${X+inc*9}px 0,${X+inc*9}px ${Y}px,${x-inc}px ${Y}px)`;
-    b1.style.transform=`translateX(${x-L*.34+2}px) skewX(${sk}deg)`;b2.style.transform=`translateX(${x-L*.46+3}px) skewX(${sk}deg)`;av.style.transform=`translate(${x-L*.42}px,${mez(Y*.62,Y*.2,e)}px) rotate(-13deg)`;
-    if(p<1)requestAnimationFrame(paso);else{cancelAnimationFrame(corre);v.remove();a.remove();vj=null;sale_=0}};requestAnimationFrame(paso);
+  if(!vj||sale_)return;sale_=1;const v=vj,X=innerWidth,Y=innerHeight,m=Math.min(120,Math.max(72,X*.2)),a=document.createElement('div'),D=rapido?1200:2100;a.id='vj-av';
+  // tres capas: la azul entra primero y se va al final, la blanca tapa todo
+  const capas=[[Y*1.3+m*5,'#8FC4FA',11],[Y*1.22+m*3.4,'#C4E2FE',29],[Y*1.14+m*2,'#fff',53]];
+  a.innerHTML=capas.map(([h,c,s])=>`<svg width="${X}" height="${h}" viewBox="0 0 ${X} ${h}" style="overflow:visible">${banco(X,h,m,s,c)}</svg>`).join('');
+  document.documentElement.append(a);calla(D/2200);const ini=performance.now(),H0=capas[0][0]+m;let listo=false;
+  const paso=n=>{const p=lim((n-ini)/D),e=p-Math.sin(2*Math.PI*p)/(2*Math.PI)*.55,y=mez(Y/2+(Y+H0)/2,Y/2-(Y+H0)/2,e);
+    [...a.children].forEach((s,k)=>s.style.transform=`translate(${Math.sin(p*3+k*2)*10}px,${y-capas[k][0]/2}px)`);
+    if(!listo&&p>=.5){listo=true;cancelAnimationFrame(corre);v.remove();document.documentElement.classList.remove('vj-fijo');scrollTo(0,0);avisa(anterior)}
+    if(p<1)requestAnimationFrame(paso);else{a.remove();vj=null;sale_=0}};requestAnimationFrame(paso);
 }
+
+/* ---------- sonido de cabina: motor y campanita, sin voz ---------- */
+// Los teléfonos no dejan sonar una página hasta que la tocas: al primer toque entra en el punto donde va.
+let ax=null,vol=null,mudo=true,puesto=false;
+const trae=n=>fetch('./viaje/'+n+'.mp3').then(r=>r.arrayBuffer()).catch(()=>null),crudo={};
+const seg=()=>t0?(performance.now()-t0)/1000:0;
+function icono(){const b=vj&&$('.son',vj);if(b){b.setAttribute('aria-label',mudo?'Activar sonido':'Quitar sonido');b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>${mudo?'<path d="M17 9.500l5 5M22 9.500l-5 5"/>':'<path d="M17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/>'}</svg>`}}
+async function prende(){
+  try{
+    if(!ax){ax=new(window.AudioContext||window.webkitAudioContext)();vol=ax.createGain();vol.connect(ax.destination)}
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+    ax.resume();await Promise.race([ax.resume(),new Promise(r=>setTimeout(r,400))]);if(ax.state!=='running'||!vj||sale_)return;
+    mudo=false;icono();vol.gain.cancelScheduledValues(0);vol.gain.value=1;if(puesto)return;puesto=true;
+    const[mo,di]=await Promise.all(['motor','ding'].map(async n=>{const b=await(crudo[n]??=trae(n));return b&&ax.decodeAudioData(b.slice(0))}));
+    if(!vj||sale_)return;const r=seg(),A=ax.currentTime,g=ax.createGain();
+    if(mo){const s=ax.createBufferSource();s.buffer=mo;s.loop=true;s.loopStart=9.5;s.loopEnd=14.5;s.connect(g).connect(vol);
+      const pts=[[0,.18],[1,.55],[1.9,.8],[2.6,.6],[3.9,.28],[FIN+2,.22]],en=x=>{for(let k=1;k<pts.length;k++)if(x<pts[k][0])return mez(pts[k-1][1],pts[k][1],P(x,pts[k-1][0],pts[k][0]));return .22};
+      g.gain.setValueAtTime(0,A);g.gain.linearRampToValueAtTime(en(r+.25),A+.25);pts.filter(q=>q[0]>r+.3).forEach(q=>g.gain.linearRampToValueAtTime(q[1],A+q[0]-r));s.start(A,Math.min(r,9));sonando.push(s)}
+    if(di)for(const x of[.15,ZOOM+ABRE])if(x>=r-.05){const s=ax.createBufferSource(),q=ax.createGain();q.gain.value=.4;s.buffer=di;s.connect(q).connect(vol);s.start(A+Math.max(0,x-r));sonando.push(s)}
+  }catch{}
+}
+let sonando=[];
+function calla(s){if(!ax)return;const v=sonando;sonando=[];puesto=false;vol.gain.setValueAtTime(vol.gain.value,ax.currentTime);vol.gain.linearRampToValueAtTime(0,ax.currentTime+s);setTimeout(()=>{v.forEach(q=>{try{q.stop()}catch{}});if(!puesto)ax.suspend()},s*1000+60)}
+document.addEventListener('visibilitychange',()=>{if(ax&&vj)document.hidden?ax.suspend():ax.resume()});
+
 window.AkymboViaje={volar:abre,cuantas:Object.keys(PAIS).length,tiene:k=>Object.hasOwn(PAIS,k)};abre();
 })();

@@ -242,14 +242,14 @@
 
       <!-- ===== BEBIDA DEL DESTINO · sale del despegue ===== -->
       <sc-if value="{{ viajeOn }}" hint-placeholder-val="">
-      <div style="padding:6px 22px 26px;text-align:center;animation:akx-rise .5s ease both">
-        <h2 style="font-family:'Margo','Poppins';font-weight:500;font-size:30px;line-height:1.05;margin:0;color:#123CC4">{{ viajeTitulo }}</h2>
-        <p style="color:#5A6A86;font-weight:500;font-size:15px;line-height:1.5;max-width:290px;margin:10px auto 0">Quizá no estés allá, pero en Akymbo queremos que te sientas allá.</p>
-        <img src="{{ viajeImg }}" alt="{{ viajeBebida }}" style="height:{{ viajeAlto }};width:auto;max-width:100%;object-fit:contain;display:block;margin:20px auto 16px;filter:drop-shadow(0 18px 22px rgba(20,40,90,.18));animation:vaso-cae .9s cubic-bezier(.2,1.5,.4,1) .35s both,vaso-flota 3.4s ease-in-out 1.3s infinite">
-        <div style="font-family:'Margo','Poppins';font-weight:500;font-size:23px;line-height:1.1;color:#00A9E6">{{ viajeBebida }}</div>
-        <p style="color:#5A6A86;font-weight:600;font-size:15px;line-height:1.45;max-width:300px;margin:8px auto 0">{{ viajeDesc }}</p>
-        <div style="font-weight:800;font-size:20px;color:#123CC4;margin:8px 0 14px">{{ viajePrecio }}</div>
-        <button onClick="{{ volarOtra }}" style="font-family:'Poppins';font-weight:700;font-size:15px;color:#fff;background:#00BDFF;border:none;padding:14px 30px;border-radius:999px;box-shadow:0 12px 24px rgba(0,189,255,.26);cursor:pointer">{{ viajeBoton }}</button>
+      <div style="padding:0 22px 22px;text-align:center;animation:akx-rise .5s ease both">
+        <h2 style="font-family:'Margo','Poppins';font-weight:500;font-size:min(6.2vw,25px);line-height:1.1;margin:0;color:#123CC4">{{ viajeTitulo }}</h2>
+        <p style="color:#5A6A86;font-weight:500;font-size:14px;line-height:1.45;max-width:270px;margin:6px auto 0">Quizá no estés allá, pero en Akymbo queremos que te sientas allá.</p>
+        <img src="{{ viajeImg }}" alt="{{ viajeBebida }}" style="height:{{ viajeAlto }};width:auto;max-width:100%;object-fit:contain;display:block;margin:12px auto 10px;filter:drop-shadow(0 18px 22px rgba(20,40,90,.18));animation:vaso-cae .9s cubic-bezier(.2,1.5,.4,1) .35s both,vaso-flota 3.4s ease-in-out 1.3s infinite">
+        <div style="font-family:'Margo','Poppins';font-weight:500;font-size:19px;line-height:1.1;color:#00A9E6">{{ viajeBebida }}</div>
+        <p style="color:#5A6A86;font-weight:600;font-size:13.5px;line-height:1.4;max-width:290px;margin:5px auto 0">{{ viajeDesc }}</p>
+        <div style="font-weight:800;font-size:18px;color:#123CC4;margin:5px 0 11px">{{ viajePrecio }}</div>
+        <sc-if value="{{ viajeBoton }}" hint-placeholder-val=""><button onClick="{{ volarOtra }}" style="font-family:'Poppins';font-weight:700;font-size:14px;color:#fff;background:#00BDFF;border:none;padding:12px 24px;border-radius:999px;box-shadow:0 10px 20px rgba(0,189,255,.24);cursor:pointer">{{ viajeBoton }}</button></sc-if>
       </div>
       </sc-if>
 
@@ -1456,9 +1456,9 @@ class Component extends DCLogic {
     return {
       viajeOn: enViaje ? true : '',
       viajePie: this.state.viaje === 'tokio' ? './viaje/pie-tokio.svg' : '',
-      viajeBoton: window.AkymboViaje && (window.AkymboViaje.cuantas > 1 || !window.AkymboViaje.tiene(this.state.viaje)) ? 'Volar a otro destino' : 'Despegar otra vez',
+      viajeBoton: window.AkymboViaje && (window.AkymboViaje.cuantas > 1 || !window.AkymboViaje.tiene(this.state.viaje)) ? 'Volar a otro destino' : '',
       viajeTitulo: enViaje ? 'Tu ' + VJ[4] + ' de ' + VJ[0] : '',
-      viajeAlto: enViaje && !VJ[5] ? '200px' : '270px',
+      viajeAlto: enViaje && !VJ[5] ? '116px' : '160px',
       viajeImg: enViaje ? './viaje/bebida-' + this.state.viaje + '.webp' : './logo_akymbo.svg',
       viajeBebida: enViaje ? VJ[1] : '',
       viajeDesc: enViaje ? VJ[2] : '',
