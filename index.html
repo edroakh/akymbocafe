@@ -1478,8 +1478,9 @@ class Component extends DCLogic {
       paseLinea1: vista ? 'Descubre' : 'Descubre tu',
       paseLinea2: porVer ? VJ[4] + ' especial' : vista ? 'otra bebida' : 'bebida especial',
       paseDestino: enViaje && !vista ? VJ[0] : '???',
-      paseVuelo: ({ tokio:'AK 81', paris:'AK 33' })[this.state.viaje] || 'AK 2026',
-      pasePuerta: ({ tokio:'M7', paris:'C4' })[this.state.viaje] || 'B7',
+      // Vuelo: la lada del país (Chamonix, la de su zona, porque París ya usa la de Francia)
+      paseVuelo: ({ tokio:'AK 81', paris:'AK 33', londres:'AK 44', madrid:'AK 34', cdmx:'AK 52', lisboa:'AK 351', nyc:'AK 1', italia:'AK 39', japon:'AK 82', chamonix:'AK 450', belgica:'AK 32' })[this.state.viaje] || 'AK 2026',
+      pasePuerta: ({ tokio:'M7', paris:'C4', londres:'L2', madrid:'T4', cdmx:'D5', lisboa:'P8', nyc:'N1', italia:'R3', japon:'S6', chamonix:'H1', belgica:'G9' })[this.state.viaje] || 'B7',
       abrePase: () => { if(!porVer){ this.openCheckin(); return; } this.setState({ bebidaVista:true }); setTimeout(function(){ const e = document.getElementById('tu-bebida'); if(e) e.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); },
       viajePie: enViaje ? './viaje/pie-' + this.state.viaje + '.svg' : '',
       viajeTitulo: conProducto ? 'Tu ' + VJ[4] + ' de ' + VJ[0] : '',
