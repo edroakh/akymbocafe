@@ -1044,7 +1044,6 @@ class Component extends DCLogic {
         extras:[
           {title:'Cambia tu tipo de leche', highlight:true, items:['Deslactosada +$7','Light +$7','Soya +$12','Almendra +$12','Avena +$12','Coco +$12']},
           {title:'Agrega un sabor +$15', items:['Rompope','Avellana','Caramelo','Coco','Vainilla francesa','Menta','Sugar free']},
-          {title:'Cambia tu café +$15', items:['Nicaragua','Panamá','Etiopía','Indonesia','Tanzania']},
         ],
       },
       { id:'desayuno', nav:'Desayuno', title:'OPCIONES PARA DESAYUNAR', accent:'#1B4DE3',
@@ -1142,6 +1141,9 @@ class Component extends DCLogic {
             {n:'Chocolat Cake', p:110, d:'Pastel de chocolate semiamargo con gotas de chocolate y cocoa.'},
             {n:'Carrot Cake', p:130, d:'4 capas de pan de zanahoria, nuez y especias.'},
           ]},
+          { label:'Galletas', sub:'Estilo Nueva York', layout:'list', items:[
+            {n:'Galleta New York', p:65, sub:'Pregunta por los sabores.'},
+          ]},
         ],
       },
       { id:'crepas', nav:'Crepas', chipHide:true, title:'CREPAS', accent:'#1B4DE3',
@@ -1172,7 +1174,7 @@ class Component extends DCLogic {
       const isGrid = sec.id === 'kymbos' || sec.id === 'bebidas' || sec.id === 'desayuno' || sec.id === 'traveler';
       var seenTemp = {};
       const groups = sec.groups.map(function(g){
-        const layout = isBev ? (g.layout || 'grid') : ((isGrid || sec.id==='crepas' || sec.id==='alimentos') ? 'grid' : 'row');
+        const layout = (isBev || g.layout) ? (g.layout || 'grid') : ((isGrid || sec.id==='crepas' || sec.id==='alimentos') ? 'grid' : 'row');
         const firstOfBand = isBev && g.temp && !seenTemp[g.temp];
         if(isBev && g.temp) seenTemp[g.temp] = true;
         const subMap = {
@@ -1181,7 +1183,7 @@ class Component extends DCLogic {
         };
         return {
           label: g.label,
-          subLabel: subMap[g.label] || 'Elige tu favorito',
+          subLabel: g.sub || subMap[g.label] || 'Elige tu favorito',
           titleSize: (g.label && g.label.length > 22) ? '22px' : '30px',
           groupAnchorId: 'akx-grp-'+sec.id+'-'+self.slug(g.label),
           showLabel: (g.noLabel || sec.id === 'desayuno' || sec.id === 'traveler' || layout==='cover' || layout==='blue' || layout==='espresso' || layout==='frappe' || layout==='smoothie' || layout==='flavorcard' || layout==='heladas') ? '' : true,
