@@ -178,6 +178,7 @@
   @keyframes akx-glow{0%,100%{filter:drop-shadow(0 14px 26px rgba(27,77,227,.32)) drop-shadow(0 0 6px rgba(46,158,255,.4))}50%{filter:drop-shadow(0 16px 30px rgba(27,77,227,.4)) drop-shadow(0 0 16px rgba(46,158,255,.85))}}
   @keyframes akx-pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.28)}}
   @keyframes akx-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(-8deg)}}
+  .akx-fichas::-webkit-scrollbar{display:none}
   @keyframes vaso-cae{from{opacity:0;transform:translateY(-120px) rotate(-14deg) scale(.7)}to{opacity:1;transform:none}}
   @keyframes vaso-flota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(2.5deg)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -293,11 +294,26 @@
 
           <p style="color:#5A6A86;font-weight:600;font-size:15px;line-height:1.45;max-width:300px;margin:12px auto 0">{{ sec.sub }}</p>
 
+          <sc-if value="{{ sec.esFichas }}" hint-placeholder-val="">
+          <div class="akx-fichas" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;margin:20px -22px 0;padding:0 22px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none">
+            <sc-for list="{{ sec.fichas }}" as="f" hint-placeholder-count="6">
+              <button onClick="{{ f.abrir }}" style="flex:0 0 218px;scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;border:none;border-radius:22px;background:#E6F3FF;padding:14px 16px 16px;cursor:pointer;font-family:'Poppins';color:#0C2A77">
+                <span style="align-self:flex-start;background:#2741CF;color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:12px;line-height:1.2">{{ f.tag }}</span>
+                <img src="{{ f.img }}" alt="" style="width:100%;height:138px;object-fit:contain;display:block;margin:10px 0 14px;filter:drop-shadow(0 3px 3px rgba(12,42,119,.2)) drop-shadow(0 10px 10px rgba(12,42,119,.24))">
+                <span style="font-family:'Margo','Poppins';font-weight:500;font-size:18px;line-height:1.15;letter-spacing:normal">{{ f.nombre }}</span>
+                <span style="color:#4A5876;font-weight:500;font-size:13px;line-height:1.45;margin:6px 0 10px">{{ f.frase }}</span>
+                <span style="font-weight:800;font-size:17px;line-height:1;margin-top:auto">{{ f.precio }}</span>
+              </button>
+            </sc-for>
+          </div>
+          </sc-if>
+          <sc-if value="{{ sec.esFoto }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;justify-content:center;align-items:center;margin:22px 0 24px;min-height:150px">
-            <img src="{{ sec.img }}" alt="{{ sec.title }}" style="width:100%;max-width:{{ sec.imgAncho }};height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(20,40,90,.16))">
+            <img src="{{ sec.img }}" alt="{{ sec.title }}" style="width:100%;max-width:355px;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(20,40,90,.16))">
           </div>
 
           <button onClick="{{ sec.open }}" style="font-family:'Poppins';font-weight:700;font-size:15px;color:#fff;background:#00BDFF;border:none;padding:14px 30px;border-radius:999px;box-shadow:0 12px 24px rgba(0,189,255,.26);cursor:pointer;transition:transform .15s,box-shadow .15s" style-hover="transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,189,255,.34)" style-active="transform:translateY(0) scale(.97)">{{ sec.cta }}</button>
+          </sc-if>
         </div>
         </sc-if>
 
@@ -1287,18 +1303,33 @@ class Component extends DCLogic {
     let h = NaN;
     try{ h = parseInt(new URLSearchParams(location.search).get('hora'),10); }catch(e){}
     if(!(h>=0 && h<24)){ try{ h = parseInt(new Intl.DateTimeFormat('en-GB',{ timeZone:'America/Mexico_City', hour:'2-digit', hourCycle:'h23' }).format(new Date()),10); }catch(e){ h = new Date().getHours(); } }
-    if(h>=5 && h<13) return { saludo:'Buenos días', orden:['desayuno','bebidas','alimentos','kymbos','crepas'] };
-    if(h>=13 && h<18) return { saludo:'A la hora de comer', imperdible:true, orden:['alimentos','bebidas','kymbos','crepas','desayuno'] };
-    return { saludo:'Para cerrar el día', orden:['kymbos','crepas','bebidas','alimentos','desayuno'] };
+    if(h>=5 && h<13) return { saludo:'Buenos días', primero:'arroz', orden:['desayuno','imperdibles','bebidas','alimentos','kymbos','crepas'] };
+    if(h>=13 && h<18) return { saludo:'A la hora de comer', primero:'brisket', orden:['imperdibles','alimentos','bebidas','kymbos','crepas','desayuno'] };
+    return { saludo:'Para cerrar el día', primero:'lotus', cena:true, orden:['kymbos','alimentos','bebidas','imperdibles','crepas','desayuno'] };
+  }
+  // Imperdibles: clave, producto (el nombre de su foto), etiqueta y frase. El nombre y el precio salen del menú.
+  imperdibles(primero){
+    const self = this, todos = {};
+    this.SECTIONS.forEach(function(x){ x.groups.forEach(function(g){ (g.items||[]).forEach(function(it){ todos[it.slot] = it; }); }); });
+    return [
+      ['brisket','akx-alimentos-brisket-sandwich','El imperdible','Brisket ahumado durante 12 horas.'],
+      ['arroz','akx-desayuno-arroz-con-leche-cakes','Los originales','Hotcakes con arroz con leche y crema de horchata.'],
+      ['lotus','akx-kymbos-kymbo-lotus','Más vendido','Cheesecake horneado con galleta y crema Lotus.'],
+      ['manhattan','akx-crepas-manhattan','Más vendido','Queso philadelphia, galleta Oreo y lechera.'],
+      ['acai','akx-desayuno-acai-bowl','Favorito','Sorbete de açaí con fruta, coco y almendras.'],
+      ['brew','akx-bebidas-manhattan-brew','Nuevo','Cold brew con crema de leche al caramelo.'],
+    ].filter(function(f){ return todos[f[1]]; })
+     .sort(function(a,b){ return (b[0]===primero) - (a[0]===primero); })
+     .map(function(f){ const it = todos[f[1]]; return { nombre:(f[0]==='manhattan' ? 'Crepa ' : '') + it.name, tag:f[2], frase:f[3], img:'img/slots/'+f[1]+'.webp', precio: it.sizes.map(function(z){ return z.val; }).join(' / '), abrir:function(){ self.goToProduct(f[1]); } }; });
   }
   portada(){
-    const H = this.horario(), S = this.SECTIONS;
+    const H = this.horario(), S = this.SECTIONS.slice();
+    S.push({ id:'imperdibles', title:'Imperdibles', sub:'¿Primera escala? Empieza aquí.', accent:'#1B4DE3', noBanner:true, noLogo:true, hasLogo:'', homeTitleSize:'40px', fichas:this.imperdibles(H.primero) });
     const lista = H.orden.map(function(id){ return S.find(function(x){ return x.id===id; }); }).filter(Boolean);
     S.forEach(function(x){ if(lista.indexOf(x)<0) lista.push(x); });
     return lista.map(function(x,i){
-      const y = Object.assign({}, x, { saludo: i===0 ? H.saludo : '', imgAncho:'355px' });
-      if(i===0 && H.imperdible) Object.assign(y, { title:'IMPERDIBLE', sub:'Brisket Sandwich, ahumado durante 12 horas. $190', cta:'Ver todos los alimentos', img:'img/slots/akx-alimentos-brisket-sandwich.webp', imgAncho:'270px' });
-      return y;
+      return Object.assign({}, x, { saludo: i===0 ? H.saludo : '', esFichas: x.fichas ? true : '', esFoto: x.fichas ? '' : true, fichas: x.fichas || [] },
+        (H.cena && x.id==='alimentos') ? { title:'Algo para cenar', homeTitleSize:'min(8.4vw,34px)', sub:'Focaccias, sandwiches, molletes y más, para quedarte un rato.', cta:'Ver qué cenar' } : null);
     });
   }
   go(id){ this.setState({ screen:id }); try{ window.scrollTo(0,0); }catch(e){} }
