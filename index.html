@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú Akymbo Café</title>
+<meta name="description" content="Café del mundo. Bebidas, desayunos, alimentos, kymbos y crepas de Akymbo Café.">
+<meta property="og:title" content="Menú Akymbo Café">
+<meta property="og:description" content="Haz check-in y elige tu próximo destino.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#00BFFF">
+<link rel="icon" href="./logo_akymbo.svg" type="image/svg+xml">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#00AAFF"></rect>
+  <text x="50" y="64" font-family="Georgia, serif" font-size="46" font-style="italic" fill="#ffffff" text-anchor="middle">A</text>
+</svg>
+</template>
+<helmet>
+<meta name="ext-resource-dependency" content="./img/banner-traveler.webp">
+<meta name="ext-resource-dependency" content="./img/cover-frappes.webp">
+<meta name="ext-resource-dependency" content="./img/cover-heladas.webp">
+<meta name="ext-resource-dependency" content="./img/cover-smoothies.webp">
+<meta name="ext-resource-dependency" content="./img/cover-sodas.webp">
+<meta name="ext-resource-dependency" content="./img/cut-alimentos.webp">
+<meta name="ext-resource-dependency" content="./img/cut-bebidas.webp">
+<meta name="ext-resource-dependency" content="./img/cut-crepas.webp">
+<meta name="ext-resource-dependency" content="./img/cut-desayuno.webp">
+<meta name="ext-resource-dependency" content="./img/cut-kymbos.webp">
+<meta name="ext-resource-dependency" content="./img/dest-belgica.webp">
+<meta name="ext-resource-dependency" content="./img/dest-chamonix.webp">
+<meta name="ext-resource-dependency" content="./img/dest-italia.webp">
+<meta name="ext-resource-dependency" content="./img/dest-japon.webp">
+<meta name="ext-resource-dependency" content="./img/dest-newyork.webp">
+<meta name="ext-resource-dependency" content="./img/frappes-bg.webp">
+<meta name="ext-resource-dependency" content="./img/frappes-video.mp4">
+<meta name="ext-resource-dependency" content="./img/home-alimentos.webp">
+<meta name="ext-resource-dependency" content="./img/home-bebidas.webp">
+<meta name="ext-resource-dependency" content="./img/home-crepas.webp">
+<meta name="ext-resource-dependency" content="./img/home-desayuno.webp">
+<meta name="ext-resource-dependency" content="./img/home-kymbos.webp">
+<meta name="ext-resource-dependency" content="./img/kymbos-logo.webp">
+<meta name="ext-resource-dependency" content="./img/menu-bebidas.mp4">
+<meta name="ext-resource-dependency" content="./img/pase-b.webp">
+<meta name="ext-resource-dependency" content="./img/pase-belgica.webp">
+<meta name="ext-resource-dependency" content="./img/pase-chamonix.webp">
+<meta name="ext-resource-dependency" content="./img/pase-nyc.webp">
+<meta name="ext-resource-dependency" content="./img/pase-roma.webp">
+<meta name="ext-resource-dependency" content="./img/pase-seul.webp">
+<meta name="ext-resource-dependency" content="./img/pase-sicilia.webp">
+<meta name="ext-resource-dependency" content="./img/rec-kymbo-lotus.webp">
+<meta name="ext-resource-dependency" content="./img/rec-toscana.webp">
+<meta name="ext-resource-dependency" content="./img/smoothies-bg.webp">
+<meta name="ext-resource-dependency" content="./img/sodas-bg.webp">
+<meta name="ext-resource-dependency" content="./intro.mp4">
+<meta name="ext-resource-dependency" content="./img/menu-bebidas.mp4">
+<meta name="ext-resource-dependency" content="./img/frappes-video.mp4">
+<meta name="ext-resource-dependency" content="./img/desayunos-video.mp4">
+<meta name="ext-resource-dependency" content="./img/tisana-helada.webp">
+<meta name="ext-resource-dependency" content="./img/tisana-cut.webp">
+<meta name="ext-resource-dependency" content="./img/glass-smoothies.webp">
+<meta name="ext-resource-dependency" content="./img/glass-sodas.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-girona.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-mediterranea.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-cesar.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-caribena.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-3-quesos.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-clasicos.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-americanos.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-con-pollo.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-4-quesos.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-oslo.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-italiano.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-americana.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-avocado-ricotta-egg.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-avocado-toast.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-boneless.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-brisket-sandwich.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-chicken-berry.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-chilaquil-toast.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-club.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-italiana.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-malaga-toast.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-pavo-panela.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-pollo-ahumado.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-pollo-bbq.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-roast-beef.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-toscana-toast.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-alimentos-turin.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-americano.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-cacao-brew.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-cappuccino.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-caramel-macchiato.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-chai-latte.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-chocolate.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-cold-brew-de-la-casa.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-cold-brew-venezia.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-dirty-chai.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-flat-white.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-caramel-machiato.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-chai.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-chocolate.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-latte-frio.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-matcha.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-mocha.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-heladas-taro.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-hojicha-horchata.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-hot-caramel.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-infusiones.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-latte.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-manhattan-brew.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-matcha-latte.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-mocha.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-taro-latte.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-bebidas-tisana.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-cover-frappes.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-acai-bowl.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-arroz-con-leche-cakes.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-avocado-ricotta-egg.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-avocado-toast.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-bowl-de-frutas.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-butter-cakes.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-chicken-berry.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-chilaquil-toast.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-croissant-americano.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-dubai-croiffle.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-english-morning-bun.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-jugo-acai-berrie.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-jugo-verde.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-malaga-toast.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-matcha-bowl.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-desayuno-toscana-toast.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-carrot-cake.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-chocolat-cake.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-bizcocho.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-ferrero.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-lotus.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-matcha.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-oreo.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-kymbos-kymbo-taro.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-budapest-pork-sandwich.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-cacao-brew.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-dubai-croiffle.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-english-morning-bun.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-traveler-hojicha-horchata.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-manhattan.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-parisina.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-marsella.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-milan.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-chicago.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-amsterdam.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-cheesecake.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-romana.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-barcelona.webp">
+<meta name="ext-resource-dependency" content="./img/slots/akx-crepas-galeana.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Margo';src:url('./fonts/MargoandMarcel-Medium.otf') format('opentype');font-weight:400 700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Palmer';src:url('./fonts/PalmerLakePrint-Regular.ttf') format('truetype');font-weight:400 700;font-style:normal;font-display:swap}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#EAF0F8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .akx-noscroll::-webkit-scrollbar{display:none}
+  @keyframes akx-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes akx-fade{from{opacity:0}to{opacity:1}}
+  @keyframes akx-flash{0%{filter:drop-shadow(0 0 0 rgba(0,189,255,0))}25%{filter:drop-shadow(0 0 14px rgba(0,189,255,.9))}100%{filter:drop-shadow(0 0 0 rgba(0,189,255,0))}}
+  @keyframes akx-pop{from{opacity:0;transform:scale(.92) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  @keyframes akx-fly{0%{transform:translateX(-70px) translateY(2px) rotate(2deg)}50%{transform:translateX(70px) translateY(-8px) rotate(-2deg)}100%{transform:translateX(-70px) translateY(2px) rotate(2deg)}}
+  @keyframes akx-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  @keyframes pf-feed{0%{transform:translateY(-101%)}100%{transform:translateY(0)}}
+  @keyframes pf-head{0%,100%{transform:translateX(-42%)}50%{transform:translateX(42%)}}
+  @keyframes pf-lamp{0%,100%{opacity:.35}50%{opacity:1}}
+  @keyframes pf-settle{0%{transform:translateY(-6px) rotate(0deg)}35%{transform:translateY(0) rotate(-.6deg)}70%{transform:translateY(0) rotate(.5deg)}100%{transform:translateY(0) rotate(0deg)}}
+  @keyframes pf-stamp{0%{opacity:0;transform:rotate(-12deg) scale(1.9)}70%{opacity:1;transform:rotate(-12deg) scale(.92)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+  @keyframes akx-shine{0%{transform:translateX(-140%) skewX(-18deg)}60%,100%{transform:translateX(320%) skewX(-18deg)}}
+  @keyframes akx-taxi{0%{transform:translateX(0) translateY(0)}45%{transform:translateX(150px) translateY(-9px)}55%{transform:translateX(150px) translateY(-9px)}100%{transform:translateX(0) translateY(0)}}
+  @keyframes akx-stamp{0%{transform:rotate(-11deg) scale(.6);opacity:0}55%{transform:rotate(-11deg) scale(1.14);opacity:1}70%{transform:rotate(-11deg) scale(.96)}100%{transform:rotate(-11deg) scale(1);opacity:1}}
+  @keyframes akx-blink{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes akx-glow{0%,100%{filter:drop-shadow(0 14px 26px rgba(27,77,227,.32)) drop-shadow(0 0 6px rgba(46,158,255,.4))}50%{filter:drop-shadow(0 16px 30px rgba(27,77,227,.4)) drop-shadow(0 0 16px rgba(46,158,255,.85))}}
+  @keyframes akx-pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.28)}}
+  @keyframes akx-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(-8deg)}}
+  @keyframes akx-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<div style="min-height:100vh;background:#EAF0F8;display:flex;justify-content:center;font-family:'Poppins',sans-serif">
+  <div style="width:100%;max-width:440px;background:#fff;min-height:100vh;position:relative;overflow:hidden;box-shadow:0 0 70px rgba(20,40,90,.12)">
+
+    <!-- ============ INTRO · VIDEO ============ -->
+    <sc-if value="{{ isIntro }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;z-index:60;background:#EAF0F8;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:{{ introOpacity }};transition:opacity .45s ease">
+      <video ref="{{ videoRef }}" autoPlay="{{ true }}" muted="{{ videoMuted }}" playsInline="{{ true }}" preload="auto" onEnded="{{ enterMenu }}" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+      <div style="position:absolute;left:0;right:0;top:0;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:74px 28px 0;pointer-events:none">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#DDE6FA;border:1px solid #C3D2F2;border-radius:999px;padding:6px 14px;margin-bottom:14px;animation:akx-rise .7s ease both">
+          <span style="width:6px;height:6px;border-radius:50%;background:#E07F1E;animation:akx-blink 1.3s ease-in-out infinite"></span>
+          <span style="font-family:'Poppins';font-weight:800;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#1B4DE3">Akymbo Air · Boarding</span>
+        </div>
+        <h1 style="font-family:'Margo','Poppins';font-weight:500;font-size:34px;line-height:1.06;color:#123CC4;margin:0;max-width:340px;animation:akx-rise .7s ease .08s both">Bienvenidos a Akymbo Café</h1>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:96px;z-index:1;text-align:center;padding:0 28px;pointer-events:none">
+        <p style="font-family:'Poppins';font-weight:600;font-size:15px;line-height:1.45;color:#3A5BB5;margin:0 auto;max-width:290px;animation:akx-rise .7s ease .16s both">Tu vuelo está a punto de despegar.</p>
+      </div>
+      <button onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" style="position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:7px;font-family:'Poppins';font-weight:700;font-size:11px;letter-spacing:.04em;color:#1B4DE3;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);border:1px solid #C3D2F2;padding:8px 14px 8px 11px;border-radius:999px;cursor:pointer;z-index:2;transition:background .15s" style-hover="background:#fff">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#1B4DE3"><path d="M3 9.5v5h3.8L11 18.5v-13L6.8 9.5H3z"></path><path d="M15 9a4 4 0 0 1 0 6" stroke="#1B4DE3" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+        <span>{{ soundLabel }}</span>
+      </button>
+      <button onClick="{{ enterMenu }}" aria-label="Saltar intro" style="position:absolute;top:16px;right:16px;font-family:'Poppins';font-weight:700;font-size:11px;letter-spacing:.06em;color:#1B4DE3;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);border:1px solid #C3D2F2;padding:8px 16px;border-radius:999px;cursor:pointer;z-index:2;transition:background .15s" style-hover="background:#fff">Saltar →</button>
+      <button onClick="{{ enterMenu }}" style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-family:'Poppins';font-weight:700;font-size:14px;color:#fff;background:#1B4DE3;border:none;padding:14px 32px;border-radius:999px;cursor:pointer;box-shadow:0 12px 26px rgba(27,77,227,.4);z-index:2;white-space:nowrap;transition:transform .15s" style-hover="transform:translateX(-50%) translateY(-2px)" style-active="transform:translateX(-50%) scale(.97)">Entrar al menú →</button>
+    </div>
+    </sc-if>
+
+    <!-- ============ HOME ============ -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="">
+    <div style="animation:akx-fade .4s ease both">
+
+      <div style="display:flex;justify-content:center;padding:26px 22px 6px">
+        <img src="./logo_akymbo.svg" alt="Akymbo Café" style="width:182px;height:auto;display:block">
+      </div>
+
+      <p style="text-align:center;color:#C3802C;font-family:'Margo','Poppins';font-weight:500;font-size:21px;line-height:1.28;max-width:none;margin:2px auto 8px;padding:0 22px;letter-spacing:.01em;white-space:nowrap">Consulta nuestro menú<br>o haz check-in.</p>
+
+      <div style="display:flex;gap:7px;justify-content:center;padding:6px 16px 8px">
+        <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+          <sc-if value="{{ sec.showChip }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ sec.open }}" style="flex:1 1 0;min-width:0;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.005em;color:#fff;background:#C3802C;border:none;padding:11px 6px;border-radius:999px;cursor:pointer;white-space:nowrap;text-align:center;box-shadow:0 6px 14px rgba(195,128,44,.28);transition:background .15s,transform .15s" style-hover="background:#D18E36;transform:translateY(-1px)" style-active="transform:scale(.96)">{{ sec.chipLabel }}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+
+      <div style="height:26px"></div>
+
+      <!-- ===== CHECK-IN CTA · pase de abordar ===== -->
+      <div style="padding:8px 22px 2px;text-align:center">
+        <button onClick="{{ openCheckin }}" style="display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer;transition:transform .18s" style-hover="transform:translateY(-3px)" style-active="transform:scale(.99)">
+          <img src="./img/pase-b.webp" alt="Haz check-in" style="width:100%;height:auto;display:block;animation:akx-nudge 2.6s ease-in-out infinite">
+        </button>
+      </div>
+
+      <sc-if value="{{ travelerCard.hasBanner }}" hint-placeholder-val="">
+      <div style="padding:10px 22px 2px;text-align:center;animation:akx-rise .5s ease both">
+        <button onClick="{{ travelerCard.open }}" style="display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer;transition:transform .18s" style-hover="transform:translateY(-3px)" style-active="transform:scale(.99)">
+          <img src="{{ travelerCard.banner }}" alt="{{ travelerCard.title }}" style="width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(38,169,224,.22))">
+        </button>
+        <button onClick="{{ travelerCard.open }}" style="margin-top:2px;font-family:'Poppins';font-weight:700;font-size:15px;color:#fff;background:#00BDFF;border:none;padding:14px 30px;border-radius:999px;box-shadow:0 12px 24px rgba(0,189,255,.3);cursor:pointer;transition:transform .15s,box-shadow .15s" style-hover="transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,189,255,.4)" style-active="transform:translateY(0) scale(.97)">{{ travelerCard.cta }}</button>
+      </div>
+      </sc-if>
+
+      <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="5">
+
+        <sc-if value="{{ sec.noBanner }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:30px 22px 6px;text-align:center;animation:akx-rise .5s ease both">
+
+          <sc-if value="{{ sec.hasLogo }}" hint-placeholder-val="">
+            <img src="{{ sec.logo }}" alt="Kymbos" style="width:248px;max-width:78%;height:auto;display:block;margin:0 auto 4px">
+          </sc-if>
+          <sc-if value="{{ sec.noLogo }}" hint-placeholder-val="{{ true }}">
+            <h2 style="font-family:'Margo','Poppins';font-weight:500;font-size:{{ sec.homeTitleSize }};line-height:1;letter-spacing:.01em;margin:0;color:{{ sec.accent }}">{{ sec.title }}</h2>
+          </sc-if>
+
+          <p style="color:#5A6A86;font-weight:600;font-size:15px;line-height:1.45;max-width:300px;margin:12px auto 0">{{ sec.sub }}</p>
+
+          <div style="display:flex;justify-content:center;align-items:center;margin:22px 0 24px;min-height:150px">
+            <img src="{{ sec.img }}" alt="{{ sec.title }}" style="width:100%;max-width:355px;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(20,40,90,.16))">
+          </div>
+
+          <button onClick="{{ sec.open }}" style="font-family:'Poppins';font-weight:700;font-size:15px;color:#fff;background:#00BDFF;border:none;padding:14px 30px;border-radius:999px;box-shadow:0 12px 24px rgba(0,189,255,.26);cursor:pointer;transition:transform .15s,box-shadow .15s" style-hover="transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,189,255,.34)" style-active="transform:translateY(0) scale(.97)">{{ sec.cta }}</button>
+        </div>
+        </sc-if>
+
+      </sc-for>
+
+      <div style="padding:0 22px 40px"></div>
+
+    </div>
+    </sc-if>
+
+    <!-- ============ SECTION DETAIL ============ -->
+    <sc-if value="{{ showSection }}" hint-placeholder-val="">
+    <div style="animation:akx-fade .35s ease both">
+
+      <div style="position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #EEF2FA">
+        <button onClick="{{ goHome }}" style="width:38px;height:38px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #E2E9F5;background:#fff;color:#1B4DE3;font-size:24px;line-height:0;font-family:'Margo';cursor:pointer;padding-bottom:3px" style-hover="background:#EEF3FE">‹</button>
+        <img src="./logo_akymbo.svg" alt="Akymbo Café" style="height:24px;width:auto;display:block;margin-left:2px">
+      </div>
+
+      <div style="padding:34px 22px 6px;text-align:center">
+        <h1 style="font-family:'Margo','Poppins';font-weight:500;font-size:{{ activeTitleSize }};line-height:1;letter-spacing:.01em;margin:0;color:{{ activeAccent }}">{{ activeTitle }}</h1>
+        <p style="color:#5A6A86;font-weight:600;font-size:15px;line-height:1.45;max-width:310px;margin:12px auto 0">{{ activeSub }}</p>
+      </div>
+
+      <sc-if value="{{ isDesayuno }}" hint-placeholder-val="">
+        <div style="padding:10px 16px 2px;display:flex;justify-content:center">
+          <div style="width:86%;max-width:420px;border-radius:20px;overflow:hidden;line-height:0">
+            <video ref="{{ desayunoVideoRef }}" autoplay="" muted="" loop="" playsinline="" style="width:100%;height:auto;display:block;object-fit:cover"></video>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBebidas }}" hint-placeholder-val="">
+        <div style="padding:6px 16px 2px;display:flex;justify-content:center">
+          <div style="width:86%;max-width:420px;border-radius:20px;overflow:hidden;line-height:0">
+            <video ref="{{ bebVideoRef }}" autoplay="" muted="" loop="" playsinline="" style="width:100%;height:auto;display:block;object-fit:cover;transform:scale(1.04)"></video>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBebidas }}" hint-placeholder-val="">
+        <div style="position:sticky;top:60px;z-index:25;display:flex;justify-content:center;padding:10px 0 12px;background:linear-gradient(#fff 62%,rgba(255,255,255,0))">
+        <div style="display:flex;gap:6px;justify-content:center;padding:5px;background:#EEF2FA;border-radius:999px;width:max-content;max-width:calc(100% - 44px);box-shadow:0 6px 16px rgba(20,40,90,.08)">
+          <button onClick="{{ setTabCaliente }}" style="display:inline-flex;align-items:center;gap:7px;border:none;cursor:pointer;font-family:'Poppins';font-weight:800;font-size:13px;letter-spacing:.02em;padding:11px 22px;border-radius:999px;transition:all .18s;background:{{ calienteBg }};color:{{ calienteFg }};box-shadow:{{ calienteShadow }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a3 3 0 0 1 0 6h-1"></path><path d="M4 8h14v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"></path><path d="M7 4c-.3.6-.3 1.4 0 2M11 4c-.3.6-.3 1.4 0 2M15 4c-.3.6-.3 1.4 0 2"></path></svg>Calientes
+          </button>
+          <button onClick="{{ setTabFria }}" style="display:inline-flex;align-items:center;gap:7px;border:none;cursor:pointer;font-family:'Poppins';font-weight:800;font-size:13px;letter-spacing:.02em;padding:11px 22px;border-radius:999px;transition:all .18s;background:{{ friaBg }};color:{{ friaFg }};box-shadow:{{ friaShadow }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2.7" y1="7" x2="21.3" y2="17"></line><line x1="21.3" y1="7" x2="2.7" y2="17"></line><path d="M12 5.5 9.8 4M12 5.5l2.2-1.5M12 18.5 9.8 20M12 18.5l2.2 1.5"></path><path d="m4.3 8 .3-2.6M4.3 8 1.7 8.3M19.7 16l-.3 2.6M19.7 16l2.6-.3"></path><path d="m19.7 8 2.6.3M19.7 8l-.3-2.6M4.3 16 1.7 15.7M4.3 16l.3 2.6"></path></svg>Frías
+          </button>
+        </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAlimentos }}" hint-placeholder-val="">
+        <div style="position:sticky;top:60px;z-index:25;padding:8px 0 10px;background:linear-gradient(#fff 62%,rgba(255,255,255,0))">
+        <div class="akx-noscroll" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:2px 16px">
+          <sc-for list="{{ groupChips }}" as="ch" hint-placeholder-count="4">
+            <button onClick="{{ ch.go }}" style="flex:0 0 auto;font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.01em;color:#1B4DE3;background:#EAF3FF;border:1px solid #D2E2F7;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap">{{ ch.label }}</button>
+          </sc-for>
+        </div>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{ activeGroups }}" as="grp" hint-placeholder-count="3">
+        <sc-if value="{{ grp.bandHeader }}" hint-placeholder-val="">
+        <div id="{{ grp.bandAnchorId }}" style="height:0;scroll-margin-top:120px"></div>
+        <sc-if value="{{ grp.bandCold }}" hint-placeholder-val="">
+        <div style="padding:6px 20px 0">
+          <div style="background:#fff;isolation:isolate;line-height:0">
+            <video ref="{{ frappeVideoRef }}" autoplay="" muted="" loop="" playsinline="" preload="auto" style="width:100%;display:block;mix-blend-mode:multiply;filter:brightness(1.14) contrast(1.08)"></video>
+          </div>
+          <div style="text-align:center;font-family:'Palmer','Margo',cursive;font-weight:400;font-size:104px;line-height:1;letter-spacing:.02em;color:#00AAFF;margin:-6px 0 -40px">Bebidas frías</div>
+        </div>
+        </sc-if>
+        </sc-if>
+        <div id="{{ grp.groupAnchorId }}" style="margin-top:{{ grp.wrapMargin }};scroll-margin-top:120px">
+          <sc-if value="{{ grp.showLabel }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 24px 0">
+            <h2 style="font-family:'Margo','Poppins';font-weight:500;font-size:{{ grp.titleSize }};line-height:.96;letter-spacing:.02em;text-transform:uppercase;color:#1B4DE3;margin:0">{{ grp.label }}</h2>
+            <div style="font-family:'Poppins';font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5A8DEB;margin-top:9px">{{ grp.subLabel }}</div>
+            <sc-if value="{{ grp.hasBadge }}" hint-placeholder-val="">
+              <span style="font-family:'Poppins';font-weight:800;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#EF9B43;color:#fff;white-space:nowrap;margin-top:10px">{{ grp.badge }}</span>
+            </sc-if>
+          </div>
+          </sc-if>
+          <sc-if value="{{ grp.row }}" hint-placeholder-val="{{ true }}">
+          <div class="akx-noscroll" style="display:flex;gap:10px;overflow-x:auto;padding:2px 20px 20px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start">
+            <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
+              <div style="flex:0 0 220px;width:220px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-align:center;animation:akx-rise .5s ease both">
+                <image-slot id="{{ it.slot }}" src="{{ it.srcFile }}" shape="rounded" radius="22" fit="contain" position="50% 100%" placeholder="{{ it.ph }}" style="width:208px;height:208px;display:block;filter:drop-shadow(0 16px 20px rgba(20,40,90,.16))"></image-slot>
+                <div style="height:20px;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;width:100%;overflow:hidden">
+                  <sc-for list="{{ it.badges }}" as="bd" hint-placeholder-count="0">
+                    <span style="font-family:'Poppins';font-weight:800;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:{{ bd.bg }};color:{{ bd.fg }};border:1px solid {{ bd.bd }};white-space:nowrap">{{ bd.label }}</span>
+                  </sc-for>
+                  <sc-if value="{{ it.destino }}" hint-placeholder-val="">
+                    <span style="display:inline-flex;align-items:center;gap:4px;color:#9AA6B6;font-family:'Poppins';font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="#B7C2D6"><path d="M2 11l20-9-9 20-2-8-9-3z"></path></svg>{{ it.destino }}
+                    </span>
+                  </sc-if>
+                </div>
+                <h3 style="font-family:'Margo','Poppins';font-weight:500;font-size:19px;line-height:1.05;margin:2px 0 0;color:#1B4DE3;text-transform:uppercase;letter-spacing:.01em;min-height:40px;display:flex;align-items:center;justify-content:center">{{ it.name }}</h3>
+                <div style="margin-top:7px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:#E07F1E;font-family:'Poppins';font-weight:800;font-size:16px">
+                  <sc-for list="{{ it.sizes }}" as="sz" hint-placeholder-count="1">
+                    <span><span style="font-size:10px;font-weight:700;color:#C99457;letter-spacing:.04em;text-transform:uppercase;margin-right:3px">{{ sz.label }}</span>{{ sz.val }}</span>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ it.desc }}" hint-placeholder-val="">
+                  <p style="margin:9px 6px 0;color:#7A879B;font-family:'Poppins';font-weight:500;font-size:11.5px;line-height:1.45;text-wrap:pretty">{{ it.desc }}</p>
+                </sc-if>
+              </div>
+            </sc-for>
+            <div style="flex:0 0 6px"></div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ grp.grid }}" hint-placeholder-val="">
+          <div style="display:grid;grid-template-columns:{{ grp.gridCols }};gap:{{ grp.rowGap }} 12px;padding:{{ grp.gridPad }};align-items:start">
+            <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;align-items:center;text-align:center;animation:akx-rise .5s ease both">
+                <image-slot id="{{ it.slot }}" src="{{ it.srcFile }}" shape="rounded" radius="22" fit="{{ it.imgFit }}" position="{{ it.imgPos }}" placeholder="{{ it.ph }}" style="width:100%;height:{{ grp.slotHeight }};display:block;filter:drop-shadow(0 16px 20px rgba(20,40,90,.16))"></image-slot>
+                <h3 style="font-family:'Margo','Poppins';font-weight:500;font-size:15px;line-height:1.06;margin:6px 0 0;color:#1B4DE3;text-transform:uppercase;letter-spacing:.01em;min-height:30px;display:flex;align-items:center;justify-content:center">{{ it.name }}</h3>
+                <div style="margin-top:3px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:#E07F1E;font-family:'Poppins';font-weight:800;font-size:15px">
+                  <sc-for list="{{ it.sizes }}" as="sz" hint-placeholder-count="1">
+                    <span><span style="font-size:9.5px;font-weight:700;color:#C99457;letter-spacing:.04em;text-transform:uppercase;margin-right:3px">{{ sz.label }}</span>{{ sz.val }}</span>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ it.desc }}" hint-placeholder-val="">
+                  <p style="margin:8px 2px 0;color:#7A879B;font-family:'Poppins';font-weight:500;font-size:11px;line-height:1.42;text-wrap:pretty">{{ it.desc }}</p>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ grp.list }}" hint-placeholder-val="">
+          <div style="display:flex;flex-direction:column;padding:6px 24px 18px">
+            <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
+              <div style="display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid #F1F5FB">
+                <span style="display:flex;flex-direction:column;min-width:0">
+                  <span style="font-family:'Poppins';font-weight:700;font-size:14.5px;color:#26324A">{{ it.name }}</span>
+                  <sc-if value="{{ it.hasSub }}" hint-placeholder-val="">
+                    <span style="font-family:'Poppins';font-weight:500;font-size:11.5px;color:#9AA6B6;margin-top:2px">{{ it.subtitle }}</span>
+                  </sc-if>
+                </span>
+                <span style="flex:1;border-bottom:1.5px dotted #D8E0EE;transform:translateY(-4px)"></span>
+                <span style="display:flex;gap:12px;color:#E07F1E;font-family:'Poppins';font-weight:800;font-size:14.5px;white-space:nowrap">
+                  <sc-for list="{{ it.sizes }}" as="sz" hint-placeholder-count="1">
+                    <span><span style="font-size:9.5px;font-weight:700;color:#C99457;letter-spacing:.04em;text-transform:uppercase;margin-right:3px">{{ sz.label }}</span>{{ sz.val }}</span>
+                  </sc-for>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ grp.blue }}" hint-placeholder-val="">
+          <div style="padding:6px 20px 6px">
+            <div style="border-radius:22px;background:linear-gradient(150deg,#1B4DE3 0%,#12379E 100%);padding:16px 18px 6px;box-shadow:0 18px 34px rgba(18,55,158,.32);position:relative;overflow:hidden">
+              <span style="position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.06)"></span>
+              <div style="display:flex;align-items:center;gap:9px;position:relative;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.16)">
+                <span style="width:30px;height:30px;flex:0 0 auto;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a3 3 0 0 1 0 6h-1"></path><path d="M4 8h14v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"></path><path d="M7 4c-.3.6-.3 1.4 0 2M11 4c-.3.6-.3 1.4 0 2M15 4c-.3.6-.3 1.4 0 2"></path></svg>
+                </span>
+                <span style="font-family:'Poppins';font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#fff">{{ grp.label }}</span>
+              </div>
+              <div style="position:relative">
+                <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="5">
+                  <div style="display:flex;align-items:baseline;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)">
+                    <span style="font-family:'Poppins';font-weight:700;font-size:13.5px;color:#fff;white-space:nowrap">{{ it.name }}</span>
+                    <span style="flex:1;border-bottom:1.5px dotted rgba(255,255,255,.28);transform:translateY(-4px)"></span>
+                    <span style="display:flex;gap:10px;color:#FFD9A6;font-family:'Poppins';font-weight:800;font-size:13.5px;white-space:nowrap">
+                      <sc-for list="{{ it.sizes }}" as="sz" hint-placeholder-count="1">
+                        <span><span style="font-size:8.5px;font-weight:700;color:#FFB877;letter-spacing:.05em;text-transform:uppercase;margin-right:3px">{{ sz.label }}</span>{{ sz.val }}</span>
+                      </sc-for>
+                    </span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ grp.espresso }}" hint-placeholder-val="">
+          <div style="padding:6px 20px 6px">
+            <div style="border-radius:20px;background:#F2EDE6;padding:16px 18px;display:grid;grid-template-columns:auto 1fr 1fr;gap:14px 22px;align-items:start">
+              <div>
+                <div style="font-family:'Margo','Poppins';font-weight:500;font-size:28px;letter-spacing:.01em;text-transform:uppercase;color:#1B2A6B;line-height:.95">{{ grp.espHead.name }}</div>
+                <div style="display:flex;flex-direction:column;gap:2px;margin-top:7px">
+                  <sc-for list="{{ grp.espHead.sizes }}" as="sz" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:baseline;gap:7px">
+                      <span style="font-family:'Poppins';font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:#2E9BD6">{{ sz.label }}</span>
+                      <span style="font-family:'Poppins';font-weight:800;font-size:13px;color:#C3802C">{{ sz.val }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-for list="{{ grp.espRest }}" as="it" hint-placeholder-count="4">
+                <div>
+                  <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
+                    <span style="font-family:'Poppins';font-weight:800;font-size:16px;letter-spacing:.005em;text-transform:uppercase;color:#C3802C;line-height:1.05">{{ it.name }}</span>
+                    <span style="display:flex;gap:7px;color:#C3802C;font-family:'Poppins';font-weight:800;font-size:14px">
+                      <sc-for list="{{ it.sizes }}" as="sz" hint-placeholder-count="1">
+                        <span>{{ sz.val }}</span>
+                      </sc-for>
+                    </span>
+                  </div>
+                  <div style="font-family:'Poppins';font-weight:500;font-size:11.5px;color:#3A3A3A;margin-top:1px">{{ it.desc }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ grp.glasscard }}" hint-placeholder-val="">
+          <div style="padding:10px 22px 14px">
+            
+            <sc-if value="{{ grp.hasCoverPrice }}" hint-placeholder-val="">
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+              <sc-for list="{{ grp.coverPrice }}" as="sz" hint-placeholder-count="2">
+                <span style="display:inline-flex;align-items:center;gap:8px;background:#2AA8F2;border-radius:999px;padding:9px 22px">
+                  <span style="font-family:'Poppins';font-weight:800;font-size:17px;color:#fff">{{ sz.label }}</span>
+                  <span style="font-family:'Poppins';font-weight:800;font-size:17px;color:#fff">{{ sz.val }}</span>
+                </span>
+              </sc-for>
+            </div>
+            </sc-if>
+            <sc-if value="{{ grp.hasPriceRows }}" hint-placeholder-val="">
+            <div style="display:flex;flex-direction:column;gap:9px;margin-top:12px;align-items:center">
+              <sc-for list="{{ grp.priceRows }}" as="pr" hint-placeholder-count="2">
+                <span style="display:inline-flex;align-items:center;gap:11px;background:#2AA8F2;border-radius:999px;padding:10px 20px">
+                  <span style="font-family:'Poppins';font-weight:800;font-size:14px;color:#fff">{{ pr.label }}</span>
+                  <span style="display:flex;gap:10px;color:#fff;font-family:'Poppins';font-weight:800;font-size:15px">
+                    <sc-for list="{{ pr.sizes }}" as="sz" hint-placeholder-count="2">
+                      <span><span style="opacity:.75;font-size:11px">{{ sz.label }}</span> {{ sz.val }}</span>
+                    </sc-for>
+                  </span>
+                </span>
+              </sc-for>
+            </div>
+            </sc-if>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:12px">
+              <img src="{{ grp.glassImg }}" alt="{{ grp.label }}" style="width:52%;height:auto;display:block;flex:0 0 auto">
+              <div style="display:flex;flex-direction:column;gap:7px;flex:1;min-width:0">
+                <sc-for list="{{ grp.flavors }}" as="fl" hint-placeholder-count="7">
+                  <span style="font-family:'Poppins';font-weight:600;font-size:14px;line-height:1.2;letter-spacing:.005em;color:#26324A">{{ fl.name }}</span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ grp.frappe }}" hint-placeholder-val="">
+          <div style="padding:6px 20px 8px">
+            <div style="text-align:center;font-family:'Margo','Poppins';font-weight:500;font-size:30px;letter-spacing:.01em;text-transform:uppercase;color:#00BDFF;margin:0 0 -14px">{{ grp.frappeTitle }}</div>
+            <div style="position:relative">
+              <img src="{{ grp.coverImg }}" alt="{{ grp.label }}" style="width:100%;display:block">
+              <div style="position:absolute;left:0;right:0;top:{{ grp.coverTop }};bottom:2%;display:flex;flex-direction:column;padding:0 22px">
+                <div style="display:flex;gap:12px;justify-content:center">
+                  <sc-for list="{{ grp.coverPrice }}" as="sz" hint-placeholder-count="2">
+                    <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 20px;box-shadow:0 6px 14px rgba(10,60,100,.18)">
+                      <span style="font-family:'Poppins';font-weight:800;font-size:16px;color:#1B2A6B">{{ sz.label }}</span>
+                      <span style="font-family:'Poppins';font-weight:800;font-size:16px;color:#C3802C">{{ sz.val }}</span>
+                    </span>
+                  </sc-for>
+                </div>
+                <div style="text-align:center;font-family:'Palmer','Margo',cursive;font-weight:400;font-size:62px;letter-spacing:.02em;color:#0B2E6B;margin:6px 0 4px;line-height:1">Elige tu sabor</div>
+                <div style="display:grid;grid-template-rows:repeat({{ grp.flavorRows }},auto);grid-auto-flow:column;column-gap:22px;row-gap:1px;max-width:330px;margin:0 auto;width:100%;padding:0 6px">
+                  <sc-for list="{{ grp.flavors }}" as="fl" hint-placeholder-count="16">
+                    <span style="font-family:'Poppins';font-weight:800;font-size:14.5px;letter-spacing:.01em;text-transform:uppercase;color:#fff">{{ fl.name }}</span>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+          </sc-if>
+          
+          
+
+          <sc-if value="{{ grp.heladas }}" hint-placeholder-val="">
+          <div style="padding:2px 18px 16px">
+            <div style="text-align:center;font-family:'Margo','Poppins';font-weight:500;font-size:30px;letter-spacing:.01em;text-transform:uppercase;color:#00BDFF;margin:6px 0 8px">Bebidas heladas</div>
+            <div style="position:relative">
+              <img src="{{ grp.coverImg }}" alt="{{ grp.label }}" style="width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(20,60,120,.2))">
+              <div style="position:absolute;left:0;right:0;top:40%;bottom:6%;padding:0 9%;display:grid;grid-template-columns:1fr 1fr;column-gap:8%;align-content:space-between">
+                <sc-for list="{{ grp.flavors }}" as="fl" hint-placeholder-count="7">
+                  <div>
+                    <div style="font-family:'Poppins';font-weight:800;font-size:25px;line-height:1.02;letter-spacing:.004em;text-transform:uppercase;color:#0B2E6B;text-shadow:0 1px 2px rgba(255,255,255,.35)">{{ fl.name }}</div>
+                    <div style="display:flex;gap:14px;margin-top:6px">
+                      <sc-for list="{{ fl.sizes }}" as="sz" hint-placeholder-count="2">
+                        <span style="font-family:'Poppins';font-weight:800;font-size:22px"><span style="color:#12379E;margin-right:4px">{{ sz.label }}</span><span style="color:#B5451A;text-shadow:0 1px 2px rgba(255,255,255,.3)">{{ sz.val }}</span></span>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ grp.cover }}" hint-placeholder-val="">
+          <div style="padding:2px 18px 14px">
+            <img src="{{ grp.coverImg }}" alt="{{ grp.label }}" style="width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(20,60,120,.2))">
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ grp.flavorcard }}" hint-placeholder-val="">
+          <div style="padding:6px 20px 8px">
+            <div style="position:relative;border-radius:24px;border:1.5px solid #E3EBFA;background:linear-gradient(160deg,#F6F9FF,#FFFFFF);padding:20px 22px;box-shadow:0 12px 26px rgba(20,40,90,.08)">
+              <sc-if value="{{ grp.cardPhoto }}" hint-placeholder-val="">
+              <img src="{{ grp.cardPhoto }}" alt="{{ grp.label }}" style="position:absolute;top:-6px;right:6px;width:120px;height:auto;filter:drop-shadow(0 14px 22px rgba(150,20,50,.28));pointer-events:none">
+              </sc-if>
+              <div style="font-family:'Margo','Poppins';font-weight:500;font-size:22px;color:#1B4DE3;line-height:1;letter-spacing:.01em;max-width:60%">{{ grp.label }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;max-width:62%">
+                <sc-for list="{{ grp.prices }}" as="pr" hint-placeholder-count="2">
+                  <span style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #E7EDF7;border-radius:14px;padding:9px 13px">
+                    <span style="font-family:'Poppins';font-weight:700;font-size:12.5px;color:#26324A">{{ pr.label }}</span>
+                    <span style="display:flex;gap:9px;color:#E07F1E;font-family:'Poppins';font-weight:800;font-size:13.5px">
+                      <sc-for list="{{ pr.sizes }}" as="sz" hint-placeholder-count="2">
+                        <span><span style="font-size:8.5px;font-weight:700;color:#C99457;margin-right:2px">{{ sz.label }}</span>{{ sz.val }}</span>
+                      </sc-for>
+                    </span>
+                  </span>
+                </sc-for>
+              </div>
+              <div style="height:1px;background:#EAF0F8;margin:16px 0 4px"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:8px">
+                <sc-for list="{{ grp.flavors }}" as="fl" hint-placeholder-count="6">
+                  <span style="display:flex;align-items:baseline;padding:10px 2px;border-bottom:1px solid #EEF2F8">
+                    <span style="font-family:'Poppins';font-weight:600;font-size:13.5px;color:#3A4658">{{ fl.name }}</span>
+                  </span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ hasExtras }}" hint-placeholder-val="">
+        <div style="margin:20px 14px 6px;border-radius:28px;background:#EAF3FF;padding:6px 4px 24px">
+        <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 4px">
+          <span style="font-family:'Poppins';font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7C93BE;white-space:nowrap">Personaliza tu bebida</span>
+          <span style="height:1px;flex:1;background:#D2E2F7"></span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;padding:16px 24px 0;text-align:center">
+          <sc-for list="{{ activeExtras }}" as="ex" hint-placeholder-count="0">
+            <sc-if value="{{ ex.normal }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="font-family:'Margo','Poppins';font-weight:500;font-size:16px;color:#1B4DE3;letter-spacing:.01em;margin-bottom:11px">{{ ex.title }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+                <sc-for list="{{ ex.items }}" as="op" hint-placeholder-count="4">
+                  <span style="background:#F4F7FD;border:1px solid #E7EDF7;color:#5B6678;font-family:'Poppins';font-weight:600;font-size:12.5px;padding:7px 13px;border-radius:999px">{{ op }}</span>
+                </sc-for>
+              </div>
+            </div>
+            </sc-if>
+            <sc-if value="{{ ex.highlight }}" hint-placeholder-val="">
+            <div style="border-radius:24px;background:linear-gradient(150deg,#1B4DE3 0%,#12379E 100%);padding:22px 20px;box-shadow:0 18px 34px rgba(18,55,158,.32);text-align:left;position:relative;overflow:hidden">
+              <span style="position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.06)"></span>
+              <div style="display:flex;align-items:center;gap:10px;position:relative">
+                <span style="width:36px;height:36px;flex:0 0 auto;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8M8 2l-.6 4M16 2l.6 4M7.4 6h9.2l.7 12a3 3 0 0 1-3 3.2H9.7a3 3 0 0 1-3-3.2z"></path><path d="M7 11h10"></path></svg>
+                </span>
+                <div>
+                  <div style="font-family:'Margo','Poppins';font-weight:500;font-size:19px;color:#fff;line-height:1.05">{{ ex.title }}</div>
+                  <div style="font-family:'Poppins';font-weight:600;font-size:11.5px;color:#B9CCFF;margin-top:2px">Elige la que más te guste</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative">
+                <sc-for list="{{ ex.items }}" as="op" hint-placeholder-count="6">
+                  <span style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-family:'Poppins';font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:999px">{{ op }}</span>
+                </sc-for>
+              </div>
+            </div>
+            </sc-if>
+          </sc-for>
+        </div>
+        </div>
+      </sc-if>
+
+      <div style="padding:34px 22px 44px;text-align:center">
+        <button onClick="{{ goHome }}" style="font-family:'Poppins';font-weight:700;font-size:14px;color:#1B4DE3;background:#fff;border:1.5px solid #DCE6FB;padding:12px 24px;border-radius:999px;cursor:pointer;transition:all .15s" style-hover="background:#EEF3FE">← Volver al inicio</button>
+        <p style="margin:18px 0 0;color:#AEB8C8;font-size:11.5px;font-weight:600;line-height:1.5">Precios en pesos mexicanos · sujetos a cambio sin previo aviso.</p>
+      </div>
+
+    </div>
+    </sc-if>
+
+    <!-- ============ CHECK-IN · QUIZ + PASE DE ABORDAR ============ -->
+    <sc-if value="{{ isCheckin }}" hint-placeholder-val="">
+    <div style="min-height:100vh;display:flex;flex-direction:column;background:#0C2A77;background-image:radial-gradient(circle at 50% 8%,#173A9C 0,#0C2A77 64%);animation:akx-fade .35s ease both;position:relative;overflow:hidden">
+
+      <div style="position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:16px 18px">
+        <button onClick="{{ goHome }}" style="width:38px;height:38px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:0;font-family:'Margo';cursor:pointer;padding-bottom:3px" style-hover="background:rgba(255,255,255,.16)">‹</button>
+        <span style="font-family:'Poppins';font-weight:800;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#AFC4FF">Akymbo · check-in</span>
+      </div>
+
+      <!-- INTRO -->
+      <sc-if value="{{ checkinIntro }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 30px 46px;position:relative;z-index:3;animation:akx-fade .4s ease both">
+          <div style="width:98px;height:98px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
+            <span style="font-size:46px;color:#fff;line-height:1">✈</span>
+          </div>
+          <div style="font-family:'Poppins';font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#FFB976;margin-top:22px">Check-in · tu vuelo del día</div>
+          <h1 style="font-family:'Margo','Poppins';font-weight:500;font-size:34px;line-height:1.06;color:#fff;margin:12px 0 0">¿Cómo quieres despegar hoy?</h1>
+          <p style="color:#C4D2F4;font-weight:500;font-size:14px;line-height:1.5;max-width:300px;margin:14px auto 0;text-wrap:pretty">Elige tu forma de viajar. En ambos casos aterrizas con una bebida, un alimento y un Kymbo a tu medida.</p>
+
+          <div style="display:flex;flex-direction:column;gap:13px;width:100%;max-width:330px;margin-top:26px">
+            <button onClick="{{ surpriseCheckin }}" style="display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:#E07F1E;border:none;border-radius:20px;padding:17px 18px;cursor:pointer;font-family:'Poppins';transition:transform .15s;box-shadow:0 14px 30px rgba(224,127,30,.42)" style-hover="transform:translateY(-2px)" style-active="transform:scale(.98)">
+              <span style="width:48px;height:48px;flex:0 0 auto;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1">🎲</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:block;font-family:'Margo','Poppins';font-weight:500;font-size:19px;color:#fff;line-height:1.1">Vuelo sorpresa</span>
+                <span style="display:block;font-weight:600;font-size:12.5px;color:#FFE6CF;line-height:1.35;margin-top:3px">Dame un destino al azar, sin preguntas</span>
+              </span>
+              <span style="font-size:20px;color:#fff;line-height:1">→</span>
+            </button>
+
+            <button onClick="{{ startCheckin }}" style="display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:#fff;border:none;border-radius:20px;padding:17px 18px;cursor:pointer;font-family:'Poppins';transition:transform .15s;box-shadow:0 12px 26px rgba(0,0,0,.22)" style-hover="transform:translateY(-2px)" style-active="transform:scale(.98)">
+              <span style="width:48px;height:48px;flex:0 0 auto;border-radius:14px;background:#EEF3FE;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1">🧭</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:block;font-family:'Margo','Poppins';font-weight:500;font-size:19px;color:#1B4DE3;line-height:1.1">Concierge</span>
+                <span style="display:block;font-weight:600;font-size:12.5px;color:#7A879B;line-height:1.35;margin-top:3px">Respondo 5 preguntas y me ayudan a elegir</span>
+              </span>
+              <span style="font-size:20px;color:#1B4DE3;line-height:1">→</span>
+            </button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- QUESTION -->
+      <sc-if value="{{ checkinQuestion }}" hint-placeholder-val="">
+        <div style="position:relative;z-index:3;padding:8px 26px 40px;animation:akx-fade .3s ease both">
+          <div style="font-family:'Poppins';font-weight:800;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#AFC4FF;margin-bottom:9px">{{ quizStepLabel }}</div>
+          <div style="height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin-bottom:26px">
+            <div style="height:100%;border-radius:999px;background:#E07F1E;width:{{ quizProgress }};transition:width .3s ease"></div>
+          </div>
+          <h2 style="font-family:'Margo','Poppins';font-weight:500;font-size:26px;line-height:1.14;color:#fff;margin:0 0 20px;text-wrap:pretty">{{ quizQuestion }}</h2>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <sc-for list="{{ quizOptions }}" as="op" hint-placeholder-count="5">
+              <button onClick="{{ op.choose }}" style="display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1.5px solid transparent;border-radius:16px;padding:15px 16px;cursor:pointer;font-family:'Poppins';transition:all .15s;box-shadow:0 8px 18px rgba(0,0,0,.18)" style-hover="transform:translateY(-2px);box-shadow:0 14px 26px rgba(0,0,0,.26)" style-active="transform:scale(.99)">
+                <span style="width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:#EEF3FE;color:#1B4DE3;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ op.letter }}</span>
+                <span style="font-weight:600;font-size:14.5px;color:#27324A;line-height:1.3">{{ op.t }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- RESULT · pase completo (estilo Sicilia) -->
+      <sc-if value="{{ checkinResult }}" hint-placeholder-val="">
+        <div style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;padding:22px 22px 34px;animation:akx-fade .3s ease both">
+
+          <div style="width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center">
+            <!-- printer body -->
+            <div style="position:relative;z-index:5;width:100%;height:82px;border-radius:20px 20px 12px 12px;background:linear-gradient(180deg,#1B295B,#101d44);box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 18px 0">
+                <span style="display:flex;align-items:center;gap:7px">
+                  <span style="width:8px;height:8px;border-radius:50%;background:#48E39B;animation:pf-lamp 1s ease-in-out infinite"></span>
+                  <span style="font-family:'Poppins';font-weight:800;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:#8FA6DE">Akymbo Air · Imprimiendo</span>
+                </span>
+                <span style="font-family:'Poppins';font-weight:800;font-size:8.5px;letter-spacing:.12em;color:#5E74B4">GATE 07</span>
+              </div>
+              <div style="position:absolute;left:50%;bottom:13px;transform:translateX(-50%);width:82%;height:9px;border-radius:6px;background:#05102e;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.7)">
+                <span style="position:absolute;top:50%;left:0;width:34%;height:3px;transform:translateY(-50%);border-radius:3px;background:linear-gradient(90deg,transparent,#FF5C5C,transparent);animation:pf-head 1.1s ease-in-out infinite"></span>
+              </div>
+            </div>
+
+            <!-- pase impreso -->
+            <div style="position:relative;z-index:1;width:90%;margin-top:-11px;overflow:hidden;padding-bottom:6px">
+              <div style="animation:pf-feed 3s steps(18) forwards">
+                <div style="animation:pf-settle .7s ease-out 3s both">
+                  <div style="position:relative;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(12,42,119,.4)">
+                    <img src="{{ passImg }}" alt="Tu pase de abordar" style="width:100%;display:block">
+
+                    <!-- recomendaciones en el espacio blanco inferior -->
+                    <div style="position:absolute;left:0;right:0;bottom:0;height:24%;padding:0 8.5% 3.5%;display:flex;flex-direction:column;justify-content:center;gap:2.4%">
+                      <div style="font-family:'Poppins';font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1B4DE3;text-align:center;margin-bottom:1%">Completa tu viaje con</div>
+                      <sc-for list="{{ resultPicks }}" as="pk" hint-placeholder-count="2">
+                        <button onClick="{{ pk.go }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:transparent;border:none;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit" style-active="opacity:.6">
+                          <div style="display:flex;align-items:center;gap:9px;min-width:0">
+                            <image-slot id="{{ pk.slot }}" src="{{ pk.srcFile }}" shape="rounded" radius="11" fit="contain" placeholder="Foto" style="width:36px;height:36px;flex:0 0 auto;display:block;background:{{ pk.tint }};border-radius:11px"></image-slot>
+                            <div style="min-width:0">
+                              <div style="font-family:'Poppins';font-weight:800;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:{{ pk.color }}">{{ pk.cat }}</div>
+                              <div style="font-family:'Poppins';font-weight:700;font-size:12.5px;color:#123CC4;line-height:1.08;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pk.name }}</div>
+                            </div>
+                          </div>
+                          <span style="display:flex;align-items:center;gap:5px;flex:0 0 auto">
+                            <span style="font-family:'Poppins';font-weight:800;font-size:13.5px;color:#E07F1E">{{ pk.price }}</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B7C2D6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+                          </span>
+                        </button>
+                      </sc-for>
+                    </div>
+
+                    <!-- APROBADO stamp -->
+                    <div style="position:absolute;top:4.5%;right:6%;opacity:0;animation:pf-stamp .55s cubic-bezier(.2,1.3,.4,1) 3.5s forwards">
+                      <span style="display:inline-block;border:2.5px solid #59E3A0;color:#59E3A0;border-radius:9px;padding:4px 9px;font-family:'Poppins';font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase">Aprobado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:center;margin-top:16px;opacity:0;animation:akx-fade .5s ease 3.7s both">
+            <div style="font-family:'Margo','Poppins';font-weight:500;font-size:22px;color:#fff;letter-spacing:.01em">¡Buen viaje! Tu pase está listo ✈</div>
+          </div>
+
+          <div style="width:100%;max-width:330px;display:flex;flex-direction:column;gap:11px;margin-top:20px;opacity:0;animation:akx-fade .5s ease 3.9s both">
+            <button onClick="{{ goHome }}" style="font-family:'Poppins';font-weight:700;font-size:15px;color:#0C2A77;background:#fff;border:none;padding:15px 24px;border-radius:999px;cursor:pointer;transition:transform .15s;box-shadow:0 10px 22px rgba(0,0,0,.26)" style-hover="transform:translateY(-2px)" style-active="transform:scale(.97)">Volver al menú</button>
+            <button onClick="{{ restartCheckin }}" style="font-family:'Poppins';font-weight:700;font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);padding:13px 24px;border-radius:999px;cursor:pointer;transition:all .15s" style-hover="background:rgba(255,255,255,.2)">↻ Hacer otro check-in</button>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { screen: 'home', introFading: false, videoMuted: true, checkinPhase: 'intro', quizIdx: 0, quizAns: [], destResult: null, sharing: false };
+    this.SECTIONS = this.build();
+    this.DEST_ORDER = ['italia','nyc','japon','chamonix','belgica'];
+    this.QUIZ = [
+      { q:'¿A dónde quieres escapar hoy?', options:[
+        { t:'🌸 Asia', w:{ japon:4 } },
+        { t:'🥐 Europa', w:{ italia:3, chamonix:2, belgica:2 } },
+        { t:'🌶️ América', w:{ nyc:4 } },
+        { t:'🌍 África', w:{ belgica:3, nyc:2 } },
+      ]},
+      { q:'¿Cómo viaja tu equipaje?', options:[
+        { t:'🎒 Carry-on · ligero y fresco', w:{ japon:2, italia:2 } },
+        { t:'🧳 Maleta completa · contundente y satisfactorio', w:{ nyc:2, chamonix:2, belgica:1 } },
+      ]},
+      { q:'¿Viajar con itinerario o dejarte llevar?', options:[
+        { t:'📋 Itinerario · clásico y sin sorpresas', w:{ chamonix:2, italia:2, belgica:1 } },
+        { t:'🌊 Fluir · atrevido e inesperado', w:{ nyc:2, japon:2 } },
+      ]},
+      { q:'¿Qué tipo de viajero eres?', options:[
+        { t:'🗺️ Explorador · lo más raro del menú', w:{ japon:2, belgica:2 } },
+        { t:'🏨 Comfort traveler · rico y sin riesgos', w:{ chamonix:2, italia:1, belgica:1 } },
+        { t:'📸 Visual · que se vea increíble', w:{ japon:2, italia:1 } },
+        { t:'⚡ Sin escalas · rápido pero memorable', w:{ nyc:3 } },
+      ]},
+      { q:'¿Café o sin café?', options:[
+        { t:'☕ Con café', w:{ nyc:1, italia:1, belgica:1, chamonix:1 } },
+        { t:'🍵 Sin café', w:{ japon:3 } },
+      ]},
+    ];
+    this.DESTINOS = {
+      italia:{ city:'Italia', ticket:'img/dest-italia.webp', pass:'img/pase-sicilia.webp', drink:'Tiramisú Iced Latte', drinkPrice:'$90',
+        drinks:{ cafe:{n:'Tiramisú Iced Latte', p:'$90'}, sin:{n:'Soda Italiana', p:'$80'} },
+        tagline:'La dolce vita en cada sorbo: dulce, cremoso y sin prisa.', picks:[
+        {cat:'Alimento', name:'Toscana Toast', price:'$150', desc:'Pesto, mozzarella fresco, albahaca y jitomate cherry asado.', slot:'akx-alimentos-toscana-toast', color:'#E07F1E', tint:'#FFF3E6'},
+        {cat:'Kymbo', name:'Kymbo Lotus', price:'$130', desc:'Cheesecake horneado con galleta y crema Lotus.', slot:'akx-kymbos-kymbo-lotus', color:'#1AA6C4', tint:'#E9F7FB'},
+      ]},
+      nyc:{ city:'Nueva York', ticket:'img/dest-newyork.webp', pass:'img/pase-nyc.webp', drink:'Manhattan Brew', drinkPrice:'$80',
+        drinks:{ cafe:{n:'Manhattan Brew', p:'$80'}, sin:{n:'Smoothie', p:'$80'} },
+        tagline:'Intenso y con ritmo, como la ciudad que nunca duerme.', picks:[
+        {cat:'Alimento', name:'Brisket Sandwich', price:'$190', desc:'Brisket ahumado 12 horas. Un imperdible de Akymbo.', slot:'akx-alimentos-brisket-sandwich', color:'#E07F1E', tint:'#FFF3E6'},
+        {cat:'Kymbo', name:'Kymbo Oreo', price:'$120', desc:'Cheesecake horneado con galleta Oreo.', slot:'akx-kymbos-kymbo-oreo', color:'#1AA6C4', tint:'#E9F7FB'},
+      ]},
+      japon:{ city:'Japón', ticket:'img/dest-japon.webp', pass:'img/pase-seul.webp', drink:'Strawberry Matcha', drinkPrice:'$90',
+        drinks:{ cafe:{n:'Affogato', p:'$60'}, sin:{n:'Strawberry Matcha', p:'$90'} },
+        tagline:'Fresco, equilibrado y lleno de chispa.', picks:[
+        {cat:'Alimento', name:'Matcha Bowl', price:'$160', desc:'Sorbete de matcha y mango, kiwi, fresa y quinoa tostada.', slot:'akx-desayuno-matcha-bowl', color:'#E07F1E', tint:'#FFF3E6'},
+        {cat:'Kymbo', name:'Kymbo Matcha', price:'$120', desc:'Cheesecake horneado con matcha ceremonial.', slot:'akx-kymbos-kymbo-matcha', color:'#1AA6C4', tint:'#E9F7FB'},
+      ]},
+      chamonix:{ city:'Chamonix', ticket:'img/dest-chamonix.webp', pass:'img/pase-chamonix.webp', drink:'Nutella Montblanc', drinkPrice:'$95',
+        drinks:{ cafe:{n:'Nutella Montblanc', p:'$95'}, sin:{n:'Hot Caramel', p:'$75'} },
+        tagline:'Cálido y cremoso, como un refugio en la nieve.', picks:[
+        {cat:'Alimento', name:'Croissant Americano', price:'$130', desc:'Croissant con pavo, tocino, queso americano, aguacate y huevo.', slot:'akx-desayuno-croissant-americano', color:'#E07F1E', tint:'#FFF3E6'},
+        {cat:'Kymbo', name:'Kymbo Ferrero', price:'$130', desc:'Cheesecake horneado con crema de avellana, almendra y Ferrero.', slot:'akx-kymbos-kymbo-ferrero', color:'#1AA6C4', tint:'#E9F7FB'},
+      ]},
+      belgica:{ city:'Bélgica', ticket:'img/dest-belgica.webp', pass:'img/pase-belgica.webp', drink:'Mocha Lotus Cream', drinkPrice:'$90',
+        drinks:{ cafe:{n:'Mocha Lotus Cream', p:'$90'}, sin:{n:'Chocolate', p:'$80'} },
+        tagline:'Chocolate y confort en su forma más dulce.', picks:[
+        {cat:'Alimento', name:'Arroz con Leche Cakes', price:'$150', desc:'4 hotcakes esponjosos con arroz con leche y crema de horchata.', slot:'akx-desayuno-arroz-con-leche-cakes', color:'#E07F1E', tint:'#FFF3E6'},
+        {cat:'Kymbo', name:'Chocolat Cake', price:'$110', desc:'Pastel de chocolate semiamargo con gotas de chocolate y cocoa.', slot:'akx-kymbos-chocolat-cake', color:'#1AA6C4', tint:'#E9F7FB'},
+      ]},
+    };
+  }
+  openCheckin(){ this.setState({ screen:'checkin', checkinPhase:'intro', quizIdx:0, quizAns:[], destResult:null }); try{window.scrollTo(0,0);}catch(e){} }
+  startCheckin(){ this.setState({ screen:'checkin', checkinPhase:'q', quizIdx:0, quizAns:[], destResult:null, surprise:false }); try{window.scrollTo(0,0);}catch(e){} }
+  surpriseCheckin(){
+    const dest = this.DEST_ORDER[Math.floor(Math.random()*this.DEST_ORDER.length)];
+    const cafe = Math.random()<0.5 ? 0 : 1;
+    this.setState({ screen:'checkin', checkinPhase:'result', destResult:dest, quizAns:[0,0,0,0,cafe], surprise:true });
+    try{window.scrollTo(0,0);}catch(e){}
+  }
+  pickAnswer(i){
+    const ans = this.state.quizAns.concat([i]);
+    if(ans.length >= this.QUIZ.length){
+      const dest = this.computeDestino(ans);
+      this.setState({ quizAns:ans, checkinPhase:'result', destResult:dest });
+      try{window.scrollTo(0,0);}catch(e){}
+    } else {
+      this.setState({ quizAns:ans, quizIdx:ans.length });
+    }
+  }
+  computeDestino(ans){
+    // Q1 (continente) manda: define el pool de destinos; Q2–Q5 refinan dentro del pool.
+    const POOLS = [ ['japon'], ['italia','chamonix','belgica'], ['nyc'], ['belgica','nyc'] ];
+    const pool = POOLS[ans[0]] || this.DEST_ORDER;
+    if(pool.length===1) return pool[0];
+    const cnt={}; pool.forEach(k=>{ cnt[k]=0; });
+    for(let qi=1; qi<this.QUIZ.length; qi++){
+      const o=this.QUIZ[qi] && this.QUIZ[qi].options[ans[qi]];
+      if(o&&o.w) Object.keys(o.w).forEach(k=>{ if(cnt[k]!=null) cnt[k]+=o.w[k]; });
+    }
+    let best=pool[0];
+    pool.forEach(k=>{ if(cnt[k]>cnt[best]) best=k; });
+    return best;
+  }
+  slug(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
+  slotSrc(id){
+    if(!this._sf){ this._sf = new Set("akx-alimentos-brisket-sandwich akx-alimentos-pavo-panela akx-alimentos-pollo-ahumado akx-alimentos-roast-beef akx-alimentos-avocado-ricotta-egg akx-desayuno-arroz-con-leche-cakes akx-kymbos-kymbo-bizcocho akx-kymbos-kymbo-oreo akx-kymbos-kymbo-matcha akx-kymbos-kymbo-taro akx-kymbos-kymbo-lotus akx-kymbos-kymbo-ferrero akx-kymbos-chocolat-cake akx-kymbos-carrot-cake akx-alimentos-club akx-alimentos-americana akx-alimentos-turin akx-alimentos-italiana akx-alimentos-pollo-bbq akx-alimentos-boneless akx-alimentos-malaga-toast akx-alimentos-chilaquil-toast akx-desayuno-butter-cakes akx-desayuno-matcha-bowl akx-desayuno-acai-bowl akx-desayuno-bowl-de-frutas akx-desayuno-croissant-americano akx-desayuno-avocado-ricotta-egg akx-desayuno-malaga-toast akx-desayuno-chilaquil-toast akx-desayuno-toscana-toast akx-desayuno-chicken-berry akx-desayuno-avocado-toast akx-desayuno-jugo-verde akx-desayuno-jugo-acai-berrie akx-bebidas-latte akx-bebidas-cappuccino akx-bebidas-caramel-macchiato akx-bebidas-mocha akx-bebidas-chocolate akx-bebidas-hot-caramel akx-bebidas-dirty-chai akx-bebidas-matcha-latte akx-bebidas-taro-latte akx-bebidas-americano akx-bebidas-flat-white akx-bebidas-tisana akx-bebidas-infusiones akx-cover-frappes akx-bebidas-chai-latte akx-alimentos-avocado-toast akx-alimentos-chicken-berry akx-alimentos-toscana-toast akx-traveler-cacao-brew akx-traveler-hojicha-horchata akx-traveler-budapest-pork-sandwich akx-traveler-english-morning-bun akx-traveler-dubai-croiffle akx-desayuno-english-morning-bun akx-desayuno-dubai-croiffle akx-bebidas-cacao-brew akx-bebidas-hojicha-horchata akx-bebidas-cold-brew-de-la-casa akx-bebidas-manhattan-brew akx-bebidas-cold-brew-venezia akx-bebidas-heladas-matcha akx-bebidas-heladas-chai akx-bebidas-heladas-caramel-machiato akx-bebidas-heladas-mocha akx-bebidas-heladas-latte-frio akx-bebidas-heladas-taro akx-bebidas-heladas-chocolate akx-alimentos-girona akx-alimentos-mediterranea akx-alimentos-cesar akx-alimentos-caribena akx-alimentos-3-quesos akx-alimentos-clasicos akx-alimentos-americanos akx-alimentos-con-pollo akx-alimentos-4-quesos akx-alimentos-oslo akx-alimentos-italiano akx-crepas-manhattan akx-crepas-parisina akx-crepas-marsella akx-crepas-milan akx-crepas-chicago akx-crepas-amsterdam akx-crepas-cheesecake akx-crepas-romana akx-crepas-barcelona akx-crepas-galeana".split(' ')); }
+    id=id.replace('heladas-caramel-macchiato','heladas-caramel-machiato');
+    return this._sf.has(id) ? 'img/slots/'+id+'.webp' : '';
+  }
+  badge(label){
+    if(label==='NUEVO') return {label, bg:'#EF9B43', fg:'#ffffff', bd:'#EF9B43'};
+    if(label==='SIN CAFÉ') return {label, bg:'#EEF2FA', fg:'#7C8AA3', bd:'#DDE5F2'};
+    if(label==='MÁS VENDIDO') return {label, bg:'#1B4DE3', fg:'#ffffff', bd:'#1B4DE3'};
+    if(label==='PREFERIDO POR LOS VIAJEROS') return {label, bg:'#1B4DE3', fg:'#ffffff', bd:'#1B4DE3'};
+    return {label, bg:'#FFF3E6', fg:'#E07F1E', bd:'#F6CFA0'};
+  }
+  sizes(p){
+    if(Array.isArray(p)) return p.map(pair=>({label:pair[0], val:'$'+pair[1]}));
+    if(typeof p==='string' && p.indexOf('/')>=0){ const a=p.split('/'); return [{label:'M', val:'$'+a[0]},{label:'G', val:'$'+a[1]}]; }
+    return [{label:'', val:'$'+p}];
+  }
+  build(){
+    const RAW = [
+      { id:'traveler', nav:'Nueva temporada', title:'TRAVELER SEASON', accent:'#26A9E0',
+        kicker:'Nueva temporada',
+        banner:'img/banner-traveler.webp',
+        sub:'Una edición de temporada inspirada en destinos por descubrir.',
+        cta:'Ver Traveler Season',
+        groups:[
+          { label:'Traveler Season', items:[
+            {n:'Cacao Brew', p:95, b:['NUEVO'], d:'Destino: Oaxaca. Cold brew de la casa con cacao de Oaxaca.'},
+            {n:'Hojicha Horchata', p:95, b:['NUEVO'], d:'Destino: Kyoto. Horchata de la casa con hojicha.'},
+            {n:'Budapest Pork Sandwich', p:170, b:['NUEVO'], d:'Jugoso pulled pork bañado en salsa de paprika, con pimientos asados y queso Monterrey.'},
+            {n:'English Morning Bun', p:130, b:['NUEVO'], d:'Pan brioche con huevo y queso Monterrey fundido, tocino crujiente, salchicha inglesa y jitomates asados.'},
+            {n:'Dubai Croiffle', p:135, b:['NUEVO'], d:'Croiffle crujiente con crema de pistache, kataifi, chocolate y trozos de pistache.'},
+          ]},
+        ],
+      },
+      { id:'bebidas', nav:'Bebidas', title:'BEBIDAS', accent:'#1B4DE3',
+        sub:'Con café y sin café, nuestro menú te hará despegar a tu destino favorito',
+        cta:'Ver menú de bebidas',
+        groups:[
+          { label:'Bebidas calientes', temp:'caliente', noLabel:true, items:[
+            {n:'Americano', p:'45/60'},
+            {n:'Cappuccino', p:'58/68'},
+            {n:'Latte', p:'65/76'},
+            {n:'Flat White', p:50},
+            {n:'Mocha', p:'75/85'},
+            {n:'Caramel Macchiato', p:'70/80'},
+            {n:'Dirty Chai', p:'75/85', d:'Chai con espresso.'},
+            {n:'Taro Latte', p:'70/80', b:['SIN CAFÉ'], d:'Nuestro popular taro con leche cremada.'},
+            {n:'Chocolate', p:'70/80', b:['SIN CAFÉ'], d:'Blanco u oscuro.'},
+            {n:'Hot Caramel', p:'65/75', b:['SIN CAFÉ'], d:'Leche caliente con caramelo.'},
+            {n:'Tisana', p:'60/75', b:['SIN CAFÉ'], d:'Fruta deshidratada con agua caliente.'},
+            {n:'Infusiones', p:'45/60', b:['SIN CAFÉ'], d:'Tés herbales 100% naturales.'},
+            {n:'Matcha Latte', p:'75/85', b:['SIN CAFÉ'], dest:'Corea', d:'Matcha ceremonial 100% orgánico de Hadong, Corea del Sur.'},
+            {n:'Chai Latte', p:'70/80', b:['SIN CAFÉ'], d:'Té negro, jengibre, canela y clavo con leche cremada.'},
+          ]},
+          { label:'Espressos', temp:'caliente', layout:'espresso', items:[
+            {n:'Espresso', p:[['Sencillo',35],['Doble',50]]},
+            {n:'Panna', p:45, d:'Con crema batida.'},
+            {n:'Cubano', p:40, d:'Espresso dulce.'},
+            {n:'Affogato', p:60, d:'Con helado de vainilla.'},
+            {n:'Cortado', p:40, d:'Cortado con leche.'},
+          ]},
+
+          { label:'Cold brews', temp:'fria', badge:'NUEVO', items:[
+            {n:'Cold Brew de la Casa', p:'55/65'},
+            {n:'Manhattan Brew', p:'70/80', b:['NUEVO'], dest:'Nueva York', d:'Cold brew de la casa con crema de leche al caramelo.'},
+            {n:'Cold Brew Venezia', p:'60/70', dest:'Italia', d:'Con café de grano de tueste italiano.'},
+          ]},
+          { label:'Bebidas heladas', temp:'fria', slotKey:'heladas', items:[
+            {n:'Matcha', p:'75/85'},
+            {n:'Chai', p:'70/80'},
+            {n:'Caramel Macchiato', p:'75/85'},
+            {n:'Mocha', p:'75/85'},
+            {n:'Latte Frío', p:'60/70'},
+            {n:'Taro', p:'70/80'},
+            {n:'Chocolate', p:'70/80'},
+          ]},
+          { label:'Frappés', temp:'fria', layout:'frappe', cover:'img/frappes-bg.webp', price:'70/85',
+            desc:'Cremosos y bien fríos, coronados con crema batida.',
+            flavors:[
+              {n:'Menta'},{n:'Fresa'},{n:'Mocha'},{n:'Matcha'},{n:'Vainilla'},{n:'Chai'},
+              {n:'Taro'},{n:'Espresso'},{n:'Caramelo'},{n:'Horchata'},{n:'Blueberry'},{n:'Chocolate'},
+              {n:'Chocoreta'},{n:'Cappuccino'},{n:'Galleta María'},{n:'Cookies & Cream'},
+            ]},
+          { label:'Smoothies', temp:'fria', layout:'glasscard', glass:'img/glass-smoothies.webp', price:'65/80',
+            desc:'Fruta natural licochada con hielo. 100% refrescantes.',
+            flavors:[
+              {n:'Kiwi'},{n:'Fresa'},{n:'Lychee'},{n:'Mango'},
+              {n:'Frambuesa'},{n:'Manzana Verde'},{n:'Frutas de la Pasión'},
+            ]},
+          { label:'Sodas italianas', temp:'fria', layout:'glasscard', glass:'img/glass-sodas.webp', price:'65/80', note:'con popping pearls',
+            desc:'Agua mineral saborizada con perlas explosivas.',
+            flavors:[
+              {n:'Kiwi'},{n:'Fresa'},{n:'Lychee'},{n:'Mango'},
+              {n:'Frambuesa'},{n:'Manzana Verde'},{n:'Frutas de la Pasión'},
+            ]},
+          { label:'Tisanas heladas & frappés', temp:'fria', layout:'glasscard', glass:'img/tisana-cut.webp',
+            priceRows:[{label:'Tisana Helada', p:'60/75'},{label:'Tisana Frappé', p:'70/85'}],
+            flavors:[
+              {n:'Fresa con Kiwi'},{n:'Pasión de Moras'},{n:'Fantasía Tropical'},
+              {n:'Ponche de Guayaba'},{n:'Jengibre Mandarina'},{n:'Cereza Silvestre'},
+            ]},
+          { label:'Otras', temp:'fria', layout:'list', items:[
+            {n:'Refresco', p:45},
+            {n:'Agua Mineral', p:45},
+          ]},
+        ],
+        extras:[
+          {title:'Cambia tu tipo de leche', highlight:true, items:['Deslactosada +$7','Light +$7','Soya +$12','Almendra +$12','Avena +$12','Coco +$12']},
+          {title:'Agrega un sabor +$15', items:['Rompope','Avellana','Caramelo','Coco','Vainilla francesa','Menta','Sugar free']},
+          {title:'Cambia tu café +$15', items:['Nicaragua','Panamá','Etiopía','Indonesia','Tanzania']},
+        ],
+      },
+      { id:'desayuno', nav:'Desayuno', title:'OPCIONES PARA DESAYUNAR', accent:'#1B4DE3',
+        sub:'Una selección de Akymbo Café para que inicies tu día.',
+        cta:'Ver opciones para desayunar',
+        groups:[
+          { label:'Jugos', items:[
+            {n:'Jugo Verde', p:60},
+            {n:'Jugo Açaí Berrie', p:75},
+          ]},
+          { label:'Hotcakes', items:[
+            {n:'Arroz con Leche Cakes', p:150, d:'Los originales de Akymbo. 4 esponjosos hotcakes con cremoso arroz con leche entre sus capas, coronados con crema batida de horchata.'},
+            {n:'Butter Cakes', p:100, d:'4 esponjosos hotcakes con miel de abeja y mantequilla.'},
+          ]},
+          { label:'Bowls', items:[
+            {n:'Açaí Bowl', p:160, b:['FAVORITO'], d:'Sorbete de açaí, moras y leche de almendra. Por encima: plátano, fresa y blueberry. Con coco tostado, cacao nibs y almendras.'},
+            {n:'Matcha Bowl', p:160, d:'Sorbete de matcha, mango y leche de almendra. Por encima: kiwi, fresa y blueberries. Con avellana y quinoa tostada.'},
+            {n:'Bowl de Frutas', p:120, d:'Manzana, pera, kiwi, fresa y blueberry con yoghurt griego, miel de abeja y granola homemade.'},
+          ]},
+          { label:'Para empezar', items:[
+            {n:'Croissant Americano', p:130, d:'Croissant con pechuga de pavo, tocino, queso americano, aguacate y huevo con un toque de mostaza.'},
+          ]},
+          { label:'Sandwiches', items:[
+            {n:'Chicken Berry', p:155, d:'Pollo empanizado picoso, mozzarella derretido y mermelada de berries con toque picante. Dulce y picante en cada bocado.'},
+            {n:'Avocado Ricotta Egg', p:140, d:'Sándwich tostado con huevos revueltos, queso ricotta y cremosa pasta de aguacate con finas hierbas.'},
+          ]},
+          { label:'Toasts', items:[
+            {n:'Avocado Toast', p:140, d:'Aguacate macerado, huevo revuelto o estrellado, pepitas de calabaza, finas hierbas, chili flakes y parmesano fresco.'},
+            {n:'Toscana Toast', p:150, dest:'Toscana', d:'Pesto sobre pan rústico, mozzarella fresco, hojas de albahaca y jitomate cherry asado.'},
+            {n:'Málaga Toast', p:160, dest:'Málaga', d:'Base de queso de cabra, pera, jamón serrano, aceite de oliva y lluvia de pistaches.'},
+            {n:'Chilaquil Toast', p:150, d:'Base de queso doble crema, láminas de aguacate, cebolla morada, crema de chilaquil y pollo deshebrado.'},
+          ]},
+          { label:'Traveler Season', items:[
+            {n:'English Morning Bun', p:130, b:['NUEVO'], d:'Pan brioche con huevo y queso Monterrey fundido, tocino crujiente, salchicha inglesa y jitomates asados.'},
+            {n:'Dubai Croiffle', p:135, b:['NUEVO'], d:'Croiffle crujiente con crema de pistache, kataifi, chocolate y trozos de pistache.'},
+          ]},
+        ],
+      },
+      { id:'alimentos', nav:'Alimentos', title:'ALIMENTOS', accent:'#1B4DE3',
+        sub:'Focaccias, sandwiches, ensaladas, molletes, bagels y más.',
+        cta:'Conoce todo nuestro menú',
+        groups:[
+          { label:'Sandwiches', items:[
+            {n:'Brisket Sandwich', p:190, d:'El mejor brisket que has probado, ahumado durante 12 horas. Un imperdible de Akymbo Café.'},
+            {n:'Roast Beef', p:155, d:'Jugoso roast beef horneado estilo inglés, queso mozzarella y aderezo de mostaza. Decorado con arúgula.'},
+            {n:'Chicken Berry', p:155, d:'Pollo empanizado picoso, mozzarella derretido y mermelada de berries con toque picante. Dulce y picante en cada bocado.'},
+            {n:'Pavo & Panela', p:140, d:'Pechuga de pavo con queso panela, aceite de oliva y aguacate.'},
+            {n:'Pollo Ahumado', p:140, d:'Pechuga deshebrada cocida al horno sobre madera con notas ahumadas, aderezada con mostaza.'},
+            {n:'Avocado Ricotta Egg', p:140, d:'Sándwich tostado con huevos revueltos, queso ricotta y cremosa pasta de aguacate con finas hierbas.'},
+          ]},
+          { label:'Toasts', items:[
+            {n:'Avocado Toast', p:140, d:'Aguacate macerado, huevo revuelto o estrellado, pepitas de calabaza, finas hierbas, chili flakes y parmesano fresco.'},
+            {n:'Toscana Toast', p:150, dest:'Toscana', d:'Pesto sobre pan rústico, mozzarella fresco, hojas de albahaca y jitomate cherry asado.'},
+            {n:'Málaga Toast', p:160, dest:'Málaga', d:'Base de queso de cabra, pera, jamón serrano, aceite de oliva y lluvia de pistaches.'},
+            {n:'Chilaquil Toast', p:150, d:'Base de queso doble crema, láminas de aguacate, cebolla morada, crema de chilaquil y pollo deshebrado.'},
+          ]},
+          { label:'Ensaladas', items:[
+            {n:'Girona', p:150, dest:'Girona', d:'Lechugas, pera, queso de cabra, nuez y arándano. Gajos de higo y aderezo de frambuesa.'},
+            {n:'Mediterránea', p:150, d:'Lechugas, jamón serrano, pistache, manzana, betabel crujiente y aderezo de mango.'},
+            {n:'César', p:145, d:'Lechugas, pollo a la plancha, crutones, parmesano fresco y aderezo césar.'},
+            {n:'Caribeña', p:145, d:'Lechugas, arándano, durazno, mezcla especial de nueces y queso panela, acompañada de miel.'},
+          ]},
+          { label:'Focaccias · masa madre', items:[
+            {n:'Club', p:160, d:'Pollo a la plancha, jamón de pavo, tocino y queso Monterrey Jack.'},
+            {n:'Americana', p:140, d:'Rico jamón de pavo con queso mozzarella, aceite de oliva y cebolla crujiente.'},
+            {n:'Turín', p:150, dest:'Turín', d:'Tomates deshidratados, huevo revuelto y queso Monterrey Jack.'},
+            {n:'Italiana', p:160, d:'Pepperoni, nuestra salsa italiana de la casa y queso mozzarella.'},
+            {n:'Pollo BBQ', p:160, d:'Delicioso pollo a la plancha, queso mozzarella y salsa BBQ.'},
+            {n:'Boneless', p:160, d:'Boneless de pollo estilo búfalo, queso americano y salsa spicy honey.'},
+          ]},
+          { label:'Molletes', items:[
+            {n:'3 Quesos', p:140},
+            {n:'Clásicos', p:95},
+            {n:'Americanos', p:120},
+            {n:'Con Pollo', p:120},
+          ]},
+          { label:'Bagels', items:[
+            {n:'4 Quesos', p:120, d:'Mezcla de quesos philadelphia, provolone, romano y parmesano.'},
+            {n:'Oslo', p:160, dest:'Oslo', d:'Queso crema especial, salmón ahumado, pepino, aguacate, cebolla morada y un toque de limón.'},
+            {n:'Italiano', p:120, d:'Salsa italiana de la casa, un toque picante, pepperoni y queso mozzarella.'},
+          ]},
+        ],
+      },
+      { id:'kymbos', nav:'Kymbos', chipLabel:'Postres', title:'Kymbos', accent:'#1B4DE3', logo:true,
+        sub:'Bizcochos, cheesecakes estilo vasco y panqués artesanales.',
+        cta:'Ver postres Kymbos',
+        groups:[
+          { label:'Cheesecakes & bizcochos', items:[
+            {n:'Kymbo Bizcocho', p:120, d:'Bizcocho de pera con crema de queso de cabra e higo. ¡Una delicia!'},
+            {n:'Kymbo Oreo', p:120, d:'Cheesecake horneado con galleta Oreo y crema de queso philadelphia.'},
+            {n:'Kymbo Matcha', p:120, d:'Cheesecake horneado con matcha ceremonial y crema de queso philadelphia.'},
+            {n:'Kymbo Taro', p:120, d:'Cheesecake horneado con taro y crema de taro.'},
+            {n:'Kymbo Lotus', p:130, b:['MÁS VENDIDO'], d:'Cheesecake horneado con galleta y crema Lotus, una delicia irresistible.'},
+            {n:'Kymbo Ferrero', p:130, d:'Cheesecake horneado con crema de avellana, almendra y Ferrero.'},
+            {n:'Chocolat Cake', p:110, d:'Pastel de chocolate semiamargo con gotas de chocolate y cocoa.'},
+            {n:'Carrot Cake', p:130, d:'4 capas de pan de zanahoria, nuez y especias.'},
+          ]},
+        ],
+      },
+      { id:'crepas', nav:'Crepas', chipHide:true, title:'CREPAS', accent:'#1B4DE3',
+        sub:'Sabores de origen, recetas originales.',
+        cta:'Ver crepas',
+        groups:[
+          { label:'Crepas dulces', items:[
+            {n:'Manhattan', p:120, b:['MÁS VENDIDO'], dest:'Nueva York', d:'Nuestra crepa estrella. Queso philadelphia, galleta Oreo y lechera. Coronada con crema batida, almendra y polvo de Oreo.'},
+            {n:'Parisina', p:85, dest:'París', d:'Nutella rallada con chocolate.'},
+            {n:'Marsella', p:90, dest:'Marsella', d:'Nutella, rodajas de plátano y nuez.'},
+            {n:'Milán', p:95, dest:'Milán', d:'Durazno en almíbar, queso philadelphia y un toque de lechera. Coronada con caramelo.'},
+            {n:'Chicago', p:90, dest:'Chicago', d:'Queso philadelphia y fresa natural con mermelada artesanal de fresa, espolvoreada de azúcar glass.'},
+            {n:'Amsterdam', p:90, dest:'Ámsterdam', d:'Cajeta y queso philadelphia, espolvoreada con azúcar glass.'},
+            {n:'Cheesecake', p:110, dest:'Nueva York', d:'Rellena de delicioso cheesecake estilo New York, espolvoreada con azúcar glass.'},
+          ]},
+          { label:'Crepas saladas', items:[
+            {n:'Romana', p:100, dest:'Roma', d:'Queso mozzarella y jamón de pavo.'},
+            {n:'Barcelona', p:100, dest:'Barcelona', d:'Mozzarella, salsa italiana de la casa y pepperoni.'},
+            {n:'Galeana', p:120, d:'Pechuga de pollo ahumada y salsa chipotle homemade.'},
+          ]},
+        ],
+      },
+    ];
+
+    const self = this;
+    return RAW.map(function(sec, secIdx){
+      const isBev = sec.id === 'bebidas';
+      const isGrid = sec.id === 'kymbos' || sec.id === 'bebidas' || sec.id === 'desayuno' || sec.id === 'traveler';
+      var seenTemp = {};
+      const groups = sec.groups.map(function(g){
+        const layout = isBev ? (g.layout || 'grid') : ((isGrid || sec.id==='crepas' || sec.id==='alimentos') ? 'grid' : 'row');
+        const firstOfBand = isBev && g.temp && !seenTemp[g.temp];
+        if(isBev && g.temp) seenTemp[g.temp] = true;
+        const subMap = {
+          'Con espresso':'Para despegar tu día',
+          'Sin café':'Las favoritas de la casa',
+        };
+        return {
+          label: g.label,
+          subLabel: subMap[g.label] || 'Elige tu favorito',
+          titleSize: (g.label && g.label.length > 22) ? '22px' : '30px',
+          groupAnchorId: 'akx-grp-'+sec.id+'-'+self.slug(g.label),
+          showLabel: (g.noLabel || sec.id === 'desayuno' || sec.id === 'traveler' || layout==='cover' || layout==='blue' || layout==='espresso' || layout==='frappe' || layout==='smoothie' || layout==='flavorcard' || layout==='heladas') ? '' : true,
+          wrapMargin: (sec.id === 'desayuno' || sec.id === 'traveler') ? '2px' : '14px',
+          gridPad: sec.id === 'desayuno' ? '4px 20px 6px' : (sec.id === 'traveler' ? '20px 20px 10px' : '4px 20px 24px'),
+          gridCols: isBev ? '1fr 1fr 1fr' : '1fr 1fr',
+          slotHeight: isBev ? '150px' : (sec.id==='desayuno' ? '290px' : '150px'),
+          slotFit: isBev ? 'cover' : 'contain',
+          temp: g.temp || '',
+          grid: layout==='grid' ? true : '',
+          row: layout==='row' ? true : '',
+          list: layout==='list' ? true : '',
+          cover: layout==='cover' ? true : '',
+          blue: layout==='blue' ? true : '',
+          espresso: layout==='espresso' ? true : '',
+          frappe: (layout==='frappe' || layout==='smoothie') ? true : '',
+          glasscard: layout==='glasscard' ? true : '',
+          glassImg: g.glass || '',
+          priceRows: (g.priceRows||[]).map(function(r){ return { label:r.label, sizes:self.sizes(r.p) }; }),
+          hasPriceRows: (g.priceRows && g.priceRows.length) ? true : '',
+          frappeTitle: g.label,
+          coverTop: g.coverTop || (layout==='smoothie' ? '54%' : '42%'),
+          flavorRows: layout==='smoothie' ? 4 : 8,
+          heladas: layout==='heladas' ? true : '',          espHead: (layout==='espresso' && g.items[0]) ? { name:g.items[0].n, sizes:self.sizes(g.items[0].p) } : null,
+          espRest: (layout==='espresso') ? g.items.slice(1).map(function(it){ return { name:it.n, sizes:self.sizes(it.p), desc:it.d||'' }; }) : [],
+          flavorcard: layout==='flavorcard' ? true : '',
+          cardPhoto: g.cardPhoto || '',
+          coverImg: g.cover || '',
+          coverSlot: g.coverSlot || '',
+          hasCoverSlot: g.coverSlot ? true : '',
+          hasCoverImg: g.cover ? true : '',
+          coverPrice: g.price ? self.sizes(g.price) : [],
+          hasCoverPrice: g.price ? true : '',
+          note: g.note || '',
+          hasNote: g.note ? true : '',
+          desc: g.desc || '',
+          badge: g.badge || '',
+          hasBadge: g.badge ? true : '',
+          prices: (g.prices||[]).map(function(pp){ return {label:pp.label, sizes:self.sizes(pp.p)}; }),
+          flavors: (g.flavors||[]).map(function(fl){ return {name: fl.n, sizes: fl.p ? self.sizes(fl.p) : [], hasPrice: fl.p?true:'' }; }),
+          bandHeader: firstOfBand ? true : '',
+          bandAnchorId: 'akx-band-'+(g.temp||'x'),
+          bandTitle: g.temp==='fria' ? 'Frías' : 'Calientes',
+          bandSub: g.temp==='fria' ? 'Heladas, frappés, smoothies y burbujas' : 'Espresso, latte y especialidades de la casa',
+          bandCold: g.temp==='fria' ? true : '',
+          bandHot: g.temp==='caliente' ? true : '',
+          badgeZone: (g.items||[]).some(function(it){return it.b&&it.b.length;}) ? '24px' : '0px',
+          rowGap: isBev ? '2px' : '22px',
+          items: (g.items||[]).map(function(it){
+            return {
+              name: it.n,
+              hasBadges: (it.b && it.b.length) ? true : '',
+              badgeMin: (it.b && it.b.length) ? '22px' : '0px',
+              badgeGap: (it.b && it.b.length) ? '6px' : '0px',
+              gridNameMargin: '4px 0 0',
+              subtitle: it.sub || '',
+              hasSub: it.sub ? true : '',
+              sizes: self.sizes(it.p),
+              badges: (it.b||[]).map(function(b){ return self.badge(b); }),
+              destino: it.dest || '',
+              desc: it.d || '',
+              ph: 'Arrastra foto',
+              imgFit: it.fit || (isBev ? 'cover' : 'contain'),
+              imgPos: (isBev || sec.id==='desayuno') ? '50% 50%' : '50% 100%',
+              slot: 'akx-'+sec.id+'-'+(g.slotKey?g.slotKey+'-':'')+self.slug(it.n),
+              srcFile: self.slotSrc('akx-'+sec.id+'-'+(g.slotKey?g.slotKey+'-':'')+self.slug(it.n)),
+            };
+          })
+        };
+      });
+      var finalGroups = groups;
+      if(sec.id === 'desayuno'){
+        var merged = { label:'', subLabel:'', showLabel:'', wrapMargin:'2px', gridPad:'10px 20px 6px', temp:'', grid:true, row:'', list:'', cover:'', blue:'', flavorcard:'', gridCols:'1fr 1fr', slotHeight:'150px', slotFit:'contain', badgeZone:'24px', rowGap:'22px', hasBadge:'', bandHeader:'', items:[] };
+        groups.forEach(function(g){ merged.items = merged.items.concat(g.items); });
+        finalGroups = [merged];
+      }
+      return {
+        id: sec.id, nav: sec.nav, title: sec.title, sub: sec.sub, cta: sec.cta,
+        accent: sec.accent,
+        hasLogo: sec.logo ? true : '', noLogo: sec.logo ? '' : true,
+        divider: secIdx > 0 ? true : '',
+        hasBanner: sec.banner ? true : '', noBanner: sec.banner ? '' : true,
+        banner: sec.banner || '', kicker: sec.kicker || '',
+        chipLabel: sec.chipLabel || sec.nav,
+        homeTitleSize: sec.id==='desayuno' ? '30px' : '40px',
+        showChip: (sec.banner || sec.chipHide) ? '' : true,
+        logo: 'img/kymbos-logo.webp',
+        img: 'img/cut-'+sec.id+'.webp',
+        groups: finalGroups,
+        extras: sec.extras || [],
+        open: function(){ self.go(sec.id); },
+      };
+    });
+  }
+  go(id){ this.setState({ screen:id }); try{ window.scrollTo(0,0); }catch(e){} }
+  goToProduct(slot){
+    if(!slot) return;
+    const m = /^akx-([a-z]+)-/.exec(slot);
+    if(!m) return;
+    const secId = m[1];
+    // bebidas needs to land on the hot band by default
+    this.setState({ screen:secId, beverageTab:'caliente' });
+    let tries = 0;
+    const seek = () => {
+      const el = document.getElementById(slot);
+      if(el){
+        try{
+          const y = el.getBoundingClientRect().top + window.scrollY - 96;
+          window.scrollTo({ top: Math.max(0, y), behavior:'smooth' });
+        }catch(e){}
+        const card = el.closest('[data-akx-card]') || el;
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = 'akx-flash 1.6s ease';
+        return;
+      }
+      if(tries++ < 40) requestAnimationFrame(seek);
+    };
+    requestAnimationFrame(seek);
+  }
+  componentDidMount(){
+    this._onScroll = () => {
+      if(this.state.screen !== 'bebidas') return;
+      const f = document.getElementById('akx-band-fria');
+      if(!f) return;
+      const cur = (f.getBoundingClientRect().top < 130) ? 'fria' : 'caliente';
+      if(cur !== (this.state.beverageTab || 'caliente')) this.setState({ beverageTab: cur });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive:true });
+    this._fixSlots();
+    this._slotObs = new MutationObserver(() => this._fixSlots());
+    this._slotObs.observe(document.body, { childList:true, subtree:true });
+  }
+  _fixSlots(){
+    try{
+      document.querySelectorAll('image-slot[src]').forEach(s => {
+        const img = s.shadowRoot && s.shadowRoot.querySelector('img');
+        if(img && img.getAttribute('src') && !s.hasAttribute('data-filled')){
+          s.setAttribute('data-filled','');
+          const ring = s.shadowRoot.querySelector('.ring');
+          if(ring) ring.style.display = 'none';
+        }
+      });
+    }catch(e){}
+  }
+  componentDidUpdate(){ this._fixSlots(); }
+  componentWillUnmount(){ if(this._onScroll) window.removeEventListener('scroll', this._onScroll); if(this._slotObs) this._slotObs.disconnect(); }
+  jumpTo(temp){
+    this.setState({ beverageTab: temp });
+    try{
+      const el = document.getElementById('akx-band-'+temp);
+      if(el){ const y = el.getBoundingClientRect().top + window.scrollY - 118; window.scrollTo({ top: Math.max(0, y), behavior:'smooth' }); }
+    }catch(e){}
+  }
+  goHome(){ this.setState({ screen:'home' }); try{ window.scrollTo(0,0); }catch(e){} }
+  scrollItinerary(){ try{ window.scrollBy({ top: Math.round((window.innerHeight||700)*0.62), left:0, behavior:'smooth' }); }catch(e){ try{ window.scrollBy(0, 420); }catch(_){} } }
+  slug(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  loadImg(src){ return new Promise((res,rej)=>{ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
+  roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  wrapText(ctx,text,maxW){ const words=String(text).split(' '); const lines=[]; let line=''; for(const w of words){ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else { line=t; } } if(line) lines.push(line); return lines; }
+  downloadBlob(blob,name){ try{ const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(_){} },1500); }catch(e){} }
+  async sharePass(){
+    if(this.state.sharing) return;
+    const dest = this.state.destResult ? this.DESTINOS[this.state.destResult] : null;
+    if(!dest) return;
+    this.setState({ sharing:true });
+    try{
+      const blob = await this.composeShareImage(dest);
+      const fileName = 'pase-akymbo-' + this.slug(dest.city) + '.png';
+      const file = new File([blob], fileName, { type:'image/png' });
+      const shareText = 'Mi destino del día en Akymbo es ' + dest.city + ' ✈ ¿A dónde te lleva tu antojo? #MiDestinoAkymbo @akymbo';
+      if(navigator.canShare && navigator.canShare({ files:[file] }) && navigator.share){
+        try{ await navigator.share({ files:[file], title:'Mi pase de abordar Akymbo', text:shareText }); this.setState({ sharing:false }); return; }
+        catch(err){ if(err && err.name==='AbortError'){ this.setState({ sharing:false }); return; } }
+      }
+      this.downloadBlob(blob, fileName);
+      if(navigator.share){ try{ await navigator.share({ title:'Mi pase de abordar Akymbo', text:shareText }); }catch(err){} }
+      this.setState({ sharing:false });
+    }catch(e){ try{ console.warn('share failed', e); }catch(_){} this.setState({ sharing:false }); }
+  }
+  async composeShareImage(dest){
+    const W=1080;
+    try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(_){}
+    // ---- measuring pass (no drawing) to compute total height ----
+    const meas=document.createElement('canvas').getContext('2d');
+    let tk=null, th=0; const tw=780;
+    try{ tk=await this.loadImg(dest.ticket); th=tw*(tk.height/tk.width); }catch(e){ th=480; }
+    const passTop=260, afterPass=passTop+th+78;
+    meas.font="500 31px Poppins, Arial, sans-serif";
+    const tagLines=this.wrapText(meas, dest.tagline, 820);
+    const ly=afterPass+156+tagLines.length*44;
+    const rows=[{ cat:'BEBIDA', name:dest.drink, price:dest.drinkPrice }].concat(dest.picks.map(p=>({ cat:p.cat.toUpperCase(), name:p.name, price:p.price })));
+    const cardX=110, cardW=W-220, rowH=104, cardY=ly+34, cardH=92+rows.length*rowH+12;
+    const footerY=cardY+cardH+90;        // hashtag baseline, always below the card
+    const Hnat=Math.round(footerY+78);   // natural content height
+    // ---- draw pass (natural height temp canvas) ----
+    const cv=document.createElement('canvas'); cv.width=W; cv.height=Hnat;
+    const ctx=cv.getContext('2d');
+    const H=Hnat;
+    const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,'#0C2A77'); g.addColorStop(1,'#16399A');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    const rg=ctx.createRadialGradient(W/2,440,60,W/2,440,820); rg.addColorStop(0,'rgba(76,120,235,.5)'); rg.addColorStop(1,'rgba(12,42,119,0)');
+    ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center';
+    ctx.fillStyle='#ffffff'; ctx.font="700 66px Margo, Poppins, Georgia, serif";
+    ctx.fillText('akymbo', W/2, 158);
+    ctx.fillStyle='#FFB976'; ctx.font="800 26px Poppins, Arial, sans-serif";
+    ctx.fillText('C H E C K - I N   ·   M I   V U E L O   D E L   D Í A', W/2, 212);
+    if(tk){ const tx=(W-tw)/2; ctx.save(); ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=54; ctx.shadowOffsetY=26; ctx.drawImage(tk, tx, passTop, tw, th); ctx.restore(); }
+    ctx.textAlign='center';
+    ctx.fillStyle='#AFC4FF'; ctx.font="800 26px Poppins, Arial, sans-serif";
+    ctx.fillText('T U   D E S T I N O   E S', W/2, afterPass);
+    ctx.fillStyle='#ffffff'; ctx.font="500 96px Margo, Poppins, Georgia, serif";
+    ctx.fillText(dest.city, W/2, afterPass+98);
+    ctx.fillStyle='#C4D2F4'; ctx.font="500 31px Poppins, Arial, sans-serif";
+    let tly=afterPass+156; tagLines.forEach(l=>{ ctx.fillText(l, W/2, tly); tly+=44; });
+    ctx.save(); this.roundRect(ctx,cardX,cardY,cardW,cardH,38); ctx.fillStyle='rgba(255,255,255,.08)'; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle='rgba(255,255,255,.20)'; ctx.stroke(); ctx.restore();
+    ctx.textAlign='left'; ctx.fillStyle='#FFB976'; ctx.font="800 24px Poppins, Arial, sans-serif";
+    ctx.fillText('C O M P L E T A   T U   V I A J E', cardX+46, cardY+62);
+    let ry=cardY+136;
+    rows.forEach((r,i)=>{
+      if(i>0){ ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(cardX+46, ry-78); ctx.lineTo(cardX+cardW-46, ry-78); ctx.stroke(); }
+      ctx.textAlign='left'; ctx.fillStyle='#9FB4E4'; ctx.font="800 20px Poppins, Arial, sans-serif";
+      ctx.fillText(r.cat, cardX+46, ry-34);
+      ctx.fillStyle='#ffffff'; ctx.font="500 42px Margo, Poppins, Georgia, serif";
+      ctx.fillText(r.name, cardX+46, ry+8);
+      ctx.textAlign='right'; ctx.fillStyle='#FFB976'; ctx.font="800 34px Poppins, Arial, sans-serif";
+      ctx.fillText(r.price, cardX+cardW-46, ry+2);
+      ry+=rowH;
+    });
+    ctx.textAlign='center'; ctx.fillStyle='#ffffff'; ctx.font="800 30px Poppins, Arial, sans-serif";
+    ctx.fillText('#MiDestinoAkymbo', W/2, footerY);
+    ctx.fillStyle='#9FB4E4'; ctx.font="600 26px Poppins, Arial, sans-serif";
+    ctx.fillText('Etiqueta @akymbo y muestra tu pase en caja', W/2, footerY+46);
+    // ---- composite into fixed 1080x1920 output (scale-to-fit, centered) ----
+    const OW=1080, OH=1920;
+    const out=document.createElement('canvas'); out.width=OW; out.height=OH;
+    const octx=out.getContext('2d');
+    const obg=octx.createLinearGradient(0,0,OW,OH); obg.addColorStop(0,'#0C2A77'); obg.addColorStop(1,'#16399A');
+    octx.fillStyle=obg; octx.fillRect(0,0,OW,OH);
+    const scale=Math.min(OW/W, OH/Hnat);
+    const dw=W*scale, dh=Hnat*scale, dx=(OW-dw)/2, dy=(OH-dh)/2;
+    octx.drawImage(cv, dx, dy, dw, dh);
+    return await new Promise(res=>{ out.toBlob(b=>res(b), 'image/png', 0.95); });
+  }
+  scrollMenu(){ try{ window.scrollBy({ top: Math.round((window.innerHeight||700)*0.74), left:0, behavior:'smooth' }); }catch(e){ try{ window.scrollBy(0, 460); }catch(_){} } }
+  toggleSound(){
+    const v = this._video; if(!v) return;
+    const m = !v.muted;
+    v.muted = m;
+    if(!m){ try{ const p = v.play && v.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){} }
+    this.setState({ videoMuted: m });
+  }
+  enterMenu(){
+    if(this.state.screen!=='intro' || this.state.introFading) return;
+    this.setState({ introFading:true });
+    clearTimeout(this._iv);
+    this._iv = setTimeout(()=>{ this.setState({ screen:'home', introFading:false }); try{ window.scrollTo(0,0); }catch(e){} }, 460);
+  }
+  renderVals(){
+    const self = this;
+    const screen = this.state.screen;
+    const isIntro = screen === 'intro';
+    const isHome = screen === 'home';
+    const isCheckin = screen === 'checkin';
+    const showSection = !isIntro && !isHome && !isCheckin;
+    const active = showSection ? this.SECTIONS.find(function(s){ return s.id===screen; }) : null;
+    const cp = this.state.checkinPhase;
+    const curQ = this.QUIZ[this.state.quizIdx];
+    const letters = ['A','B','C','D','E'];
+    const dest = this.state.destResult ? this.DESTINOS[this.state.destResult] : null;
+    const cafeChoice = this.state.quizAns[4] === 1 ? 'sin' : 'cafe';
+    const destDrink = dest ? (dest.drinks && dest.drinks[cafeChoice] ? dest.drinks[cafeChoice] : { n:dest.drink, p:dest.drinkPrice }) : null;
+    return {
+      isIntro: isIntro,
+      introOpacity: this.state.introFading ? '0' : '1',
+      enterMenu: () => this.enterMenu(),
+      videoMuted: this.state.videoMuted,
+      soundLabel: this.state.videoMuted ? 'Activar sonido' : 'Silenciar',
+      toggleSound: () => this.toggleSound(),
+      videoRef: (el) => {
+        if(!el) return;
+        this._video = el;
+        const start = () => {
+          try{
+            el.muted = false;
+            const p = el.play && el.play();
+            if(p && p.then){
+              p.then(()=>{ if(this.state.videoMuted) this.setState({ videoMuted:false }); })
+               .catch(()=>{ el.muted = true; if(!this.state.videoMuted) this.setState({ videoMuted:true }); const q = el.play && el.play(); if(q && q.catch) q.catch(()=>{}); });
+            }
+          }catch(e){ try{ el.muted = true; el.play && el.play(); }catch(_){} }
+        };
+        // The preview server serves mp4 without range/length headers, which some
+        // browsers reject (MEDIA_ERR_SRC_NOT_SUPPORTED). Load via Blob URL instead.
+        if(el.dataset.srcLoaded){ start(); return; }
+        el.dataset.srcLoaded = '1';
+        fetch('./intro.mp4').then(r=>r.blob()).then(b=>{
+          el.src = URL.createObjectURL(b.type ? b : new Blob([b], {type:'video/mp4'}));
+          start();
+        }).catch(()=>{ el.src = './intro.mp4'; start(); });
+      },
+      bebVideoRef: (el) => {
+        if(!el || el.dataset.srcLoaded) return;
+        el.dataset.srcLoaded = '1';
+        el.muted = true;
+        const start = () => { try{ const p = el.play && el.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){} };
+        // Si el video no esta en /img, se muestra la foto de los vasos.
+        el.poster = './img/home-bebidas.webp';
+        el.addEventListener('error', () => { el.removeAttribute('src'); el.style.transform = 'none'; el.style.aspectRatio = '960/504'; el.style.objectFit = 'contain'; }, { once:true });
+        el.src = './img/menu-bebidas.mp4';
+        start();
+      },
+      frappeVideoRef: (el) => {
+        if(!el || el.dataset.srcLoaded) return;
+        el.dataset.srcLoaded = '1';
+        el.muted = true; el.loop = true; el.playsInline = true;
+        const start = () => { try{ const p = el.play && el.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){} };
+        el.src = './img/frappes-video.mp4';
+        start();
+      },
+      isHome: isHome,
+      isCheckin: isCheckin,
+      checkinIntro: (isCheckin && cp==='intro') ? true : '',
+      checkinQuestion: (isCheckin && cp==='q') ? true : '',
+      checkinSearching: (isCheckin && cp==='searching') ? true : '',
+      checkinResult: (isCheckin && cp==='result') ? true : '',
+      quizStepLabel: 'Pregunta ' + (this.state.quizIdx+1) + ' de ' + this.QUIZ.length,
+      quizProgress: Math.round(((this.state.quizIdx+1)/this.QUIZ.length)*100) + '%',
+      quizQuestion: curQ ? curQ.q : '',
+      quizOptions: curQ ? curQ.options.map((o,i)=>({ t:o.t, letter:letters[i], choose:()=>this.pickAnswer(i) })) : [],
+      ticketImg: dest ? dest.ticket : 'img/dest-italia.webp',
+      passImg: (dest && dest.pass) ? dest.pass : 'img/pase-sicilia.webp',
+      destCity: dest ? dest.city : '',
+      destTagline: dest ? dest.tagline : '',
+      destDrink: destDrink ? destDrink.n : '',
+      destDrinkPrice: destDrink ? destDrink.p : '',
+      resultPicks: dest ? dest.picks.map(function(p){ return Object.assign({}, p, { srcFile: self.slotSrc(p.slot), go: function(){ self.goToProduct(p.slot); } }); }) : [],
+      openCheckin: () => this.openCheckin(),
+      startCheckin: () => this.startCheckin(),
+      surpriseCheckin: () => this.surpriseCheckin(),
+      restartCheckin: () => this.openCheckin(),
+      scrollItinerary: () => this.scrollItinerary(),
+      sharePass: () => this.sharePass(),
+      shareLabel: this.state.sharing ? 'Preparando tu pase…' : 'Compartir mi pase',
+      showSection: showSection,
+      sections: this.SECTIONS,
+      travelerCard: this.SECTIONS.find(function(s){ return s.hasBanner; }) || {},
+      goHome: () => this.goHome(),
+      scrollMenu: () => this.scrollMenu(),
+      activeTitle: active ? active.title : '',
+      activeTitleSize: (active && active.id==='desayuno') ? '34px' : ((active && active.id==='traveler') ? '38px' : '44px'),
+      activeSub: active ? active.sub : '',
+      activeAccent: active ? active.accent : '#1B4DE3',
+      activeGroups: active ? active.groups : [],
+      isBebidas: (active && active.id==='bebidas') ? true : '',
+      isDesayuno: (active && active.id==='desayuno') ? true : '',
+      isAlimentos: (active && active.id==='alimentos') ? true : '',
+      groupChips: (active && active.id==='alimentos' ? active.groups : []).map((g) => ({
+        label: g.label.split('·')[0].trim(),
+        go: () => { const el = document.getElementById(g.groupAnchorId); if(el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior:'smooth' }); },
+      })),
+      desayunoVideoRef: (el) => {
+        if(!el || el.dataset.srcLoaded) return;
+        el.dataset.srcLoaded = '1';
+        el.muted = true; el.loop = true; el.playsInline = true;
+        const start = () => { try{ const p = el.play && el.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){} };
+        el.src = './img/desayunos-video.mp4';
+        start();
+      },
+      videoRef: (v) => { if(v){ v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('loop',''); const p=v.play(); if(p&&p.catch)p.catch(function(){}); } },
+      beverageTab: this.state.beverageTab || 'caliente',
+      tabCalienteOn: (this.state.beverageTab||'caliente')==='caliente',
+      tabFriaOn: (this.state.beverageTab||'caliente')==='fria',
+      calienteBg: (this.state.beverageTab||'caliente')==='caliente' ? '#C3802C' : 'transparent',
+      calienteFg: (this.state.beverageTab||'caliente')==='caliente' ? '#fff' : '#7A879B',
+      calienteShadow: (this.state.beverageTab||'caliente')==='caliente' ? '0 8px 16px rgba(195,128,44,.32)' : 'none',
+      friaBg: (this.state.beverageTab||'caliente')==='fria' ? '#1B4DE3' : 'transparent',
+      friaFg: (this.state.beverageTab||'caliente')==='fria' ? '#fff' : '#7A879B',
+      friaShadow: (this.state.beverageTab||'caliente')==='fria' ? '0 8px 16px rgba(27,77,227,.28)' : 'none',
+      setTabCaliente: () => this.jumpTo('caliente'),
+      setTabFria: () => this.jumpTo('fria'),
+      activeExtras: active ? (active.extras||[]).map(function(ex){ return { title:ex.title, items:ex.items, highlight: ex.highlight?true:'', normal: ex.highlight?'':true }; }) : [],
+      hasExtras: !!(active && active.extras && active.extras.length),
+    };
+  }
+}
+</script>
+</body>
+</html>
