@@ -200,6 +200,28 @@ const VISTA=(k,c)=>({n:c.n,cielo:c.cielo[0],
   T.pon('avioncito',`translate(${mez(L[0]-150,L[0]+130,p)} ${mez(L[1]+34,L[1]-30,p)}) rotate(-13) scale(1.3)`);T.pon('rama',`translate(${mez(-60,0,z)} ${mez(-46,0,z)}) rotate(${Math.sin(t*1.1)*.8})`);
   if(e.punta)e.punta.setAttribute('opacity',Math.sin(t*5)>0?1:.35);if(e.haz)T.pon('haz',`rotate(${mez(-26,40,t/5)})`);if(e.giro)T.pon('giro',`rotate(${t*7})`);
   for(let i=0;i<14;i++){const q=(t*.075+i*.127+.05)%1,dy=(h-AL)*.33,y=q*(dy+AL-40)-dy;e['pet'+i].setAttribute('opacity',.95*(1-P(y,AL-190,AL-70)));T.pon('pet'+i,`translate(${(i*61+t*34+Math.sin(t*1.4+i)*16)%680-30} ${y}) rotate(${t*45+i*50}) scale(.85)`)}}});
+/* ---------- la misma ciudad, de día ---------- */
+const CIELO_DIA=['#2F86EE','#5EABF8','#93CBFC','#C9E6FE','#FFF0DC'];
+const CD={'#0C1A6B':'#2F86EE','#2741B8':'#5EABF8','#6C7BE4':'#93CBFC','#C79BE0':'#C9E6FE','#FFB7B0':'#FFF0DC',
+ '#4C62D8':'#6E9DF4','#3A4DC2':'#5686E8','#5B62CF':'#A9C9FB','#6A6FD8':'#B9D5FD','#5058C4':'#9CC0F8','#2C3BA8':'#86AEF4','#24329A':'#779FEC','#3444B4':'#94B9F7','#1E2B8E':'#6E97E6','#2A3AA4':'#82AAF2','#3E4EC0':'#94B9F7',
+ '#8F86DC':'#A9D6FC','#3E54C6':'#4C9AF2','#A9BEF2':'#C4E2FE','#5F82DC':'#6CB0F6','#0B1660':'#1F66E0','#0B1A74':'#1F66E0','#0B1F86':'#1B5ADC',
+ '#17237E':'#4DB586','#1B1F78':'#4DB586','#221C78':'#4DB586','#1E1B78':'#4DB586','#131E70':'#4DB586','#3F56C4':'#86C99C','#2A1650':'#7A5444',
+ '#FFD98A':'#8EC3F7','#BFD0FF':'#E4F2FF','#FFB86A':'#8CC4F9','#FFC27A':'#A4583F','#5A2352':'#8A4632','#FFE3E6':'#FFFFFF','#0B1452':'#3A5CA8',
+ '#0F1A66':'#24408F','#3A2A86':'#C24A3C','#3E8DEE':'#FFFFFF','#6FA8F5':'#E4F2FF','#5FB4F2':'#FFFFFF','#8CCBF8':'#E4F2FF','#7FC4F5':'#FFFFFF'};
+const cambia=(s,m)=>s.replace(/#[0-9A-F]{6}\b/g,c=>m[c]||c);
+const clara=c=>{ // fondos morados y azules oscuros se vuelven azul claro de lejanía
+  const[r,g,b]=[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;if(!d)return c;
+  let h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<205||h>300||l>.75||l<.36||['#24408F','#2A2F8E','#3A49A8'].includes(c))return c;
+  return`hsl(${mez(h,216,.85).toFixed(0)} 82% ${(58+l*32).toFixed(0)}%)`};
+const deDia=(s,k)=>{
+  const a=s.indexOf('data-i="c1"'),z=s.indexOf('data-i="c3"');
+  if(k!=='tokio')s=s.slice(0,a)+cambia(s.slice(a,z),{'#FFD98A':'#8EC3F7',...Object.fromEntries(Object.entries(CD).filter(e=>/^#(5B|6A6|505|2C3|243|344|3E4|3F5)/.test(e[0])))}).replace(/#[0-9A-F]{6}\b/g,clara)+s.slice(z);
+  s=s.replace(/(<linearGradient id="cie"[^>]*>)(.*?)<\/linearGradient>/,(m,q,p)=>{let i=0;return q+p.replace(/stop-color="[^"]+"/g,()=>`stop-color="${CIELO_DIA[i++]}"`)+'</linearGradient>'}).replace(/(<g transform="translate\(0 [\d.]+\)"><rect [^>]*fill=")#[0-9A-F]{6}/,'$1'+CIELO_DIA[0]);
+  if(k==='londres')s=s.replace(/#17237E/g,'#5B7FC4');
+  s=s.replace(/(url\(#lun\)"\/>)<circle ([^>]*)fill="#FFF3E4"/,'$1<circle $2fill="#FFDC5E"').replace(/<circle cx="[\d.]+" cy="[-\d.]+" r="[\d.]+" fill="#fff" opacity="[\d.]+"\/>/g,'');
+  s=cambia(s,CD).replace(/stop-color="#FFB37A" stop-opacity="\.5\d?"/g,'stop-color="#fff" stop-opacity=".35"').replace(/<g data-i="haz" opacity="[^"]*"/,'<g data-i="haz" opacity="0"');
+  return s.replace('fill="#101C6B"/></g></g>','fill="#fff"/></g></g>')};
+const PISTA_DIA={'#1B2F9E':'#5EABF8','#101C6B':'#5B83D6','#0B1452':'#8FA9D6','#FFD98A':'#DDF0FF'};
 for(const k in VI)PAIS[k]=VISTA(k,VI[k]);
 
 const css=document.createElement('style');css.textContent=`
@@ -208,7 +230,8 @@ html.vj-fijo,html.vj-fijo body{overflow:hidden!important;height:100%}
 #vj .col{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,440px);transform:translateX(-50%);overflow:hidden}
 #vj svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #vj p{position:absolute;margin:0;left:26px;right:26px;text-align:center;font-family:Margo,Poppins,sans-serif;font-weight:500;line-height:1.16;font-size:min(6.6vw,29px);text-wrap:balance}
-#vj .tx{opacity:0;font-size:min(9.4vw,40px);line-height:1.12}
+#vj .tx .pal{display:inline-block;white-space:nowrap}#vj .tx i{display:inline-block;font-style:normal;will-change:transform}
+#vj .tx{font-size:min(9.4vw,40px);line-height:1.12}
 #vj .muro{position:absolute;inset:0;will-change:transform}
 #vj p small{display:block;font:600 16px/1.5 Poppins,system-ui,sans-serif;margin-top:8px}
 #vj .vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 62% at 50% 41%,rgba(4,16,84,0) 55%,rgba(4,16,84,.42) 100%)}
@@ -246,6 +269,8 @@ function adorna(k){
 }
 
 const limpia=s=>(s||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
+// ?luz=dia muestra la ciudad de día
+let luz=(()=>{try{return limpia(new URLSearchParams(location.search).get('luz'))}catch{return''}})();
 let pide=(()=>{try{return limpia(new URLSearchParams(location.search).get('ciudad')||decodeURIComponent(location.hash.slice(1)))}catch{return''}})();
 const clave=k=>Object.hasOwn(ALIAS,k)?ALIAS[k]:k,avisa=k=>{adorna(k);window.AKX_DESTINO=k;dispatchEvent(new CustomEvent('akymbo:destino',{detail:k}))};
 const ZOOM=2.35,ABRE=1.5,FIN=7; // segundos: empieza el zoom, cuánto tarda en abrirse la ventanilla y cuándo llega el menú
@@ -260,28 +285,32 @@ function abre(){
   if(vj)return;const deLiga=!!pide,k=pide?clave(pide):sorteo();pide='';
   if(!Object.hasOwn(PAIS,k)){if(CONBEBIDA.includes(k))avisa(k);return} // sin historia: directo al menú, con su bebida
   if(quieto){avisa(k);return}
-  anterior=k;const H=PAIS[k],pa=deLiga&&PASE[k];document.documentElement.classList.add('vj-fijo');
+  anterior=k;const sol=luz==='dia',H=PAIS[k],pa=deLiga&&PASE[k];document.documentElement.classList.add('vj-fijo');
   vj=document.createElement('div');vj.id='vj';vj.setAttribute('role','dialog');vj.setAttribute('aria-label','Tu vuelo a '+H.n);
-  vj.innerHTML=`<div class="col" style="background:${H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx">Bienvenido a bordo${deLiga?'':`<small>Te tocó ${H.n}</small>`}</p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button class="son"></button><button class="ir">Ir al menú</button></div>`;
+  vj.innerHTML=`<div class="col" style="background:${sol?CIELO_DIA[0]:H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx"><span aria-hidden="true">${'Bienvenido a bordo'.split(' ').map((w,j)=>`<span class="pal">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ')}</span>${deLiga?'':`<small>Te tocó ${H.n}</small>`}</p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button class="son"></button><button class="ir">Ir al menú</button></div>`;
   document.documentElement.append(vj);$('.ir',vj).onclick=()=>cierra(true);mudo=true;puesto=false;icono();
   const son=$('.son',vj),toca=e=>{if(!e.target.closest('button')&&mudo&&!callado)prende()};let callado=false;
   son.onclick=()=>{if(mudo){callado=false;prende()}else{callado=true;mudo=true;vol.gain.value=0;icono()}};vj.addEventListener('touchend',toca);vj.addEventListener('click',toca);prende();
   const c=$('.col',vj),W=c.clientWidth,A=c.clientHeight,h=A/W*390,es=$('.es',vj);
-  es.innerHTML=`<svg viewBox="0 0 ${AN} ${h*AN/390}" aria-hidden="true">${H.dibuja(h*AN/390)}<g transform="scale(${AN/390})"><g data-i="pista">${PISTA(h*.4)}</g><g data-i="nubes">${nube(120,h*.4-90,1.5,"#A9C2F5")}${nube(330,h*.4+10,1.8,"#DCE6FB")}${nube(90,h*.4+120,1.7,"#fff")}${nube(470,h*.4-60,1.9,"#fff")}</g><rect data-i="blanco" x="-60" y="-60" width="510" height="${h+120}" fill="#DCE6FB"/><g data-i="ala">${ALA(h*.4)}</g></g></svg>`;
+  es.innerHTML=`<svg viewBox="0 0 ${AN} ${h*AN/390}" aria-hidden="true">${sol?deDia(H.dibuja(h*AN/390),k):H.dibuja(h*AN/390)}<g transform="scale(${AN/390})"><g data-i="pista">${sol?cambia(PISTA(h*.4),PISTA_DIA):PISTA(h*.4)}</g><g data-i="nubes">${nube(120,h*.4-90,1.5,"#A9C2F5")}${nube(330,h*.4+10,1.8,"#DCE6FB")}${nube(90,h*.4+120,1.7,"#fff")}${nube(470,h*.4-60,1.9,"#fff")}</g><rect data-i="blanco" x="-60" y="-60" width="510" height="${h+120}" fill="#DCE6FB"/><g data-i="ala">${ALA(h*.4)}</g></g></svg>`;
   const el={};es.querySelectorAll('[data-i]').forEach(e=>el[e.dataset.i]=e);
   const T={el,pon:(i,v)=>el[i].setAttribute('transform',v),ve:(i,s)=>el[i].setAttribute('visibility',s?'visible':'hidden')};
   // ventanilla
   const w=W*.62,hh=w*1.42,x=(W-w)/2,cy=A*.4,y=cy-hh/2,rr=(m)=>{const a=x-m,b=y-m,ww=w+2*m,H2=hh+2*m,r=ww*.45;return`M${a+r} ${b}h${ww-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${H2-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-ww}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-H2}a${r} ${r} 0 0 1 ${r} ${-r}z`},an=(m,f)=>`<path fill-rule="evenodd" fill="${f}" d="${rr(m)}${rr(0)}"/>`,m=$('.muro',vj);
   m.innerHTML=`<svg viewBox="0 0 ${W} ${A}" style="overflow:visible"><path fill-rule="evenodd" fill="#0C46D8" d="M${-W} ${-A}h${W*3}v${A*3}h${-W*3}z${rr(-1)}"/>${an(w*.17,'#0736B4')}${an(w*.13,'#fff')}${an(w*.055,'#CBE9FF')}</svg>`;m.style.transformOrigin=`${W/2}px ${cy}px`;
-  const tx=$('.tx',vj),pas=$('.pase',vj),medio=(e,a)=>{e.style.top=(a+A)/2-(A-a)*.04+'px';e.style.transform='translateY(-50%)'},yo=vj,c4=h*.4;t0=0;
+  const tx=$('.tx',vj),pas=$('.pase',vj),medio=(e,a,q=.46)=>{e.style.top=a+(A-a)*q+'px';e.style.transform='translateY(-50%)'},yo=vj,c4=h*.4;t0=0;
   // despegue: corre la pista, sube la nariz, cruza las nubes y aparece la ciudad
   const vuela=r=>{const v=r<1.3?210*r*r:355+546*(r-1.3),sube=entra(P(r,1,2.2)),nar=suave(P(r,.85,1.7))-suave(P(r,2.1,3)),tie=(1-P(r,1,1.25))*P(r,.1,.6)*Math.sin(r*70)*1.1;
     T.ve('pista',r<2.1);T.pon('pista',`translate(0 ${tie}) rotate(${9*nar} 195 ${c4})`);T.pon('suelo',`translate(0 ${sube*430})`);T.pon('cerca',`translate(${-300-v} 0)`);T.pon('lejos',`translate(${-60-v*.16} 0)`);
     const n=P(r,1.35,2.75);T.ve('nubes',n>0&&n<1);T.pon('nubes',`translate(${mez(330,-420,n)} ${mez(-150,170,n)})`);el.blanco.setAttribute('opacity',.96*(suave(P(r,1.6,2))-suave(P(r,2.12,2.6))));
     const a=suave(P(r,ZOOM,ZOOM+.9));T.ve('ala',a<1);T.pon('ala',`translate(${-260*a} ${tie*.6+230*a}) rotate(${-2.500*nar} 0 ${c4+190})`);el.foco.setAttribute('opacity',r%.7<.35?1:.25)};
   const pinta=r=>{const z=P(r,ZOOM,ZOOM+ABRE),e=z*z*(3-2*z);m.style.transform=`scale(${Math.pow(7.5,e).toFixed(3)})`;m.style.visibility=z>=1?'hidden':'';pas.style.opacity=1-P(r,ZOOM-.05,ZOOM+.4);vin.style.opacity=1-.75*z;
-    vuela(r);H.mueve(Math.max(0,r-2),T,h*AN/390);tx.style.opacity=P(r,ZOOM+ABRE-.1,ZOOM+ABRE+.6)};
-  medio(tx,((h*AN/390-AL)*.33+AL-50)*W/AN);medio(pas,cy+hh/2+w*.17);const vin=$('.vin',vj);pinta(0);requestAnimationFrame(()=>{if(vj===yo)t0=performance.now()});
+    vuela(r);H.mueve(Math.max(0,r-2),T,h*AN/390);saluda(r-ZOOM-ABRE+.45)};
+  const LE=[...vj.querySelectorAll('.tx i')],me=$('.tx small',vj),saluda=t=>{
+    // cada letra sube y cae en su lugar, luego quedan flotando como ola
+    LE.forEach((e,i)=>{const p=P(t,i*.055,i*.055+.5),b=brota(p),ola=Math.sin(t*2.6-i*.42)*3.2*P(t,1.5,2.1);e.style.opacity=Math.min(1,p*3);e.style.transform=`translateY(${(1-b)*46+ola}px) rotate(${(1-b)*(i%2?16:-16)}deg) scale(${.55+.45*b})`});
+    if(me){const p=sale(P(t,1.15,1.6));me.style.opacity=p;me.style.transform=`translateY(${(1-p)*14}px)`}};
+  medio(tx,((h*AN/390-AL)*.33+AL-62)*W/AN,.27);medio(pas,cy+hh/2+w*.17);const vin=$('.vin',vj);pinta(0);requestAnimationFrame(()=>{if(vj===yo)t0=performance.now()});
   const cuadro=n=>{if(vj!==yo)return;corre=requestAnimationFrame(cuadro);const r=t0?(n-t0)/1000:0;pinta(r);if(r>FIN)cierra(false)};
   corre=requestAnimationFrame(cuadro);
 }
