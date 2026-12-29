@@ -6,7 +6,7 @@
 <title>Menú Akymbo Café</title>
 <meta name="description" content="Café del mundo. Bebidas, desayunos, alimentos, kymbos y crepas de Akymbo Café.">
 <meta property="og:title" content="Menú Akymbo Café">
-<meta property="og:description" content="Haz check-in y elige tu próximo destino.">
+<meta property="og:description" content="Consulta el menú y descubre tu bebida especial.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#00BFFF">
 <link rel="icon" href="./logo_akymbo.svg" type="image/svg+xml">
@@ -178,6 +178,7 @@
   @keyframes akx-glow{0%,100%{filter:drop-shadow(0 14px 26px rgba(27,77,227,.32)) drop-shadow(0 0 6px rgba(46,158,255,.4))}50%{filter:drop-shadow(0 16px 30px rgba(27,77,227,.4)) drop-shadow(0 0 16px rgba(46,158,255,.85))}}
   @keyframes akx-pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.28)}}
   @keyframes akx-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(-8deg)}}
+  @keyframes postal-llega{from{opacity:0;transform:translateY(40px) rotate(-4deg) scale(.94)}to{opacity:1;transform:none}}
   @keyframes vaso-cae{from{opacity:0;transform:translateY(-120px) rotate(-14deg) scale(.7)}to{opacity:1;transform:none}}
   @keyframes vaso-flota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(2.5deg)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -220,7 +221,7 @@
         <img src="./logo_akymbo.svg" alt="Akymbo Café" style="width:182px;height:auto;display:block">
       </div>
 
-      <p style="text-align:center;color:#C3802C;font-family:'Margo','Poppins';font-weight:500;font-size:21px;line-height:1.28;max-width:none;margin:2px auto 8px;padding:0 22px;letter-spacing:.01em;white-space:nowrap">Consulta nuestro menú<br>o haz check-in.</p>
+      <p style="text-align:center;color:#C3802C;font-family:'Margo','Poppins';font-weight:500;font-size:min(4.15vw,17.5px);line-height:1.4;max-width:none;margin:2px auto 8px;padding:0 16px;letter-spacing:normal;white-space:nowrap">Consulta nuestro menú o<br>descubre tu bebida especial.</p>
 
       <div style="display:flex;gap:7px;justify-content:center;padding:6px 16px 8px">
         <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
@@ -235,21 +236,28 @@
       <!-- ===== BEBIDA DEL DESTINO · sale del despegue ===== -->
       <sc-if value="{{ viajeOn }}" hint-placeholder-val="">
       <div id="tu-bebida" style="scroll-margin-top:14px"></div>
-      <div style="padding:0 22px 22px;text-align:center;animation:akx-rise .5s ease both">
-        <h2 style="font-family:'Margo','Poppins';font-weight:500;font-size:min(6.2vw,25px);line-height:1.1;margin:0;color:#123CC4">{{ viajeTitulo }}</h2>
-        <p style="color:#5A6A86;font-weight:500;font-size:14px;line-height:1.45;max-width:270px;margin:6px auto 0">Quizá no estés allá, pero en Akymbo queremos que te sientas allá.</p>
-        <img src="{{ viajeImg }}" alt="{{ viajeBebida }}" style="height:{{ viajeAlto }};width:auto;max-width:100%;object-fit:contain;display:block;margin:12px auto 10px;filter:drop-shadow(0 18px 22px rgba(20,40,90,.18));animation:vaso-cae .9s cubic-bezier(.2,1.5,.4,1) .35s both,vaso-flota 3.4s ease-in-out 1.3s infinite">
-        <div style="font-family:'Margo','Poppins';font-weight:500;font-size:19px;line-height:1.1;color:#00A9E6">{{ viajeBebida }}</div>
-        <p style="color:#5A6A86;font-weight:600;font-size:13.5px;line-height:1.4;max-width:290px;margin:5px auto 0">{{ viajeDesc }}</p>
-        <div style="font-weight:800;font-size:18px;color:#123CC4;margin:5px 0 11px">{{ viajePrecio }}</div>
-        
+      <div style="padding:6px 22px 14px">
+        <div style="position:relative;border-radius:22px;background:#2741CF;overflow:hidden;box-shadow:0 16px 34px rgba(20,40,120,.22);animation:postal-llega .75s cubic-bezier(.2,1.25,.4,1) both">
+          <div style="position:relative;aspect-ratio:440/250;overflow:hidden;background:#D3EAFF">
+            <img src="{{ viajePie }}" alt="" style="position:absolute;left:0;bottom:0;width:100%;height:auto;display:block">
+          </div>
+          <div style="position:absolute;left:14px;top:14px;background:#0C2A77;color:#fff;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;line-height:1">{{ viajeTitulo }}</div>
+          <div style="position:relative;margin-top:calc({{ viajeAlto }} * -.8);height:{{ viajeAlto }};text-align:center">
+            <img src="{{ viajeImg }}" alt="{{ viajeBebida }}" style="height:100%;width:auto;max-width:70%;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 12px 12px rgba(10,25,80,.35));animation:vaso-cae .9s cubic-bezier(.2,1.5,.4,1) .45s both">
+          </div>
+          <div style="padding:12px 20px 18px;color:#fff;text-align:center">
+            <div style="font-family:'Margo','Poppins';font-weight:500;font-size:min(6vw,24px);line-height:1.1">{{ viajeBebida }}</div>
+            <p style="color:#DCE6FF;font-weight:500;font-size:14px;line-height:1.45;max-width:290px;margin:7px auto 0;text-wrap:balance">{{ viajeDesc }}</p>
+            <div style="display:inline-block;background:#fff;color:#123CC4;border-radius:999px;padding:9px 18px;font-weight:800;font-size:17px;line-height:1;margin-top:12px">{{ viajePrecio }}</div>
+          </div>
+          <div style="background:#00BFFF;color:#0C2A77;font-weight:600;font-size:13px;line-height:1.4;text-align:center;padding:11px 18px 12px;text-wrap:balance">Quizá no estés allá, pero en Akymbo queremos que te sientas allá.</div>
+        </div>
       </div>
       </sc-if>
 
       <!-- ===== CHECK-IN CTA · pase de abordar ===== -->
       <div style="padding:8px 22px 2px;text-align:center">
-        <sc-if value="{{ paseBebida }}" hint-placeholder-val="">
-        <button onClick="{{ verBebida }}" aria-label="{{ paseTitulo }}" style="position:relative;display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer">
+        <button onClick="{{ abrePase }}" aria-label="{{ paseTitulo }}" style="position:relative;display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer">
           <svg viewBox="0 0 1100 335" style="width:100%;height:auto;display:block;animation:akx-nudge 2.6s ease-in-out infinite" font-family="Margo,Poppins,sans-serif" font-weight="500" aria-hidden="true">
             <path d="M0 240H1100V275A60 60 0 0 1 1040 335H60A60 60 0 0 1 0 275Z" fill="#00BFFF"></path><path d="M60 0H1040A60 60 0 0 1 1100 60V240H0V60A60 60 0 0 1 60 0Z" fill="#2741CF"></path><path d="M739 0V240M0 240H1100" stroke="#fff" stroke-width="1.500"></path>
             <text x="62" y="72" font-size="27" fill="#00BFFF">Pase de abordar</text><text x="777" y="62" font-size="20" fill="#fff">Origen:</text><text x="776" y="108" font-size="40" fill="#00BFFF">CDMX</text><text x="777" y="142" font-size="20" fill="#fff">Destino:</text>
@@ -259,22 +267,23 @@
           </svg>
           <span style="position:absolute;inset:0;font-family:'Margo','Poppins',sans-serif;font-weight:500;text-align:left;animation:akx-nudge 2.6s ease-in-out infinite"><span style="position:absolute;left:5.45%;top:27.22%;font-size:calc((min(100vw, 440px) - 44px) * 0.0509);line-height:1;color:#fff;white-space:nowrap">{{ paseLinea1 }}</span><span style="position:absolute;left:5.45%;top:45.73%;font-size:calc((min(100vw, 440px) - 44px) * 0.0509);line-height:1;color:#fff;white-space:nowrap">{{ paseLinea2 }}</span><span style="position:absolute;left:70.55%;top:49.07%;font-size:calc((min(100vw, 440px) - 44px) * 0.0200);line-height:1;color:#00BFFF;white-space:nowrap">{{ paseDestino }}</span><span style="position:absolute;left:39.64%;top:85.13%;font-size:calc((min(100vw, 440px) - 44px) * 0.0282);line-height:1;color:#fff;white-space:nowrap">{{ paseVuelo }}</span><span style="position:absolute;left:65.91%;top:85.13%;font-size:calc((min(100vw, 440px) - 44px) * 0.0282);line-height:1;color:#fff;white-space:nowrap">{{ pasePuerta }}</span></span>
         </button>
-        </sc-if>
-        <sc-if value="{{ paseNormal }}" hint-placeholder-val="{{ true }}">
-        <button onClick="{{ openCheckin }}" style="display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer;transition:transform .18s" style-hover="transform:translateY(-3px)" style-active="transform:scale(.99)">
-          <img src="./img/pase-b.webp" alt="Haz check-in" style="width:100%;height:auto;display:block;animation:akx-nudge 2.6s ease-in-out infinite">
-        </button>
-        </sc-if>
+
       </div>
 
-      <sc-if value="{{ travelerCard.hasBanner }}" hint-placeholder-val="">
-      <div style="padding:10px 22px 2px;text-align:center;animation:akx-rise .5s ease both">
-        <button onClick="{{ travelerCard.open }}" style="display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer;transition:transform .18s" style-hover="transform:translateY(-3px)" style-active="transform:scale(.99)">
-          <img src="{{ travelerCard.banner }}" alt="{{ travelerCard.title }}" style="width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(38,169,224,.22))">
-        </button>
-        <button onClick="{{ travelerCard.open }}" style="margin-top:2px;font-family:'Poppins';font-weight:700;font-size:15px;color:#fff;background:#00BDFF;border:none;padding:14px 30px;border-radius:999px;box-shadow:0 12px 24px rgba(0,189,255,.3);cursor:pointer;transition:transform .15s,box-shadow .15s" style-hover="transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,189,255,.4)" style-active="transform:translateY(0) scale(.97)">{{ travelerCard.cta }}</button>
+      <!-- ===== CHECK IN · RESEÑA EN GOOGLE MAPS ===== -->
+      <div style="padding:14px 22px 2px">
+        <div style="border-radius:22px;overflow:hidden;background:#00BFFF">
+          <svg viewBox="0 0 1100 240" style="width:100%;height:auto;display:block;background:#0C2A77" font-family="Margo,Poppins,sans-serif" font-weight="500" aria-hidden="true">
+            <path d="M739 0V240" stroke="#fff" stroke-width="1.500"></path><text x="62" y="70" font-size="27" fill="#00BFFF">¿Te gustó el viaje?</text><text x="60" y="138" font-size="52" fill="#fff">Haz check in</text><text x="60" y="198" font-size="50" fill="#fff">y deja tu reseña</text>
+            <text x="777" y="62" font-size="20" fill="#fff">Destino:</text><text x="776" y="106" font-size="34" fill="#00BFFF">Google</text><text x="776" y="142" font-size="34" fill="#00BFFF">Maps</text><path transform="translate(792 178) scale(2.1)" d="M0 -10L2.9 -3.600L9.800 -2.900L4.700 1.700L6.100 8.500L0 5L-6.100 8.500L-4.700 1.700L-9.800 -2.900L-2.900 -3.600Z" fill="#FFC531"></path><path transform="translate(844 178) scale(2.1)" d="M0 -10L2.9 -3.600L9.800 -2.900L4.700 1.700L6.100 8.500L0 5L-6.100 8.500L-4.700 1.700L-9.800 -2.900L-2.900 -3.600Z" fill="#FFC531"></path><path transform="translate(896 178) scale(2.1)" d="M0 -10L2.9 -3.600L9.800 -2.900L4.700 1.700L6.100 8.500L0 5L-6.100 8.500L-4.700 1.700L-9.800 -2.900L-2.900 -3.600Z" fill="#FFC531"></path><path transform="translate(948 178) scale(2.1)" d="M0 -10L2.9 -3.600L9.800 -2.900L4.700 1.700L6.100 8.500L0 5L-6.100 8.500L-4.700 1.700L-9.800 -2.900L-2.900 -3.600Z" fill="#FFC531"></path><path transform="translate(1000 178) scale(2.1)" d="M0 -10L2.9 -3.600L9.800 -2.900L4.700 1.700L6.100 8.500L0 5L-6.100 8.500L-4.700 1.700L-9.800 -2.900L-2.900 -3.600Z" fill="#FFC531"></path>
+            <circle cx="1015" cy="82" r="50" fill="#fff"></circle><path transform="translate(1015 82)" d="M0 34C-7 20 -22 10 -22 -8A22 22 0 0 1 22 -8C22 10 7 20 0 34ZM0 0A8 8 0 1 0 0 -16A8 8 0 0 0 0 0Z" fill="#E5352B" fill-rule="evenodd"></path>
+          </svg>
+          <div style="padding:11px 14px 14px">
+            <div style="font-family:'Poppins';font-weight:700;font-size:14px;color:#0C2A77;text-align:center;margin-bottom:9px">¿En qué Akymbo estás?</div>
+            <div style="display:flex;gap:10px"><a href="https://search.google.com/local/writereview?placeid=ChIJhYQdslD_0YURm3SqRs7BZ_4" target="_blank" rel="noopener" aria-label="Dejar reseña de Akymbo Coyoacán en Google Maps" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:#fff;color:#0C2A77;font-family:'Poppins';font-weight:700;font-size:15px;text-decoration:none">Coyoacán</a><a href="https://search.google.com/local/writereview?placeid=ChIJS2Y1J2H_0YURQH2mJMrALW0" target="_blank" rel="noopener" aria-label="Dejar reseña de Akymbo Narvarte en Google Maps" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:#fff;color:#0C2A77;font-family:'Poppins';font-weight:700;font-size:15px;text-decoration:none">Narvarte</a></div>
+          </div>
+        </div>
       </div>
-      </sc-if>
 
       <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="5">
 
@@ -699,7 +708,7 @@
 
       <div style="position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:16px 18px">
         <button onClick="{{ goHome }}" style="width:38px;height:38px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:0;font-family:'Margo';cursor:pointer;padding-bottom:3px" style-hover="background:rgba(255,255,255,.16)">‹</button>
-        <span style="font-family:'Poppins';font-weight:800;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#AFC4FF">Akymbo · check-in</span>
+        <span style="font-family:'Poppins';font-weight:800;font-size:13px;color:#AFC4FF">Tu bebida especial</span>
       </div>
 
       <!-- INTRO -->
@@ -708,7 +717,7 @@
           <div style="width:98px;height:98px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
             <span style="font-size:46px;color:#fff;line-height:1">✈</span>
           </div>
-          <div style="font-family:'Poppins';font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#FFB976;margin-top:22px">Check-in · tu vuelo del día</div>
+          <div style="font-family:'Poppins';font-weight:800;font-size:14px;color:#FFB976;margin-top:22px">Descubre tu bebida especial</div>
           <h1 style="font-family:'Margo','Poppins';font-weight:500;font-size:34px;line-height:1.06;color:#fff;margin:12px 0 0">¿Cómo quieres despegar hoy?</h1>
           <p style="color:#C4D2F4;font-weight:500;font-size:14px;line-height:1.5;max-width:300px;margin:14px auto 0;text-wrap:pretty">Elige tu forma de viajar. En ambos casos aterrizas con una bebida, un alimento y un Kymbo a tu medida.</p>
 
@@ -815,7 +824,7 @@
 
           <div style="width:100%;max-width:330px;display:flex;flex-direction:column;gap:11px;margin-top:20px;opacity:0;animation:akx-fade .5s ease 3.9s both">
             <button onClick="{{ goHome }}" style="font-family:'Poppins';font-weight:700;font-size:15px;color:#0C2A77;background:#fff;border:none;padding:15px 24px;border-radius:999px;cursor:pointer;transition:transform .15s;box-shadow:0 10px 22px rgba(0,0,0,.26)" style-hover="transform:translateY(-2px)" style-active="transform:scale(.97)">Volver al menú</button>
-            <button onClick="{{ restartCheckin }}" style="font-family:'Poppins';font-weight:700;font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);padding:13px 24px;border-radius:999px;cursor:pointer;transition:all .15s" style-hover="background:rgba(255,255,255,.2)">↻ Hacer otro check-in</button>
+            <button onClick="{{ restartCheckin }}" style="font-family:'Poppins';font-weight:700;font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);padding:13px 24px;border-radius:999px;cursor:pointer;transition:all .15s" style-hover="background:rgba(255,255,255,.2)">↻ Descubrir otra bebida</button>
           </div>
         </div>
       </sc-if>
@@ -1442,21 +1451,19 @@ class Component extends DCLogic {
       italia:['Roma','Tiramisú Iced Latte','Espresso, un toque de amaretto, crema de queso mascarpone, cocoa y soletilla.','$90','bebida',1],
       japon:['Seúl','Strawberry Matcha','El carácter del matcha con la frescura de la fresa.','$90','bebida',1],
       chamonix:['Chamonix',this.DESTINOS.chamonix.drink,'Coronada con una nube de crema batida, inspirada en las montañas de Chamonix.',this.DESTINOS.chamonix.drinkPrice,'bebida',1],
-      belgica:['Bélgica',this.DESTINOS.belgica.drink,'Nuestra mezcla de la casa con una cremosa capa de Lotus.',this.DESTINOS.belgica.drinkPrice,'bebida',1] }[this.state.viaje] || null, enViaje = VJ;
+      belgica:['Bélgica',this.DESTINOS.belgica.drink,'Nuestra mezcla de la casa con una cremosa capa de Lotus.',this.DESTINOS.belgica.drinkPrice,'bebida',1] }[this.state.viaje] || null, enViaje = VJ, porVer = enViaje && !this.state.bebidaVista;
     return {
       viajeOn: enViaje && this.state.bebidaVista ? true : '',
-      paseBebida: enViaje && !this.state.bebidaVista ? true : '',
-      paseNormal: enViaje && !this.state.bebidaVista ? '' : true,
-      paseTitulo: enViaje ? 'Descubre tu ' + VJ[4] + ' especial de ' + VJ[0] : '',
-      paseLinea1: enViaje ? 'Descubre tu' : '',
-      paseLinea2: enViaje ? VJ[4] + ' especial' : '',
-      paseDestino: enViaje ? VJ[0] : '',
-      paseVuelo: ({ tokio:'AK 81', paris:'AK 33' })[this.state.viaje] || 'AK 2026',
-      pasePuerta: ({ tokio:'M7', paris:'C4' })[this.state.viaje] || 'B7',
-      verBebida: () => { this.setState({ bebidaVista:true }); setTimeout(function(){ const e = document.getElementById('tu-bebida'); if(e) e.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); },
+      paseTitulo: porVer ? 'Descubre tu ' + VJ[4] + ' especial de ' + VJ[0] : enViaje ? 'Descubre otra bebida' : 'Descubre tu bebida especial',
+      paseLinea1: enViaje && !porVer ? 'Descubre' : 'Descubre tu',
+      paseLinea2: porVer ? VJ[4] + ' especial' : enViaje ? 'otra bebida' : 'bebida especial',
+      paseDestino: porVer ? VJ[0] : '???',
+      paseVuelo: ({ tokio:'AK 81', paris:'AK 33' })[porVer ? this.state.viaje : ''] || 'AK 2026',
+      pasePuerta: ({ tokio:'M7', paris:'C4' })[porVer ? this.state.viaje : ''] || 'B7',
+      abrePase: () => { if(!porVer){ this.openCheckin(); return; } this.setState({ bebidaVista:true }); setTimeout(function(){ const e = document.getElementById('tu-bebida'); if(e) e.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); },
       viajePie: enViaje ? './viaje/pie-' + this.state.viaje + '.svg' : '',
       viajeTitulo: enViaje ? 'Tu ' + VJ[4] + ' de ' + VJ[0] : '',
-      viajeAlto: enViaje && !VJ[5] ? '116px' : '160px',
+      viajeAlto: enViaje && !VJ[5] ? '126px' : '158px',
       viajeImg: enViaje ? './viaje/bebida-' + this.state.viaje + '.webp' : './logo_akymbo.svg',
       viajeBebida: enViaje ? VJ[1] : '',
       viajeDesc: enViaje ? VJ[2] : '',
@@ -1534,7 +1541,6 @@ class Component extends DCLogic {
       shareLabel: this.state.sharing ? 'Preparando tu pase…' : 'Compartir mi pase',
       showSection: showSection,
       sections: this.SECTIONS,
-      travelerCard: this.SECTIONS.find(function(s){ return s.hasBanner; }) || {},
       goHome: () => this.goHome(),
       scrollMenu: () => this.scrollMenu(),
       activeTitle: active ? active.title : '',
