@@ -210,7 +210,7 @@ html.vj-fijo,html.vj-fijo body{overflow:hidden!important;height:100%}
 #vj p{position:absolute;margin:0;left:26px;right:26px;text-align:center;font-family:Margo,Poppins,sans-serif;font-weight:500;line-height:1.16;font-size:min(6.6vw,29px);text-wrap:balance}
 #vj .tx{opacity:0;font-size:min(9.4vw,40px);line-height:1.12}
 #vj .muro{position:absolute;inset:0;will-change:transform}
-#vj .pase small{display:block;font:600 16px/1.5 Poppins,system-ui,sans-serif;margin-top:8px}
+#vj p small{display:block;font:600 16px/1.5 Poppins,system-ui,sans-serif;margin-top:8px}
 #vj .vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 62% at 50% 41%,rgba(4,16,84,0) 55%,rgba(4,16,84,.42) 100%)}
 #vj button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0C2A77;color:#fff;font:600 14px/1 Poppins,system-ui,sans-serif;cursor:pointer}
 #vj .son{right:132px;width:44px;padding:0;display:grid;place-items:center}
@@ -250,13 +250,19 @@ let pide=(()=>{try{return limpia(new URLSearchParams(location.search).get('ciuda
 const clave=k=>Object.hasOwn(ALIAS,k)?ALIAS[k]:k,avisa=k=>{adorna(k);window.AKX_DESTINO=k;dispatchEvent(new CustomEvent('akymbo:destino',{detail:k}))};
 const ZOOM=2.35,ABRE=1.5,FIN=7; // segundos: empieza el zoom, cuánto tarda en abrirse la ventanilla y cuándo llega el menú
 let vj=null,corre=0,t0=0,sale_=0,anterior='';
+/* destino al azar: en el mismo teléfono no se repite hasta que salieron todos */
+function sorteo(){
+  const T=Object.keys(PAIS);let v=[];try{v=JSON.parse(localStorage.getItem('akymbo-vistos'))||[]}catch{}
+  if(!Array.isArray(v))v=[];v=v.filter(x=>T.includes(x));const ult=v[v.length-1]||anterior;if(v.length>=T.length)v=[];
+  const q=T.filter(x=>!v.includes(x)&&x!==ult),k=q[Math.random()*q.length|0]||T[0];
+  try{localStorage.setItem('akymbo-vistos',JSON.stringify([...v,k]))}catch{}return k}
 function abre(){
-  if(vj)return;const deLiga=!!pide,k=pide?clave(pide):(ks=>ks[Math.random()*ks.length|0])(Object.keys(PAIS).filter((x,_,a)=>a.length<2||x!==anterior));pide='';
+  if(vj)return;const deLiga=!!pide,k=pide?clave(pide):sorteo();pide='';
   if(!Object.hasOwn(PAIS,k)){if(CONBEBIDA.includes(k))avisa(k);return} // sin historia: directo al menú, con su bebida
-  if(quieto){if(deLiga)avisa(k);return}
+  if(quieto){avisa(k);return}
   anterior=k;const H=PAIS[k],pa=deLiga&&PASE[k];document.documentElement.classList.add('vj-fijo');
   vj=document.createElement('div');vj.id='vj';vj.setAttribute('role','dialog');vj.setAttribute('aria-label','Tu vuelo a '+H.n);
-  vj.innerHTML=`<div class="col" style="background:${H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx">Bienvenido a bordo</p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button class="son"></button><button class="ir">Ir al menú</button></div>`;
+  vj.innerHTML=`<div class="col" style="background:${H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx">Bienvenido a bordo${deLiga?'':`<small>Te tocó ${H.n}</small>`}</p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button class="son"></button><button class="ir">Ir al menú</button></div>`;
   document.documentElement.append(vj);$('.ir',vj).onclick=()=>cierra(true);mudo=true;puesto=false;icono();
   const son=$('.son',vj),toca=e=>{if(!e.target.closest('button')&&mudo&&!callado)prende()};let callado=false;
   son.onclick=()=>{if(mudo){callado=false;prende()}else{callado=true;mudo=true;vol.gain.value=0;icono()}};vj.addEventListener('touchend',toca);vj.addEventListener('click',toca);prende();
