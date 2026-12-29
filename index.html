@@ -1538,8 +1538,7 @@ class Component extends DCLogic {
       viajePie: enViaje ? './viaje/pie-' + this.state.viaje + '.svg' : '',
       viajeTitulo: conProducto ? 'Tu ' + VJ[4] + ' de ' + VJ[0] : '',
       viajeAlto: '150px',
-      // CDMX y Lisboa ya traen su sombra en la foto
-      viajeSombra: ['cdmx','lisboa'].includes(this.state.viaje) ? 'none' : 'drop-shadow(0 3px 3px rgba(12,42,119,.22)) drop-shadow(0 12px 11px rgba(12,42,119,.3))',
+      viajeSombra: 'drop-shadow(0 3px 3px rgba(12,42,119,.22)) drop-shadow(0 12px 11px rgba(12,42,119,.3))',
       viajeImg: conProducto ? './viaje/bebida-' + this.state.viaje + '.webp' : './logo_akymbo.svg',
       viajeBebida: conProducto ? VJ[1] : '',
       viajeDesc: conProducto ? VJ[2] : '',
