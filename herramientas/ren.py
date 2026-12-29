@@ -1,6 +1,7 @@
 import asyncio,sys,os,glob
 from arte import *
 from arte2 import CIU2
+from color import pinta
 CIU.update(CIU2)
 from playwright.async_api import async_playwright
 from PIL import Image
@@ -10,7 +11,7 @@ async def m():
         b=await p.chromium.launch();q=await b.new_page(viewport={'width':W,'height':H})
         for c in cs:
             for i,(z,s) in enumerate(CIU[c]()):
-                await q.set_content('<style>body{margin:0}svg{display:block}</style>'+svg(s));await q.screenshot(path=f'o/{c}-{i}.png',omit_background=True)
+                await q.set_content('<style>body{margin:0}svg{display:block}</style>'+pinta(svg(s),c,i));await q.screenshot(path=f'o/{c}-{i}.png',omit_background=True)
         await b.close()
 asyncio.run(m())
 o=Image.new('RGB',(len(cs)*760,820))
