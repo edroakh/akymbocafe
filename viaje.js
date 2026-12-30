@@ -259,6 +259,16 @@ function sorteo(){
   if(!Array.isArray(v))v=[];v=v.filter(x=>T.includes(x));const ult=v[v.length-1]||anterior;if(v.length>=T.length)v=[];
   const q=T.filter(x=>!v.includes(x)&&x!==ult),k=q[Math.random()*q.length|0]||T[0];
   try{localStorage.setItem('akymbo-vistos',JSON.stringify([...v,k]))}catch{}return k}
+// el nombre de la ciudad, en blanco al 30 %, en el cielo y detrás de los monumentos; NOMY es la altura de su base en cada vista
+const NOMY={tokio:278,paris:325,londres:300,italia:325,madrid:282,cdmx:325,lisboa:262,nyc:335,japon:305,chamonix:222,belgica:285};
+function ciudadDetras(es,n,k){
+  const c1=es.querySelector('[data-i="c1"]'),c0=es.querySelector('[data-i="c0"]');if(!c0||!c1)return;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g'),t=document.createElementNS('http://www.w3.org/2000/svg','text');
+  g.dataset.i='ciudad';g.setAttribute('opacity','0');const R=n.split(' ').map(q=>{const l=document.createElementNS('http://www.w3.org/2000/svg','tspan');l.textContent=q;l.setAttribute('x',AN/2);t.append(l);return l});t.setAttribute('text-anchor','middle');t.setAttribute('fill','#fff');t.style.cssText='font-family:Margo,Poppins,sans-serif;font-weight:500';
+  g.append(t);c0.append(g);
+  const mide=()=>{t.style.fontSize='100px';const w=Math.max(...R.map(l=>l.getComputedTextLength()))||300,f=Math.min(R.length>1?158:190,100*AN*.9/w),y=NOMY[k]||300;t.style.fontSize=f+'px';R.forEach((l,i)=>l.setAttribute('y',y-(R.length-1-i)*f*.84))};
+  mide();document.fonts&&document.fonts.load('500 100px Margo',n).then(mide).catch(()=>{});
+}
 function abre(){
   if(vj)return;const deLiga=!!pide,k=pide?clave(pide):sorteo();pide='';
   if(!Object.hasOwn(PAIS,k)){if(CONBEBIDA.includes(k))avisa(k);return} // sin historia: directo al menú, con su bebida
@@ -271,6 +281,7 @@ function abre(){
   son.onclick=()=>{if(mudo){callado=false;prende()}else{callado=true;mudo=true;vol.gain.value=0;icono()}};vj.addEventListener('touchend',toca);vj.addEventListener('click',toca);prende();
   const c=$('.col',vj),W=c.clientWidth,A=c.clientHeight,h=A/W*390,es=$('.es',vj);
   es.innerHTML=`<svg viewBox="0 0 ${AN} ${h*AN/390}" aria-hidden="true">${sol?deDia(H.dibuja(h*AN/390),k):H.dibuja(h*AN/390)}<g transform="scale(${AN/390})"><g data-i="pista">${sol?cambia(PISTA(h*.4),PISTA_DIA):PISTA(h*.4)}</g><g data-i="nubes">${nube(120,h*.4-90,1.5,"#A9C2F5")}${nube(330,h*.4+10,1.8,"#DCE6FB")}${nube(90,h*.4+120,1.7,"#fff")}${nube(470,h*.4-60,1.9,"#fff")}</g><rect data-i="blanco" x="-60" y="-60" width="510" height="${h+120}" fill="#DCE6FB"/><g data-i="ala">${ALA(h*.4)}</g></g></svg>`;
+  ciudadDetras(es,tr(H.n),k);
   const el={};es.querySelectorAll('[data-i]').forEach(e=>el[e.dataset.i]=e);
   const T={el,pon:(i,v)=>el[i].setAttribute('transform',v),ve:(i,s)=>el[i].setAttribute('visibility',s?'visible':'hidden')};
   // ventanilla
@@ -283,6 +294,7 @@ function abre(){
     const n=P(r,1.35,2.75);T.ve('nubes',n>0&&n<1);T.pon('nubes',`translate(${mez(330,-420,n)} ${mez(-150,170,n)})`);el.blanco.setAttribute('opacity',.96*(suave(P(r,1.6,2))-suave(P(r,2.12,2.6))));
     const a=suave(P(r,ZOOM,ZOOM+.9));T.ve('ala',a<1);T.pon('ala',`translate(${-260*a} ${tie*.6+230*a}) rotate(${-2.500*nar} 0 ${c4+190})`);el.foco.setAttribute('opacity',r%.7<.35?1:.25)};
   const pinta=r=>{const z=P(r,ZOOM,ZOOM+ABRE),e=z*z*(3-2*z);m.style.transform=`scale(${Math.pow(7.5,e).toFixed(3)})`;m.style.visibility=z>=1?'hidden':'';pas.style.opacity=1-P(r,ZOOM-.05,ZOOM+.4);vin.style.opacity=1-.75*z;
+    if(el.ciudad){const q=sale(P(r,ZOOM+.35,ZOOM+1.5));el.ciudad.setAttribute('transform',`translate(0 ${(1-q)*70})`);el.ciudad.setAttribute('opacity',.3*q)}
     vuela(r);H.mueve(Math.max(0,r-2),T,h*AN/390);saluda(r-ZOOM-ABRE+.45)};
   const LE=[...vj.querySelectorAll('.tx i')],me=$('.tx small',vj),saluda=t=>{
     // cada letra sube y cae en su lugar, luego quedan flotando como ola
