@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#00BFFF">
 <link rel="icon" href="./logo_akymbo.svg" type="image/svg+xml">
+<script src="./idioma.js"></script>
 <script src="./support.js"></script>
 <script src="./viaje.js" defer></script>
 </head>
@@ -452,7 +453,7 @@
             <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
               <div style="display:flex;flex-direction:column;align-items:center;text-align:center;animation:akx-rise .5s ease both">
                 <image-slot id="{{ it.slot }}" src="{{ it.srcFile }}" shape="rounded" radius="22" fit="{{ it.imgFit }}" position="{{ it.imgPos }}" placeholder="{{ it.ph }}" style="width:100%;height:{{ grp.slotHeight }};display:block;filter:drop-shadow(0 16px 20px rgba(20,40,90,.16))"></image-slot>
-                <h3 style="font-family:'Margo','Poppins';font-weight:500;font-size:15px;line-height:1.06;margin:6px 0 0;color:#1B4DE3;text-transform:uppercase;letter-spacing:.01em;min-height:30px;display:flex;align-items:center;justify-content:center">{{ it.name }}</h3>
+                <h3 style="font-family:'Margo','Poppins';font-weight:500;font-size:{{ grp.nameSize }};line-height:1.06;margin:6px 0 0;color:#1B4DE3;text-transform:uppercase;letter-spacing:.01em;min-height:30px;display:flex;align-items:center;justify-content:center">{{ it.name }}</h3>
                 <div style="margin-top:3px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:#E07F1E;font-family:'Poppins';font-weight:800;font-size:15px">
                   <sc-for list="{{ it.sizes }}" as="sz" hint-placeholder-count="1">
                     <span><span style="font-size:9.5px;font-weight:700;color:#C99457;letter-spacing:.04em;text-transform:uppercase;margin-right:3px">{{ sz.label }}</span>{{ sz.val }}</span>
@@ -516,10 +517,10 @@
 
           <sc-if value="{{ grp.espresso }}" hint-placeholder-val="">
           <div style="padding:6px 20px 6px">
-            <div style="border-radius:20px;background:#F2EDE6;padding:16px 18px;display:grid;grid-template-columns:auto 1fr 1fr;gap:14px 22px;align-items:start">
-              <div>
+            <div style="border-radius:20px;background:#F2EDE6;padding:18px 20px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;align-items:start">
+              <div style="grid-column:1/-1">
                 <div style="font-family:'Margo','Poppins';font-weight:500;font-size:28px;letter-spacing:.01em;text-transform:uppercase;color:#1B2A6B;line-height:.95">{{ grp.espHead.name }}</div>
-                <div style="display:flex;flex-direction:column;gap:2px;margin-top:7px">
+                <div style="display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px">
                   <sc-for list="{{ grp.espHead.sizes }}" as="sz" hint-placeholder-count="2">
                     <div style="display:flex;align-items:baseline;gap:7px">
                       <span style="font-family:'Poppins';font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:#2E9BD6">{{ sz.label }}</span>
@@ -587,8 +588,8 @@
           <div style="padding:6px 20px 8px">
             <div style="text-align:center;font-family:'Margo','Poppins';font-weight:500;font-size:30px;letter-spacing:.01em;text-transform:uppercase;color:#00BDFF;margin:0 0 -14px">{{ grp.frappeTitle }}</div>
             <div style="position:relative">
-              <img src="{{ grp.coverImg }}" alt="{{ grp.label }}" style="width:100%;display:block">
-              <div style="position:absolute;left:0;right:0;top:{{ grp.coverTop }};bottom:2%;display:flex;flex-direction:column;padding:0 22px">
+              <div style="aspect-ratio:1080/600;overflow:hidden"><img src="{{ grp.coverImg }}" alt="{{ grp.label }}" style="width:100%;display:block"></div>
+              <div style="position:relative;margin:-1px 4.6% 0 3.6%;background:#00BDFF;border-radius:0 0 22px 22px;display:flex;flex-direction:column;padding:6px 14px 24px">
                 <div style="display:flex;gap:12px;justify-content:center">
                   <sc-for list="{{ grp.coverPrice }}" as="sz" hint-placeholder-count="2">
                     <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 20px;box-shadow:0 6px 14px rgba(10,60,100,.18)">
@@ -597,7 +598,7 @@
                     </span>
                   </sc-for>
                 </div>
-                <div style="text-align:center;font-family:'Palmer','Margo',cursive;font-weight:400;font-size:62px;letter-spacing:.02em;color:#0B2E6B;margin:6px 0 4px;line-height:1">Elige tu sabor</div>
+                <div style="text-align:center;font-family:'Palmer','Margo',cursive;font-weight:400;font-size:min(15.5vw,62px);letter-spacing:normal;color:#0B2E6B;margin:10px 0 8px;line-height:1">Elige tu sabor</div>
                 <div style="display:grid;grid-template-rows:repeat({{ grp.flavorRows }},auto);grid-auto-flow:column;column-gap:22px;row-gap:1px;max-width:330px;margin:0 auto;width:100%;padding:0 6px">
                   <sc-for list="{{ grp.flavors }}" as="fl" hint-placeholder-count="16">
                     <span style="font-family:'Poppins';font-weight:800;font-size:14.5px;letter-spacing:.01em;text-transform:uppercase;color:#fff">{{ fl.name }}</span>
@@ -1209,7 +1210,8 @@ class Component extends DCLogic {
           showLabel: (g.noLabel || sec.id === 'desayuno' || sec.id === 'traveler' || layout==='cover' || layout==='blue' || layout==='espresso' || layout==='frappe' || layout==='smoothie' || layout==='flavorcard' || layout==='heladas') ? '' : true,
           wrapMargin: (sec.id === 'desayuno' || sec.id === 'traveler') ? '2px' : '14px',
           gridPad: sec.id === 'desayuno' ? '4px 20px 6px' : (sec.id === 'traveler' ? '20px 20px 10px' : '4px 20px 24px'),
-          gridCols: isBev ? '1fr 1fr 1fr' : '1fr 1fr',
+          gridCols: isBev ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
+          nameSize: isBev ? 'min(3.5vw,15px)' : '15px',
           slotHeight: isBev ? '150px' : (sec.id==='desayuno' ? '290px' : '150px'),
           slotFit: isBev ? 'cover' : 'contain',
           temp: g.temp || '',
@@ -1276,7 +1278,7 @@ class Component extends DCLogic {
       });
       var finalGroups = groups;
       if(sec.id === 'desayuno'){
-        var merged = { label:'', subLabel:'', showLabel:'', wrapMargin:'2px', gridPad:'10px 20px 6px', temp:'', grid:true, row:'', list:'', cover:'', blue:'', flavorcard:'', gridCols:'1fr 1fr', slotHeight:'150px', slotFit:'contain', badgeZone:'24px', rowGap:'22px', hasBadge:'', bandHeader:'', items:[] };
+        var merged = { label:'', subLabel:'', showLabel:'', wrapMargin:'2px', gridPad:'10px 20px 6px', temp:'', grid:true, row:'', list:'', cover:'', blue:'', flavorcard:'', gridCols:'repeat(2,minmax(0,1fr))', nameSize:'15px', slotHeight:'150px', slotFit:'contain', badgeZone:'24px', rowGap:'22px', hasBadge:'', bandHeader:'', items:[] };
         groups.forEach(function(g){ merged.items = merged.items.concat(g.items); });
         finalGroups = [merged];
       }

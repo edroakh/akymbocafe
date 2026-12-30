@@ -20,6 +20,10 @@ Reemplaza el archivo en `img/slots/` con el mismo nombre, en formato webp.
 
 Si existe `img/menu-bebidas.mp4`, se reproduce en la sección Bebidas. Si no, se muestra una foto de los vasos.
 
+## Español e inglés
+
+El menú abre en el idioma del celular (inglés si no está en español) y el botón ES / EN lo cambia. Todo está en `idioma.js`: a la izquierda el texto en español, igual que en `index.html`, y a la derecha en inglés. Si agregas o cambias un texto en español, actualízalo ahí; lo que no esté en la lista sale en español. Los precios son los mismos en los dos idiomas. Los pases del resultado en inglés son las imágenes `img/pase-*-en.webp`. Para probar: `?lang=en`, `?lang=es`.
+
 ## Portada según la hora
 
 Con la hora de CDMX: de 5:00 a 12:59 abre con desayunos, de 13:00 a 17:59 con imperdibles y alimentos, y de 18:00 en adelante con postres, "Algo para cenar" (los alimentos) y bebidas. Imperdibles sale siempre, primero a la hora de comer segundo en la mañana y cuarto en la noche. No se esconde nada, solo cambia el orden. Horarios, saludo y orden están en `index.html`, en `horario()`; los productos, en `imperdibles()` (nombre y precio salen solos del menú). Para probar: `?hora=9`, `?hora=14`, `?hora=19`.

@@ -18,6 +18,7 @@ const ALA=c=>`<path d="M-160 ${c+190}L205 ${c+74}L226 ${c+75}L236 ${c+44}L243 ${
 
 /* ---------- los paisajes ---------- */
 const AN=620,AL=AN*1360/1080; // el paisaje mide 1080 x 1360, abajo sigue un degradado
+const tr=s=>window.AKX_T?AKX_T(s):s;
 const PAIS={tokio:{n:'Tokio',cielo:'#0C1A6B',
  dibuja:alto=>{const h=AL,dy=(alto-AL)*.33,v=AL*.66,r=azar(77);
   const flor=(x,y,s,g=0)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${s})">${[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M0 -1C-7 -5 -6 -13 -1.500 -14L0 -12L1.500 -14C6 -13 7 -5 0 -1Z" fill="${a%144?'#FFC9DC':'#FFDCE8'}"/>`).join('')}<circle r="2.600" fill="#E8608C"/></g>`;
@@ -263,8 +264,8 @@ function abre(){
   if(!Object.hasOwn(PAIS,k)){if(CONBEBIDA.includes(k))avisa(k);return} // sin historia: directo al menú, con su bebida
   if(quieto){avisa(k);return}
   anterior=k;const hora=reloj(k),h0=parseInt(hora)||0,sol=esDia=luz?luz==='dia':h0>=7&&h0<19,H=PAIS[k],pa=deLiga&&PASE[k];document.documentElement.classList.add('vj-fijo');
-  vj=document.createElement('div');vj.id='vj';vj.setAttribute('role','dialog');vj.setAttribute('aria-label','Tu vuelo a '+H.n);
-  vj.innerHTML=`<div class="col" style="background:${sol?CIELO_DIA[0]:H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx"><span aria-hidden="true">${'Bienvenido a bordo'.split(' ').map((w,j)=>`<span class="pal">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ')}</span><small>${H.n}${ASTRO[+sol]}${hora.replace(':','<b>:</b>')}</small></p><p class="pase">${deLiga?'Tu vuelo a '+H.n:'Destino sorpresa'}<small>${pa?`Vuelo ${pa[0]}, puerta ${pa[1]}, ${pa[2]}`:deLiga?'Abrocha tu cinturón':'Abrocha tu cinturón'}</small></p><button class="son"></button><button class="ir">Ir al menú</button></div>`;
+  vj=document.createElement('div');vj.id='vj';vj.setAttribute('role','dialog');vj.setAttribute('aria-label',tr('Tu vuelo a '+H.n));
+  vj.innerHTML=`<div class="col" style="background:${sol?CIELO_DIA[0]:H.cielo}"><div class="es"></div><div class="muro"></div><div class="vin"></div><p class="tx"><span aria-hidden="true">${tr('Bienvenido a bordo').split(' ').map((w,j)=>`<span class="pal">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ')}</span><small>${tr(H.n)}${ASTRO[+sol]}${hora.replace(':','<b>:</b>')}</small></p><p class="pase">${deLiga?tr('Tu vuelo a '+H.n):tr('Destino sorpresa')}<small>${pa?`${tr('Vuelo')} ${pa[0]}, ${tr('puerta')} ${pa[1]}, ${pa[2]}`:tr('Abrocha tu cinturón')}</small></p><button class="son"></button><button class="ir">${tr('Ir al menú')}</button></div>`;
   document.documentElement.append(vj);$('.ir',vj).onclick=()=>cierra(true);mudo=true;puesto=false;icono();
   const son=$('.son',vj),toca=e=>{if(!e.target.closest('button')&&mudo&&!callado)prende()};let callado=false;
   son.onclick=()=>{if(mudo){callado=false;prende()}else{callado=true;mudo=true;vol.gain.value=0;icono()}};vj.addEventListener('touchend',toca);vj.addEventListener('click',toca);prende();
@@ -310,7 +311,7 @@ function cierra(rapido){
 let ax=null,vol=null,mudo=true,puesto=false;
 const trae=n=>fetch('./viaje/'+n+'.mp3').then(r=>r.arrayBuffer()).catch(()=>null),crudo={};
 const seg=()=>t0?(performance.now()-t0)/1000:0;
-function icono(){const b=vj&&$('.son',vj);if(b){b.setAttribute('aria-label',mudo?'Activar sonido':'Quitar sonido');b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>${mudo?'<path d="M17 9.500l5 5M22 9.500l-5 5"/>':'<path d="M17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/>'}</svg>`}}
+function icono(){const b=vj&&$('.son',vj);if(b){b.setAttribute('aria-label',tr(mudo?'Activar sonido':'Quitar sonido'));b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>${mudo?'<path d="M17 9.500l5 5M22 9.500l-5 5"/>':'<path d="M17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/>'}</svg>`}}
 async function prende(){
   try{
     if(!ax){ax=new(window.AudioContext||window.webkitAudioContext)();vol=ax.createGain();vol.connect(ax.destination)}
